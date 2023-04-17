@@ -1,0 +1,6 @@
+open wins04.lkq.lkqx.net
+winstest
+ch1LL1t3st
+cd /winsdist_186/TestWINS/intf/in/tma/
+put z:\truckload\batch\\DataOut\tmka_Feb9.dat
+quit

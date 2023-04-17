@@ -1,0 +1,6 @@
+include:
+  - project: 'devops/includes'
+    ref: openshift-deploy
+    file: '/pipelines/pgwtruckloadapi.yml'
+
+##### File intentionally blank #####

@@ -1,0 +1,1 @@
+﻿alter table TL_CUSTOMER drop column INVOICING_FORMAT;

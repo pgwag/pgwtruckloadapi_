@@ -1,0 +1,30 @@
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Serilog;
+using System;
+using System.IO;
+using Lkq.Web;
+using System.Threading.Tasks;
+
+namespace Lkq.Api.PGWTruckload
+{
+    /// <summary>
+    /// Main program routine
+    /// </summary>
+    public class Program
+    {
+
+        /// <summary>
+        /// Main Entry Point
+        /// </summary>
+        /// <param name="args"></param>
+        /// <returns></returns>
+        public static async Task<int> Main(string[] args)
+        {
+            return await Kestrel.LaunchAsync<Startup>(args);
+        }
+
+    }
+}

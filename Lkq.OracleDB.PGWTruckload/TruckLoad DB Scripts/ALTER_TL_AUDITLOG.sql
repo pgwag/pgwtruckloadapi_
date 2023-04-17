@@ -1,0 +1,6 @@
+alter table
+   TRUCKLOAD.TL_AUDIT_LOG
+modify
+(
+   TIMESTAMP TIMESTAMP default CURRENT_TIMESTAMP
+);

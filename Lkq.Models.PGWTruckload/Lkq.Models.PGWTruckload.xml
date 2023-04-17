@@ -1,0 +1,1275 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Lkq.Models.PGWTruckload</name>
+    </assembly>
+    <members>
+        <member name="T:Lkq.Models.PGWTruckload.ArgPartMaster">
+            <summary>
+            ArgPartMaster
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:Lkq.Models.PGWTruckload.ArgPartMaster.#ctor" -->
+        <member name="T:Lkq.Models.PGWTruckload.NoCombineOrderShipto">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.NoCombineOrderShipto.OldShiptoNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.NoCombineOrderShipto.CustNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.NoCombineOrderShipto.ShipToNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.ArNo">
+            <summary>
+            ArNo
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.ArNm">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.Addr1st">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.Addr2nd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.Addr3rd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.CityNm">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.StateCd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.ZipCd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.CountryCd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.PhoneNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.PaymtTermsCd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.CbPaymtTermsCd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.InsertDt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.UserIdNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.LastUpdateDt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.UpdateUserIdNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.SentToOracleInd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.SentToOracleDt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.CanadaInd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.CurrencyCd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.CreditMgrNm">
+            <summary>
+            /
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.FinancialGrp">
+            <summary>
+            /
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.OverallCreditLimit">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.ArBalanceAmt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.CurrentDueAmt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.PastDue130Amt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.PastDue3160Amt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.PastDueOver60Amt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.PastDueOver90Amt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.PastDue6190Amt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.PastDue91120Amt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlAcre.PastDueOver120Amt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.TlAuditLogs">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.TlCountry">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Lkq.Models.PGWTruckload.TlCountry.#ctor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCountry.CountryId">
+            <summary>
+            
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCountry.CountryNm">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCountry.TlStates">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustAversion.CustAversionId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustAversion.CustNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustAversion.NagsPrefix">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustAversion.NagsNumber">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustAversion.Color">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustAversion.Hardware">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustAversion.TradeMark">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustAversion.Vendor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustAversion.DotNumber">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustAversion.SundryMarketBrand">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustAversion.Notes">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustAversion.Status">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustAversion.MarketingBrand">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.TlCustomerAversion">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Lkq.Models.PGWTruckload.TlCustomerAversion.#ctor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversion.CustAversionId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversion.NagsPrefix">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversion.NagsNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversion.Color">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversion.Hardware">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversion.Trademark">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversion.ActiveStatus">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversion.Vendor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversion.DotNumber">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversion.SundryMarket">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversion.Notes">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversion.MarketingBrand">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversion.PartType">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.TlCustomerAversionXref">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversionXref.CustAversionXrefId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversionXref.CustAversionId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversionXref.CustNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversionXref.ShipToNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerAversionXref.CustAversion">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.TlCustomerExport">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.TlCustomerNotes">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Lkq.Models.PGWTruckload.TlCustomerNotes.#ctor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNotes.CustNoteId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNotes.DateInsert">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNotes.NoteTypeId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNotes.Note">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNotes.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNotes.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNotes.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNotes.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNotes.NoteType">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNotes.TlCustomerNoteXrefs">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.TlCustomerNoteType">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Lkq.Models.PGWTruckload.TlCustomerNoteType.#ctor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNoteType.NoteTypeId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNoteType.NoteType">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNoteType.NoteTypeDesc">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNoteType.TlCustomerNotes">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.TlCustomerNoteXref">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNoteXref.CustNoteXrefId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNoteXref.CustNoteId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNoteXref.CustNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNoteXref.ShipToNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNoteXref.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNoteXref.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNoteXref.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNoteXref.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerNoteXref.CustNote">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerRedirect.CustRedirectId">
+            <summary>
+            /
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerRedirect.RedirectName">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerRedirect.TopsCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerRedirect.ShipToNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerRedirect.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerRedirect.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerRedirect.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerRedirect.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerShiptoNote.CustShiptoNotesId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerShiptoNote.ShipToNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerShiptoNote.DateInsert">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerShiptoNote.CustNotesTypeId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerShiptoNote.CustNotes">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustomerShiptoNote.CustNotesType">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.TlCustOrder">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrder.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrder.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCancel.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCancel.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.TlCustOrderCmnt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmnt.OrderNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmnt.LineNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmnt.ExtraLineNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmnt.CmntTypeCd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmnt.CmntText">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmnt.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmnt.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmnt.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmnt.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.TlCustOrderCmntCancel">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmntCancel.LineNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmntCancel.ExtraLineNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmntCancel.CmntTypeCd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmntCancel.CmntText">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmntCancel.CancelDt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmntCancel.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmntCancel.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmntCancel.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderCmntCancel.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderPart.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderPart.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderPart.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderPart.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderPartCancel.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderPartCancel.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderPartCancel.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustOrderPartCancel.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.TlCustShiptoAversion">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustShiptoAversion.CustShiptoAversionId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustShiptoAversion.ShipToNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustShiptoAversion.NagsPrefix">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustShiptoAversion.NagsNumber">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustShiptoAversion.Color">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustShiptoAversion.Hardware">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustShiptoAversion.TradeMark">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustShiptoAversion.Vendor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustShiptoAversion.DotNumber">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustShiptoAversion.SundryMarketBrand">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustShiptoAversion.Notes">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustShiptoAversion.Status">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlCustShiptoAversion.MarketingBrand">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.TlInterchg">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlInterchg.NagsNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlInterchg.ReplacementNagsNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlInterchg.InsertDt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlInterchg.UserIdNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TLInvt.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TLInvt.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TLInvt.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TLInvt.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoad.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoad.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoad.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoad.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoadHist.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoadHist.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoadHist.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoadHist.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoadOrder.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoadOrder.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoadOrder.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoadOrder.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoadOrderHist.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoadOrderHist.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoadOrderHist.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlLoadOrderHist.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPackersProdsetting.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPackersProdsetting.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPackersProdsetting.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPackersProdsetting.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPackersProjection.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPackersProjection.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPackersProjection.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPackersProjection.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPermission.PermissionId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPermission.RoleId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPermission.ResourceId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPermission.CreatePermission">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPermission.ViewPermission">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPermission.EditPermission">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPermission.DeletePermission">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPermission.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPermission.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPermission.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlPermission.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlRedirectList.ShipRedirectId">
+            <summary>
+            /
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlRedirectList.RedirectName">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlRedirectList.TopsCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlRedirectList.ShipToNo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlResources.ResourceID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlResources.ResourceName">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlResources.ResourceATTR">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlResources.ResourceATTRValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlRoles.RoleId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlRoles.RoleName">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlRoles.Description">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlRoles.Active">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlRoles.UserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlRoles.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlRoles.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlRoles.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.TlSundryPart">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUserRoles.UserRoleId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUserRoles.UserId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUserRoles.RoleId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUserRoles.InsertUserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUserRoles.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUserRoles.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUserRoles.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUsers.UserId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUsers.FirstName">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUsers.LastName">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUsers.Email">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUsers.PhoneNumber">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUsers.IsActive">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUsers.CSR_Inits">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUsers.InsertUserId">
+            <summary>
+            Record Insert user id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUsers.UpdateUserId">
+            <summary>
+            Record update user Id
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUsers.InsertDate">
+            <summary>
+            Record insert date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUsers.UpdateDate">
+            <summary>
+            Record updated date
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.ValidParm">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.Zipcode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.Zipcode.CountryCd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.Zipcode.ZipCd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.Zipcode.CityCd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.Zipcode.StateCd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.Zipcode.CityNm">
+            <summary>
+            
+            </summary>
+        </member>
+    </members>
+</doc>

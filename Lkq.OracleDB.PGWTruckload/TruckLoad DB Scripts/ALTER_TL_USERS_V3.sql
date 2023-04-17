@@ -1,0 +1,8 @@
+﻿
+
+
+ALTER TABLE TRUCKLOAD.TL_USERS
+Modify 
+(
+    PHONE_NUMBER varchar2(15)  Null
+)

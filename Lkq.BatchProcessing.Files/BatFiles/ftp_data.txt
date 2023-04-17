@@ -1,0 +1,17 @@
+wins_cust_server=wins04.lkq.lkqx.net
+wins_cust_directory=/winsdist_186/TestWINS/intf/in/cust
+wins_aversion_directory=/winsdist_186/TestWINS/intf/in/tma
+wins_user=winstest
+wins_pwd=ch1LL1t3st
+ftp_script_path=c:\users\axgurusamy\Batch
+SourceFilePath=\\rocargappd01.lkq.lkqx.net\zdrive\ARGMaint\Batch
+dwhs_server=dwhaur1vora01.lkq.lkqx.net
+dwhs_directory=/prod/arg/dss/holddata
+dwhs_user=glsb0011
+dwhs_pwd=crazy007
+scm_server=argaur2vque106.lkq.lkqx.net
+scm_directory=/port/code01/data
+scm_uname=portmgr
+scm_pwd=L1nuxR0cks
+DataPath=\\rocargappd01.lkq.lkqx.net\zdrive\ARGMaint\Batch
+WorkArea=C:\Users\axgurusamy\Batch

@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netcoreapp2.0;netcoreapp3.0;netcoreapp3.1;net5.0</TargetFrameworks>
+    <PackageId>Lkq.PGWTruckload</PackageId>
+    <authors>LKQ Developer</authors>
+    <PackageTags>PGWTruckload</PackageTags>
+    <Description>Data models for PGWTruckload</Description>
+    <AssemblyName>Lkq.Models.PGWTruckload</AssemblyName>
+    <RootNamespace>Lkq.Models.PGWTruckload</RootNamespace>        
+    <RepositoryUrl>https://gitlab.lkqdev.com/ecomm/PGWTruckload</RepositoryUrl>
+    <NeutralLanguage>en</NeutralLanguage>
+    <PackageProjectUrl></PackageProjectUrl>
+    <Company>LKQ</Company>
+    <Copyright>LKQ Corp</Copyright>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DocumentationFile>Lkq.Models.PGWTruckload.xml</DocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <DocumentationFile>Lkq.Models.PGWTruckload.xml</DocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DocumentationFile>Lkq.Models.PGWTruckload.xml</DocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <DocumentationFile>Lkq.Models.PGWTruckload.xml</DocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="TlArgPartMaster.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+  </ItemGroup>
+
+</Project>

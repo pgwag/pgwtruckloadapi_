@@ -1,0 +1,4 @@
+ALTER TABLE TL_CUST_ORDER_PART ADD 
+(PART_WGT  NUMBER(10,0));
+
+COMMENT ON COLUMN TL_CUST_ORDER_PART.PART_WGT IS 'Part Weight + Box-Weight. Value comes from AIMBOCS in Batch Processing';

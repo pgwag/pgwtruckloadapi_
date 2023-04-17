@@ -1,0 +1,13 @@
+﻿
+
+Insert into  TRUCKLOAD.TL_CUST_ORDER_PROFILE (USER_ID_NO
+,UPDATE_USER_ID_NO,UPDATE_DT,TOPS_CODE,PHONE_NO,ORDER_NO,INVOICING_FORMAT,INTL_PHONE,INTL_FAX,INSERT_DT,FAX_PHONE_NO,EMAIL_ADDR,CUST_NO,CSR_INITS,
+CREDIT_RATING_CD,CREDIT_MGR_NM,CONTACT,BRANCH_GEO_ZONE,BRANCH_GEO_AREA,AR_NO,ARG_GEO_ZONE,ARG_GEO_AREA,ALT_PHONE_NO,ALT_INTL_PHONE,ALT_INTL_FAX,ALT_FAX,
+ALT_EMAIL_ADDR,ALT_CONTACT,ACTIVE_IND) 
+Select  'OFS005', null, null,ship.TOPS_CODE, ship.Phone_no,ord.order_no,ship.INVOICE_FORMAT_CD,ship.intl_phone, ship.intl_fax, null ,ship.Fax_Phone_no, ship.email_addr, ship.Ship_TO_No, ship.CSR_Inits, 
+cust.CREDIT_RATING_CD,cust.CREDIT_MGR_NM,ship.contact, ship.BRANCH_GEO_ZONE, ship.BRANCH_GEO_AREA, cust.AR_NO, ship.ARG_GEO_ZONE,ship.ARG_GEO_AREA, ship.ALT_PHONE_NO, ship.ALT_INTL_PHONE, ship.ALT_INTL_FAX, ship.ALT_FAX, 
+ship.ALT_EMAIL_ADDR, ship.ALT_CONTACT, ship.ACTIVE_IND  from TL_CUST_ORDER ord 
+left join TL_CUSTOMER_SHIPTO ship on ord.SHip_TO_no = ship.ship_TO_no
+left join TL_CUSTOMER  cust on ship.Cust_No = cust.Cust_no 
+where order_no not in 
+(Select order_no from TRUCKLOAD.TL_CUST_ORDER_PROFILE)

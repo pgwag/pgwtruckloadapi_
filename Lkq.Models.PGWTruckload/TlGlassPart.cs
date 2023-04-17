@@ -1,0 +1,77 @@
+﻿namespace Lkq.Models.PGWTruckload
+{
+    public partial class TlGlassPart
+    {
+        public int PartUidNo { get; set; }
+        public string NagsNo { get; set; }
+        public string ColorCd { get; set; }
+        public string HdweInd { get; set; }
+        public string MrktBrandCd { get; set; }
+        public string ArgPartNo { get; set; }
+        public string PartStatusCd { get; set; }
+        //public DateTime? NewDt { get; set; }
+        //public DateTime? ReadyToPriceDt { get; set; }
+        //public DateTime? AvailDt { get; set; }
+        //public DateTime? DiscontinueDt { get; set; }
+        //public int? PendSlashPartUidNo { get; set; }
+        //public DateTime? PendSlashDt { get; set; }
+        //public DateTime? SlashDt { get; set; }
+        //public int? SupplyPartUidNo { get; set; }
+        //public string DciNo { get; set; }
+        //public string PopCd { get; set; }
+        //public string InitStockCatgryCd { get; set; }
+        //public short? LtsPkgInQty { get; set; }
+        //public short? LtsPkgOutQty { get; set; }
+        //public string EuroSpecInd { get; set; }
+        //public string OemMfgInd { get; set; }
+        //public short? OrderMaxQty { get; set; }
+        //public short? OrderMultQty { get; set; }
+        //public string EstSalesCd { get; set; }
+        //public short? QtrlySalesQty { get; set; }
+        //public short? InitOrderQty { get; set; }
+        //public DateTime? InitOrderArrivalDt { get; set; }
+        //public string PendObsoleteInd { get; set; }
+        //public short? StartModelYr { get; set; }
+        //public short? EndModelYr { get; set; }
+        //public string QualityProblemInd { get; set; }
+        //public DateTime? QualityProblemDt { get; set; }
+        //public string QualityProblemUserIdNo { get; set; }
+        //public string NotPpgToolingInd { get; set; }
+        //public DateTime? NotPpgToolingDt { get; set; }
+        //public string NotPpgToolingUserIdNo { get; set; }
+        //public string RestrictOrderingInd { get; set; }
+        //public string RestrictOrderingUserIdNo { get; set; }
+        //public DateTime? RestrictOrderingDt { get; set; }
+        //public string PendDiscInd { get; set; }
+        //public DateTime? PendDiscDt { get; set; }
+        //public string PendDiscUserIdNo { get; set; }
+        //public string LimitSupplyInd { get; set; }
+        //public DateTime? LimitSupplyDt { get; set; }
+        //public string LimitSupplyUserIdNo { get; set; }
+        //public string SuspendPurchInd { get; set; }
+        //public DateTime? SuspendPurchDt { get; set; }
+        //public string SuspendPurchUserIdNo { get; set; }
+        //public string ChilliResourceInd { get; set; }
+        //public DateTime? ChilliResourceDt { get; set; }
+        //public string ChilliResourceUserIdNo { get; set; }
+        //public short? ChilliResourceQty { get; set; }
+        //public string StdSourceCd { get; set; }
+        //public decimal? BrchListPrice { get; set; }
+        //public string SupplyLowestSpaInd { get; set; }
+        //public string AgilityUpdateCd { get; set; }
+        //public DateTime? InsertDt { get; set; }
+        //public string UserIdNo { get; set; }
+        //public DateTime? UpdateDt { get; set; }
+        //public string UpdateUserIdNo { get; set; }
+        //public DateTime? ManuInitOrderArrivalDt { get; set; }
+        //public string ForecastCd { get; set; }
+        //public string InforPartCd { get; set; }
+        //public string InforMsgText { get; set; }S
+        //public DateTime? InforInsertDt { get; set; }
+        //public DateTime? InforUpdateDt { get; set; }
+        //public int? InforItemGroupNo { get; set; }
+        //public string ConsignPartInd { get; set; }
+        //public string ConsignTypeCd { get; set; }
+        //public string CostRestrictCd { get; set; }
+    }
+}

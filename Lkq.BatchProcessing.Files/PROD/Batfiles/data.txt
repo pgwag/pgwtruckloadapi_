@@ -1,0 +1,2 @@
+Database_key=GT20_Truckload
+DataPath=\\rocargappd01.lkq.lkqx.net\zdrive\Truckload\Batch

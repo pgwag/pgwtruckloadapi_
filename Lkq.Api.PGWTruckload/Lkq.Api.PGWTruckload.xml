@@ -1,0 +1,1346 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Lkq.Api.PGWTruckload</name>
+    </assembly>
+    <members>
+        <member name="T:Lkq.Api.PGWTruckload.Controllers.CSRController">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CSRController.#ctor(Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Lkq.Core.PGWTruckload.Interfaces.ICSREngine,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.CustomerController},Lkq.Core.PGWTruckload.Interfaces.IUserEngine)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CSRController.CreateCSROrder(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            
+            </summary>
+            <param name="file"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CSRController.BuildLoadUpload(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            
+            </summary>
+            <param name="file"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Lkq.Api.PGWTruckload.Controllers.CustomerController">
+            <summary>
+            Customer create and edit operations
+            </summary>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.#ctor(Lkq.Core.PGWTruckload.Interfaces.ICustomerEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.CustomerController})">
+            <summary>
+            Get the data for Customer Info Tab for a  customer Id 
+            </summary>
+            <param name="customerEngine"></param>
+            <param name="apiResponse"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.Customer(System.Int64)">
+            <summary>
+            Get the Customer by Id
+            </summary>
+            <param name="customerId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.GetCustomerInformation(System.Int64)">
+            <summary>
+            Get the Customer Information based  on Customer Number
+            </summary>
+            <param name="customerId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.CustomerSummary(System.Int64,Lkq.ViewModel.PGWTruckload.CustomerSummaryItem,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String,System.Boolean)">
+            <summary>
+            Gets the List of  customer details based on the id 
+            </summary>
+            <param name="filters"></param>
+            <param name="customerId"></param>
+            <param name="pageSize"></param>
+            <param name="pageNumber"></param>
+            <param name="sortOrder"></param>
+            <param name="sortColumn"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.CustomerSummary(System.String,Lkq.ViewModel.PGWTruckload.CustomerSummaryItem,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String,System.Boolean)">
+            <summary>
+            Gets the List of  customer details based on the keyword 
+            </summary>
+            <param name="keyword"></param>
+             <param name="filters"></param>
+            <param name="pageSize"></param>
+            <param name="pageNumber"></param>
+            <param name="sortOrder"></param>
+            <param name="sortColumn"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.GetCustomerHistory(System.Int64)">
+            <summary>
+            Get the Customer History based  on Customer Id
+            </summary>
+            <param name="customerId"></param>        
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.GetSparesInfo(System.Int64)">
+            <summary>
+             Get Spare Info by Customer Id
+            </summary>
+            <param name="customerId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.GetCustomerProfile(System.Int64)">
+            <summary>
+             Get Customer Profile by Customer Id
+            </summary>
+            <param name="customerId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.CustomerShipToSummaryById(System.Int64,Lkq.ViewModel.PGWTruckload.CustomerSummaryItem,System.Int64,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get List of ShipTo Customers for a master Customer if shipTo Customer Id is 0.  Can also filter single shipTo Customer by passing ShipToCustomer Id
+            </summary>
+            <param name="masterCustomerId"></param>
+            <param name="filters"></param>
+            <param name="shipToCustomerId"></param>
+            <param name="pageSize"></param>
+            <param name="pageNumber"></param>
+            <param name="sortOrder"></param>
+            <param name="sortColumn"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.CustomerShipToSummaryByKeyword(System.Int64,Lkq.ViewModel.PGWTruckload.CustomerSummaryItem,System.String,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+             Get List of ShipTo Customers for a master Customer if shipTo Customer Id is 0.  Can also filter single shipTo Customer by passing keyword 
+            </summary>
+            <param name="masterCustomerId"></param>
+            <param name="filters"></param>
+            <param name="keyword"></param>
+            <param name="pageSize"></param>
+            <param name="pageNumber"></param>
+            <param name="sortOrder"></param>
+            <param name="sortColumn"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.Type">
+            <summary>
+            Get the Customer type
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.SIC">
+            <summary>
+            Get all SIC list
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.SalesManNumber">
+            <summary>
+            Get all sales man number list
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.LeadTime">
+            <summary>
+            Get all Lead Time list
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.ShipVia">
+            <summary>
+            Get all shipVia list
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.OrderType">
+            <summary>
+            Get all Order Type list
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.Country">
+            <summary>
+            Get the list of Country
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.State(System.String)">
+            <summary>
+            Get all  states by countryCd
+            </summary>
+            <param name="countryCd"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.Customer(Lkq.ViewModel.PGWTruckload.CustomerViewModel)">
+            <summary>
+            Save the Customer info in customer table
+            </summary>
+            <param name="customerInfoObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.ShiptoCustomer(Lkq.ViewModel.PGWTruckload.CustomerShipToViewModel)">
+            <summary>
+            Save the Customer info in shipto table
+            </summary>
+            <param name="shiptoDetails"></param>
+            <returns></returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:Lkq.Api.PGWTruckload.Controllers.CustomerController.UpdateCustomer(Lkq.ViewModel.PGWTruckload.CustomerViewModel)" -->
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.UpdateCustomerShipTo(Lkq.ViewModel.PGWTruckload.CustomerShipToViewModel)">
+            <summary>
+            Updating the Customer Ship To. 
+            </summary>
+            <param name="customerDetails"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.TopsCodeList">
+            <summary>
+            Get all  TOPSCode List for Redirect list
+            </summary>       
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.GetReDirectList(System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get all  Redirect List by Shipto Number
+            </summary>
+            <param name="ShiptoNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.ReDirectList(Lkq.ViewModel.PGWTruckload.RedirectListViewModel)">
+            <summary>
+            Save the Redirect List in RedirectList table
+            </summary>
+            <param name="redirectlistObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.UpdateReDirectList(Lkq.ViewModel.PGWTruckload.RedirectListViewModel)">
+            <summary>
+            Updating the Shipto Redirect List. 
+            </summary>
+            <param name="redirectDetails"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.DeleteReDirectList(Lkq.ViewModel.PGWTruckload.RedirectListViewModel)">
+            <summary>
+            Delete the Shipto Redirect List. 
+            </summary>
+            <param name="redirectDetails"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.NoteType">
+            <summary>
+            Get the Note type List
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.GetCustomerNotes(System.Int64,Lkq.ViewModel.PGWTruckload.CustomerNotesSummaryItem,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get all  Customer Notes by customer Id
+            </summary>
+            <param name="custNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.CustomerNote(Lkq.ViewModel.PGWTruckload.CustomerNoteViewModel)">
+            <summary>
+            Save the Customer Note in Customer Note table
+            </summary>
+            <param name="customerNoteObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.UpdateCustomerNote(Lkq.ViewModel.PGWTruckload.CustomerNoteViewModel)">
+            <summary>
+            Updating the Customer Note. 
+            </summary>
+            <param name="customerNoteDetails"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.DeleteCustomerNote(Lkq.ViewModel.PGWTruckload.CustomerNoteViewModel)">
+            <summary>
+            Delete the Customer Note. 
+            </summary>
+            <param name="customerNoteDetails"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.GetCustomerAversion(System.Int64,Lkq.ViewModel.PGWTruckload.CustomerAversionFilterViewModel,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get all  Customer aversion based on customer Id
+            </summary>
+            <param name="custNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.CustomerAversion(Lkq.ViewModel.PGWTruckload.CustAversionViewModel)">
+            <summary>
+            Save the Customer Aversion Details in Customer Aversion table
+            </summary>
+            <param name="customerAversionObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.UpdateCustomerAversion(Lkq.ViewModel.PGWTruckload.CustAversionViewModel)">
+            <summary>
+            Updating the Customer Aversion. 
+            </summary>
+            <param name="customerAversionDetails"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.DeleteCustomerAversion(Lkq.ViewModel.PGWTruckload.CustAversionViewModel)">
+            <summary>
+            
+            </summary>
+            <param name="custNote"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.NagsPrefix(System.String)">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.NagsNumber(System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.StateForTax">
+            <summary>
+            Get all tax list for state for tax
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.TaxRateCode">
+            <summary>
+            Get the list of all Tax rate code
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.AltTaxCode">
+            <summary>
+            Get the list of all Alt tax code
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.AltExemptCode">
+            <summary>
+            Get the list of all Alt exempt code
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.TaxableFlag">
+            <summary>
+            Get the list of all taxable flags
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.ExemptRateCode">
+            <summary>
+            Get the list of all Exempt rate code
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.GetValidateCustomerStatus(System.Int64)">
+            <summary>
+             Get Customer Deactivate by Customer Id
+            </summary>
+            <param name="customerId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.UpdateCustomerOrderStus(System.Int32,Lkq.Utilities.PGWTruckload.Paging.StatusFlag)">
+            <summary>
+            Updating the Customer Order Status. 
+            </summary>
+            <param name="customerDetails"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.ActiveBranches">
+            <summary>
+            Get the Active Branches
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.AreaRegion">
+            <summary>
+            Get the Area Region
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.Area">
+            <summary>
+            Get the Area
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.InvoiceFormat">
+            <summary>
+            Invoice Format
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Lkq.Api.PGWTruckload.Controllers.ExportController">
+            <summary>
+            BatchProcessOrder
+            </summary>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.ExportController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IExportEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.ExportController})">
+            <summary>
+            
+            </summary>
+            <param name="orderIntegrationEngine"></param>
+            <param name="apiResponse"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.ExportController.TransmittedOrder">
+            <summary>
+            Create the following files in the file server when change status to Transmitted - 1. Ocmt.dat 2. Ohdr.dat 3. Odtl.dat
+            </summary>       
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.ExportController.LoadLine">
+            <summary>
+            TruckLoad to SCM - Export a_vehicle_load_line file details
+            </summary>
+            <param></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.ExportController.VehicleLoad">
+            <summary>
+            TruckLoad to SCM - Export a_vehicle_load file details
+            </summary>
+            <param></param>
+            <returns></returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "T:Lkq.Api.PGWTruckload.Controllers.OrderController" -->
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IOrderEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.OrderController},Lkq.Core.PGWTruckload.Interfaces.IUserEngine)">
+            <summary>
+            Get the data for Orders Info Tab 
+            </summary>
+            <param name="orderEngine"></param>
+            <param name="apiResponse"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.Orders(System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the Orders list
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SearchByOrderNo(System.String,Lkq.ViewModel.PGWTruckload.OrderFilterViewModel,Lkq.Core.PGWTruckload.Enum.Status,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the orders list by order number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetOrderInfoByOrderNo(System.String,System.String)">
+            <summary>
+            Get the order detail by order number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetAltHeaderInfoByOrderNo(System.String,System.String)">
+            <summary>
+            Get the order alternate header details by order number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetLogisticByOrderNo(System.String,System.String)">
+            <summary>
+            Get the order logistic detail by order number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.CustomerOrderProfile(System.String,System.String)">
+            <summary>
+            Get the customer order profile by order number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SearchByCustNo(System.Nullable{System.Int32},Lkq.ViewModel.PGWTruckload.OrderFilterViewModel,Lkq.Core.PGWTruckload.Enum.Status,System.String,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum)">
+            <summary>
+            Get the orders list by customer number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SearchByKeyword(System.String,Lkq.ViewModel.PGWTruckload.OrderFilterViewModel,Lkq.Core.PGWTruckload.Enum.Status,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the orders list by keyword
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetOrdersByStatus(Lkq.Core.PGWTruckload.Enum.Status,Lkq.ViewModel.PGWTruckload.OrderFilterViewModel,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="status"></param>
+            <param name="filters"></param>
+            <param name="pageSize"></param>
+            <param name="pageNumber"></param>
+            <param name="sortOrder"></param>
+            <param name="sortColumn"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SearchByPartNo(System.String,Lkq.ViewModel.PGWTruckload.OrderFilterViewModel,Lkq.Core.PGWTruckload.Enum.Status,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the orders list by Part number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetCustExportProfileByOrderNo(System.String,System.String)">
+            <summary>
+            Get the export profile order detail by order number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetOrderLinesByOrderNo(System.String,System.String,Lkq.ViewModel.PGWTruckload.OrderLinesFilterViewModel,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the order Lines detail by order number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetAIMBOCSByOrderNo(System.String,System.String)">
+            <summary>
+            Get the AIMBOCS order detail by order number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetOrderNotesByOrderNo(System.String,System.String,Lkq.ViewModel.PGWTruckload.commentsNotesFiltersViewModel,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the order customer and shipto notes by order number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetOrderLineNotesByOrderNo(System.String,System.Int32,System.String,Lkq.ViewModel.PGWTruckload.commentsNotesFiltersViewModel,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the Notes for orderlines
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetOrderHeaderInfoByOrderNo(System.String,System.String)">
+            <summary>
+            Get the order header Info detail by order number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SearchClosedOrdersByOrderNo(System.String,Lkq.Core.PGWTruckload.Enum.Status,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the closed orders list by order no
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SearchClosedOrdersByCustNo(System.Int64,Lkq.Core.PGWTruckload.Enum.Status,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the closed orders list by customer no
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SearchClosedOrdersByKeyword(System.String,Lkq.Core.PGWTruckload.Enum.Status,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the closed orders list by keyword
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetListOfPartNos(System.String,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the list of part numbers for closed orders
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SearchClosedOrdersByPartNo(System.String,Lkq.Core.PGWTruckload.Enum.Status,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the closed orders list by part no
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SearchClosedOrdersByInvoiceDate(System.String,System.String,Lkq.Core.PGWTruckload.Enum.Status,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the closed orders list by invoice date
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SearchClosedOrdersByInvoiceNo(System.Int64,Lkq.Core.PGWTruckload.Enum.Status,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the closed orders list by invoice No
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SearchClosedOrdersByOrderStatus(System.String,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the closed orders list by order status
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SearchClosedOrders(Lkq.ViewModel.PGWTruckload.SearchViewModel,Lkq.ViewModel.PGWTruckload.OrderHistoryFilterViewModel,Lkq.Core.PGWTruckload.Enum.Status,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String,System.Boolean)">
+            <summary>
+            Search closed orders
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.CreateOpenOrder(Lkq.ViewModel.PGWTruckload.OrderAltHeaderViewModel)">
+            <summary>
+            Save alt header orders
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SaveReinvoice(System.String)">
+            <summary>
+            Save ReInvoice
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetOrderIconInfoByOrderNo(System.String,System.String)">
+            <summary>
+            Get the order Icon Info detail by order number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.PriceType">
+            <summary>
+            Get Price Type
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.StatusList">
+            <summary>
+            Get all status
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.RoutingList">
+            <summary>
+             Get routing list
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.AddOnList">
+            <summary>
+             Get add on list
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.UpdateOrder(Lkq.ViewModel.PGWTruckload.OrderDetailViewModel)">
+            <summary>
+            Update the Order
+            </summary>
+            <param name = "editOrder" ></param >
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.UpdateOrderLine(Lkq.ViewModel.PGWTruckload.OrderLineViewModel)">
+            <summary>
+            Update the Order Line
+            </summary>
+            <param name = "editOrderLine"></param >
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.DeleteOrderLine(Lkq.ViewModel.PGWTruckload.OrderLineViewModel)">
+            <summary>
+            Delete the Order Lin
+            </summary>
+            <param name="deleteOrderLine"></param>
+            <returns></returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetPartsInfoFromMaster(System.String)" -->
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.CreateOrderLine(Lkq.ViewModel.PGWTruckload.CreateOrderLineViewModel)">
+            <summary>
+            Save order Line
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetOptimizeOrder(System.String,System.Int32,System.String,Lkq.ViewModel.PGWTruckload.OptimizeOrderFilterViewModel,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the optimize orders by order number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.UpdateOptimizeOrder(System.Collections.Generic.List{Lkq.ViewModel.PGWTruckload.OptimizedOrderScheduleDataViewModel})">
+            <summary>
+            Update the Optimize Order
+            </summary>
+            <param name = "editOptimizeOrder"></param >
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetOrderListForCombineOrder(System.String,Lkq.ViewModel.PGWTruckload.OrderListFiltersViewModel,Lkq.Utilities.PGWTruckload.Paging.SearchByCustnmOrKeyword,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the orders list by order number/keyword for combine order
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.CustOrderCmntType">
+            <summary>
+            Get the Comment type List
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.CustOrderComment(Lkq.ViewModel.PGWTruckload.CustOrderCmntViewModel)">
+            <summary>
+            Save the Order Comment in Cust Order Comment table
+            </summary>
+            <param name="custOrderCmnt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.UpdateCustOrderCmnt(Lkq.ViewModel.PGWTruckload.CustOrderCmntViewModel)">
+            <summary>
+            Update the Cust Order Comment
+            </summary>
+            <param name = "editCustOrderCmnt"></param >
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.DeleteOrderLine(Lkq.ViewModel.PGWTruckload.CustOrderCmntViewModel)">
+            <summary>
+            Delete the Cust Order Comment
+            </summary>
+            <param name="deleteCustOrderCmnt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SaveCombineOrder(System.Collections.Generic.List{Lkq.ViewModel.PGWTruckload.OrderList},System.String,System.Int32,System.Int32)">
+            <summary>
+            Save order Part
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.BreakOrderSearch(Lkq.ViewModel.PGWTruckload.SearchBreakOrdersViewModel,Lkq.ViewModel.PGWTruckload.BreakOrderFiltersViewModel,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Search Break orders
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.AIMBOCSBreakOrderDetails(System.String)">
+            <summary>
+            Get the AIMBOCS order detail by order number for Break orders
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetBreakOrderSequence">
+            <summary>
+            Get the sequence of break order
+            </summary>
+            <returns></returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:Lkq.Api.PGWTruckload.Controllers.OrderController.UpdateBreakOrderCriteria(Lkq.ViewModel.PGWTruckload.AIMBOCSViewModel)" -->
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SaveBreakOrderRearrangedSequence(System.Collections.Generic.List{Lkq.ViewModel.PGWTruckload.BreakOrderRearrangedSeqViewModel})">
+            <summary>
+            Save Break Order Rearranged Sequence
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.CustomerSummary(System.String,Lkq.ViewModel.PGWTruckload.CustomerSummaryItem,Lkq.Utilities.PGWTruckload.Paging.SearchByCustnmOrKeyword,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Gets the List of active shipto customer details based on the Customerid or Keyword
+            </summary>
+            <param name="searchValue"></param>
+            <param name="filters"></param>
+            <param name="searchBy"></param>
+            <param name="customerId"></param>
+            <param name="pageSize"></param>
+            <param name="pageNumber"></param>
+            <param name="sortOrder"></param>
+            <param name="sortColumn"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.ExportTransmitOrder(System.String,System.Boolean)">
+            <summary>
+            To send transmit Order details for WINS (Ohdr.dat,ocmt.dat,Odtl.dat)
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetScheduleCSV(System.String)">
+            <summary>
+            Get Schedule CSV By order number
+            </summary>
+            <param name="orderNo">Send multiple order number with comma separation</param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetOptimizationCSV(System.String)">
+            <summary>
+            Get Optimization CSV By order number
+            </summary>
+            <param name="orderNo">Send multiple order number with comma separation</param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetBreakOrderPreview(System.String,System.Int32,System.Int32)">
+            <summary>
+            Get the break order preview
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.UpdateBreakOrder(System.Collections.Generic.List{Lkq.ViewModel.PGWTruckload.BreakOrderEditViewModel},System.Int32,System.Int32)">
+            <summary>
+             Update the Break Order
+            </summary>
+            <param name="editOrder"></param>
+            <param name="loadMaxPallet"></param>
+            <param name="loadMaxWeight"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetTransmitOrder(System.String,System.Int32,System.String,System.String,Lkq.ViewModel.PGWTruckload.TransmitOrderFilterViewModel,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the Transmit orders by order number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.UpdateTransmitOrder(System.Collections.Generic.List{Lkq.ViewModel.PGWTruckload.TransmitOrderScheduleDataViewModel})">
+            <summary>
+            Update the Transmit Order
+            </summary>
+            <param name = "editTransmitOrder"></param >
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SendOrderDetailsToAimbocs(System.String)">
+             <summary>
+            Send Order Details To Aimbocs
+             </summary>
+             <param name="orderNo"></param>
+             <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.StockoutReportEmail(System.String,System.Boolean)">
+            <summary>
+            
+            </summary>
+            <param name="orderNo"></param>
+            <param name="ondemand"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetScheduleLTLOrders(Lkq.ViewModel.PGWTruckload.ScheduleLTLFilterViewModel,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the Schedule LTL Orders
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.UpdateScheduleLTLDt(System.Collections.Generic.List{Lkq.ViewModel.PGWTruckload.ScheduleLTLUpdateSchDtViewModel})">
+            <summary>
+            Update the Break Order Criteria
+            </summary>
+            <param name = "scheduleDate"></param >
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetOptimisedOrdersForBuildload(System.String,Lkq.ViewModel.PGWTruckload.BuildLoadSorting,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the Optimized TL/LTL Orders for Build Load
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetBuildLoadMod">
+            <summary>
+            Get the Optimized TL/LTL Orders for Build Load
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.UpdateBuildLoad(System.Collections.Generic.List{Lkq.ViewModel.PGWTruckload.BuildLoadSorting},System.Int32)">
+            <summary>
+            Update the Build Load Details
+            </summary>        
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetLoadHistory(System.String,System.Nullable{System.Int32},System.String,System.String,Lkq.ViewModel.PGWTruckload.BuildLoadViewModel,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the Build Load History List
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetLoadHistoryDetails(System.Int32,Lkq.ViewModel.PGWTruckload.BuildLoadHistoryViewModel,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the for Build Load History Details view 
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetLoadByOrderNo(System.String,System.Int32,System.Int32)">
+            <summary>
+            Get All Loads Based on order Number
+            </summary>
+            <param name="orderNo"></param>
+            <param name="pageSize"></param>
+            <param name="pageNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.DeleteOpenOrder(System.String)">
+            <summary>
+             Delete the open order
+            </summary>
+            <param name="orderNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SendOrdersforPricing(System.String)">
+             <summary>
+            Send Order Details To Aimbocs
+             </summary>
+             <param name="orderNo"></param>
+             <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SendSORforBatch(System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="orderNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.CreateCreditMemo(Lkq.ViewModel.PGWTruckload.OrderAltHeaderViewModel)">
+            <summary>
+            Create Credit/ Debit Memo
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.CreateCreditMemoPart(Lkq.ViewModel.PGWTruckload.CreateOrderLineViewModel)">
+            <summary>
+            Create order Line for Credit MEmo
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.UpdateCreditMemo(Lkq.ViewModel.PGWTruckload.OrderDetailViewModel)">
+            <summary>
+            Update Credit/ Debit Memo
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.UpdateCreditMemoPart(Lkq.ViewModel.PGWTruckload.OrderLineViewModel)">
+            <summary>
+            Update order Line for Credit/Debit Memo
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetLoadOrders(System.Int32)">
+            <summary>
+            Get the order details by load no
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.ValidateOrders(System.Collections.Generic.List{System.String})">
+            <summary>
+            Validate the orders
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.BuildloadPreview(System.Collections.Generic.List{Lkq.ViewModel.PGWTruckload.BuildLoadPrevInputViewModel},System.Int32,Lkq.ViewModel.PGWTruckload.BuildLoadSorting,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Preview the build load
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.CreditMemoReasons">
+            <summary>
+            Get all credit memmo reasons
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetCreditMemoParts(System.String,System.String)">
+            <summary>
+            Get all status
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetPartQtyInfo(System.String)">
+            <summary>
+            Get available qty and onhand qty info
+            </summary>
+            <param name="partNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetClosedOrderPartCreditMemo(System.Int32,System.String,System.Int64,Lkq.ViewModel.PGWTruckload.ClosedOrderPartsCreditMemo,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get Closed Order Part For Credit Memo
+            </summary>
+            <param name="orderNo"></param>
+            <param name="partNo"></param>
+            <param name="custNo"></param>
+            <param name="filters"></param>
+            <param name="pageSize"></param>
+            <param name="pageNumber"></param>
+            <param name="sortOrder"></param>
+            <param name="sortColumn"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.SearchByCustPo(System.String,Lkq.ViewModel.PGWTruckload.OrderFilterViewModel,Lkq.Core.PGWTruckload.Enum.Status,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the orders list by Part number
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Lkq.Api.PGWTruckload.Controllers.OrderIntegrationController">
+            <summary>
+            BatchProcessOrder
+            </summary>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderIntegrationController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IOrderIntegrationEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.OrderIntegrationController})">
+            <summary>
+            
+            </summary>
+            <param name="orderIntegrationEngine"></param>
+            <param name="apiResponse"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderIntegrationController.ExportOrderComments(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="orderStatus"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderIntegrationController.ExportOrderLines">
+            <summary>
+            TruckLoad to SCM - Export a_vehicle_load_line file details
+            </summary>
+            <param name=""></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IPackersEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.PackersController})">
+            <summary>
+            Get the data for Packers Settings
+            </summary>
+            <param name="packersEngine"></param>
+            <param name="apiResponse"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.PackersSettings">
+            <summary>
+            Get all Packers Settings
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.PackersProjection(System.DateTime,System.DateTime,Lkq.ViewModel.PGWTruckload.PackersProjectionViewModel,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get Packers Projections based on schedule Dates
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.SavePackersProductivitySetting(System.Collections.Generic.IEnumerable{Lkq.ViewModel.PGWTruckload.PackersSettingViewModel})">
+            <summary>
+            Save the PackersProductivity info
+            </summary>
+            <param name="packersProductivityInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.UpdatePackersProjection(System.Collections.Generic.IEnumerable{Lkq.ViewModel.PGWTruckload.PackersProjectionViewModel})">
+            <summary>
+            Update the Packers Projection info
+            </summary>
+            <param name="packersprojectionInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Lkq.Api.PGWTruckload.Controllers.PartsInventoryController">
+            <summary>
+            Inventory Operations
+            </summary>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PartsInventoryController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IPartsInventoryEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.PartsInventoryController})">
+            <summary>
+            Get the data for PartInventory Info Tab for a PartN
+            </summary>
+            <param name="partsinventoryrEngine"></param>
+            <param name="apiResponse"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PartsInventoryController.PartsInventorySummary(System.String,Lkq.ViewModel.PGWTruckload.PartsInventoryViewDetails,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Gets the List of Parts Inventory details based on the parts
+            </summary>
+            <param name="partName"></param>
+            <param name="filters"></param>
+            <param name="pageSize"></param>
+            <param name="pageNumber"></param>
+            <param name="sortOrder"></param>
+            <param name="sortColumn"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PartsInventoryController.PartsInventoryLedger(System.Int32,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            Gets the List of Parts Ledger Inventory details
+            </summary>
+            <param name="partID"></param>
+            <param name="endDate"></param>
+            <param name="startDate"></param>
+            <param name="pageSize"></param>
+            <param name="pageNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Lkq.Api.PGWTruckload.Controllers.UserController">
+            <summary>
+            Manage the user activities 
+            </summary>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.UserController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IUserEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.UserController})">
+            <summary>
+            Get the data for User Mangement Tab  
+            </summary>
+            <param name="userEngine"></param>
+            <param name="apiResponse"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.UserController.Users(Lkq.ViewModel.PGWTruckload.UserFilterViewModel,System.Int32,System.Int32,System.String,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the List of Users
+            </summary>
+            <param name="searchUser"></param>
+            <param name="sortOrder"></param>
+            <param name="sortColumn"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.UserController.AddUser(Lkq.ViewModel.PGWTruckload.UserDetailsViewModel)">
+            <summary>
+            Save the User info in User table
+            </summary>
+            <param name="userView"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.UserController.UpdateUser(Lkq.ViewModel.PGWTruckload.UserDetailsViewModel)">
+            <summary>
+            Upate the user info in User table
+            </summary>
+            <param name="userView"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.UserController.GetRoles(System.String,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+            <summary>
+            Get the Roles
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.UserController.GetRoles(System.Int64)">
+            <summary>
+            Get the Roles by Id
+            </summary>
+            <param name="roleId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.UserController.AddRole(Lkq.ViewModel.PGWTruckload.RoleViewModel)">
+            <summary>
+            Save Role info in Role table
+            </summary>
+            <param name="roleView"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.UserController.EditRole(Lkq.ViewModel.PGWTruckload.RoleViewModel)">
+            <summary>
+            Edit the Role info in Role table
+            </summary>
+            <param name="roleView"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.UserController.Delete(System.Int64)">
+            <summary>
+            Delete the Roles. 
+            </summary>
+            <param name="roleId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.UserController.GetUserDetails">
+            <summary>
+            Get the User Details
+            </summary>
+            <returns></returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:Lkq.Api.PGWTruckload.Controllers.UserController.UpdatePermission(System.Collections.Generic.IList{Lkq.ViewModel.PGWTruckload.PermissionViewModel})" -->
+        <!-- Badly formed XML comment ignored for member "M:Lkq.Api.PGWTruckload.Middleware.TokenProviderAppBuilderExtensions.UseSimpleTokenProvider(Microsoft.AspNetCore.Builder.IApplicationBuilder,Lkq.Api.PGWTruckload.Middleware.TokenProviderOptions)" -->
+        <member name="T:Lkq.Api.PGWTruckload.Middleware.TokenProviderMiddleware">
+            <summary>
+            Token generator middleware component which is added to an HTTP pipeline.
+            This class is not created by application code directly,
+            extension method.
+            </summary>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Middleware.TokenProviderMiddleware.ToUnixEpochDate(System.DateTime)">
+            <summary>
+            Get this datetime as a Unix epoch timestamp (seconds since Jan 1, 1970, midnight UTC).
+            </summary>
+            <param name="date">The date to convert.</param>
+            <returns>Seconds since Unix epoch.</returns>
+        </member>
+        <member name="P:Lkq.Api.PGWTruckload.Middleware.TokenProviderOptions.Path">
+            <summary>
+            The relative request path to listen on.
+            </summary>
+            <remarks>The default path is <c>/token</c>.</remarks>
+        </member>
+        <member name="P:Lkq.Api.PGWTruckload.Middleware.TokenProviderOptions.Issuer">
+            <summary>
+             The Issuer (iss) claim for generated tokens.
+            </summary>
+        </member>
+        <member name="P:Lkq.Api.PGWTruckload.Middleware.TokenProviderOptions.Audience">
+            <summary>
+            The Audience (aud) claim for the generated tokens.
+            </summary>
+        </member>
+        <member name="P:Lkq.Api.PGWTruckload.Middleware.TokenProviderOptions.Expiration">
+            <summary>
+            The expiration time for the generated tokens.
+            </summary>
+            <remarks>The default is five minutes (300 seconds).</remarks>
+        </member>
+        <member name="P:Lkq.Api.PGWTruckload.Middleware.TokenProviderOptions.SigningCredentials">
+            <summary>
+            The signing key to use when generating tokens.
+            </summary>
+        </member>
+        <member name="P:Lkq.Api.PGWTruckload.Middleware.TokenProviderOptions.IdentityResolver">
+            <summary>
+            Resolves a user identity given a username and password.
+            </summary>
+        </member>
+        <member name="P:Lkq.Api.PGWTruckload.Middleware.TokenProviderOptions.NonceGenerator">
+            <summary>
+            Generates a random value (nonce) for each generated token.
+            </summary>
+            <remarks>The default nonce is a random GUID.</remarks>
+        </member>
+        <member name="T:Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse.CreateAPI200Response(System.Object)">
+            <summary>
+            Returns a 200 Status Code Response on successful eecution of a 
+            </summary>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse.CreateAPI202Response(System.Object)">
+            <summary>
+             Returns Status of 202 when API call is successful and thrown validation error. Return this method for while throwing custom validation occur.
+            </summary>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse.CreateAPI204Response(System.Object)">
+            <summary>
+            Returns a 204 Status Code Response on successful eecution of a update  / delete 
+            </summary>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse.CreateAPI400Response(System.Object)">
+            <summary>
+            Returns a  status code of 400 on failed execution of API call because of bad data / input
+            </summary>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse.CreateAPI403Response(System.Object)">
+            <summary>
+            Returns a 403 error for Forbidden Requests
+            </summary>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse.CreateAPI404Response(System.Object)">
+            <summary>
+            Returns a 404 error for Page / Resource/  Data not Found.
+            </summary>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse.CreateAPI400forBatchProcess(System.Object)">
+            <summary>
+            Returns a 400 error for Batch Processing.
+            </summary>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse.CreateAPIUserNotFound401Response(System.Object)">
+            <summary>
+            Returns a 404 error for Page / Resource/  User not Found.
+            </summary>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse.CreateAPI405Response(System.Object)">
+            <summary>
+            Returns a  status code of 400 on failed execution of API call because of bad data / input
+            </summary>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Lkq.Api.PGWTruckload.Model.PgwTruckloadApiResponse">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Lkq.Api.PGWTruckload.Model.PgwTruckloadApiResponse.StatusCode">
+            <summary>
+            API Response Code
+            </summary>
+        </member>
+        <member name="P:Lkq.Api.PGWTruckload.Model.PgwTruckloadApiResponse.Message">
+            <summary>
+            API Response Message
+            </summary>
+        </member>
+        <member name="P:Lkq.Api.PGWTruckload.Model.PgwTruckloadApiResponse.Result">
+            <summary>
+            API Response Result
+            </summary>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Model.PgwTruckloadApiResponse.CreateAPI200Response(System.Object)">
+            <summary>
+            Returns Status of 200 when API call is successful. Return this method for successful API Calls. 
+            </summary>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Model.PgwTruckloadApiResponse.CreateAPI202Response(System.Object)">
+            <summary>
+            Returns Status of 202 when API call is successful and thrown validation error. Return this method for while throwing custom validation occur. 
+            </summary>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Model.PgwTruckloadApiResponse.CreateAPI204Response(System.Object)">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Lkq.Api.PGWTruckload.Program">
+            <summary>
+            Main program routine
+            </summary>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Program.Main(System.String[])">
+            <summary>
+            Main Entry Point
+            </summary>
+            <param name="args"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Lkq.Api.PGWTruckload.Startup">
+            <summary>
+            Main startup class
+            </summary>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Startup.#ctor(Microsoft.Extensions.Configuration.IConfiguration,Microsoft.AspNetCore.Hosting.IWebHostEnvironment)">
+            <summary>
+            CTOR
+            </summary>
+            <param name="configuration"></param>
+            <param name="appEnv"></param>
+        </member>
+        <member name="P:Lkq.Api.PGWTruckload.Startup.Configuration">
+            <summary>
+            Configuration
+            </summary>
+        </member>
+        <member name="P:Lkq.Api.PGWTruckload.Startup.CurrentEnvironment">
+            <summary>
+            Environment
+            </summary>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Startup.ConfigureServices(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            This method gets called by the runtime. Use this method to add services to the container.
+            </summary>
+            <param name="services"></param>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Startup.Configure(Microsoft.AspNetCore.Builder.IApplicationBuilder,Microsoft.AspNetCore.Hosting.IWebHostEnvironment)">
+            <summary>
+            This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+            </summary>
+            <param name="app"></param>
+            <param name="env"></param>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.SwaggerFileOperationFilter.Apply(Microsoft.OpenApi.Models.OpenApiOperation,Swashbuckle.AspNetCore.SwaggerGen.OperationFilterContext)">
+            <summary>
+            
+            </summary>
+            <param name="operation"></param>
+            <param name="context"></param>
+        </member>
+    </members>
+</doc>

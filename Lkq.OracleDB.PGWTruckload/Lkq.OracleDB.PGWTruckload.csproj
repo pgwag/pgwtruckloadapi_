@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net5.0</TargetFramework>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Argmaint DB Scripts\CREATE_TL_CUSTOMER_REDIRECT_XREF.sql" />
+  </ItemGroup>
+
+</Project>

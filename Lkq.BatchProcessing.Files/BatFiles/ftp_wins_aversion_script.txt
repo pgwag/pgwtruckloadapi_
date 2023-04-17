@@ -1,0 +1,6 @@
+open wins04.lkq.lkqx.net
+winstest
+ch1LL1t3st
+cd /winsdist_186/TestWINS/intf/in/tma
+put \\rocargappd01.lkq.lkqx.net\zdrive\ARGMaint\Batch\DataOut\tmka_test_V1.dat
+quit

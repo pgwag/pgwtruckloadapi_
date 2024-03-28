@@ -9,7 +9,7 @@ namespace Lkq.ViewModel.PGWTruckload
         public string Mode { get { return _mode?.ToUpper(); } set { _mode = value?.ToUpper(); } }
         private string _shipTOAddress;
         public string ShiptoAddress { get { return _shipTOAddress?.ToUpper(); } set { _shipTOAddress = value?.ToUpper(); } }
-        public byte? OrderPalletQty { get; set; }
+        public int? OrderPalletQty { get; set; }
         public int? OrderWeight { get; set; }
         public decimal? PackersEstimated { get; set; }
         public int Sequence { get; set; }

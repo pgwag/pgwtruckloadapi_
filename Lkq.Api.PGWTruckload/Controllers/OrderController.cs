@@ -1,4 +1,5 @@
-﻿using Lkq.Api.PGWTruckload.Model;
+﻿using Asp.Versioning;
+using Lkq.Api.PGWTruckload.Model;
 using Lkq.Core.PGWTruckload.Common;
 using Lkq.Core.PGWTruckload.Enum;
 using Lkq.Core.PGWTruckload.Interfaces;

@@ -6,7 +6,6 @@ using Serilog;
 using Serilog.AspNetCore;
 using System;
 using System.IO;
-using Lkq.Web;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using System.Configuration;

@@ -11,7 +11,6 @@ using Lkq.Data.PGWTruckload.Contracts;
 using Lkq.Data.PGWTruckload.Interfaces;
 using Lkq.Utilities.PGWTruckload;
 using Lkq.Utilities.PGWTruckload.Interface;
-using Lkq.Web;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -21,10 +20,11 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
-using Microsoft.OpenApi.Models;
+//using Microsoft.OpenApi.Models;
 using System;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.OpenApi.Models;
 
 namespace Lkq.Api.PGWTruckload
 {
@@ -191,7 +191,7 @@ namespace Lkq.Api.PGWTruckload
            //     o.UseBuiltInSQL = false;
            // }
            //);
-            app.MakeSwaggerHome();
+         //   app.MakeSwaggerHome();
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapControllers();
@@ -202,13 +202,13 @@ namespace Lkq.Api.PGWTruckload
             });
 
             app.UseSwagger();
-            app.UseSwaggerUI(c =>
-            {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "Truckload API");// 
+            //app.UseSwaggerUI(c =>
+            //{
+            //    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Truckload API");// 
 
-                // To serve SwaggerUI at application's root page, set the RoutePrefix property to an empty string.
-                //c.RoutePrefix = string.Empty;
-            });
+            //    // To serve SwaggerUI at application's root page, set the RoutePrefix property to an empty string.
+            //    //c.RoutePrefix = string.Empty;
+            //});
            
         }
     }

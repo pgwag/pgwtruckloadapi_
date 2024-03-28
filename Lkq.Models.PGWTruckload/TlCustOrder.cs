@@ -64,8 +64,8 @@ namespace Lkq.Models.PGWTruckload
         public string ContainerText5 { get; set; }
         public string RetPalletCd { get; set; }
         public string ContainerTypeCd { get; set; }
-        public byte? LeadTimeDays { get; set; }
-        public byte? OrderPalletQty { get; set; }
+        public int? LeadTimeDays { get; set; }
+        public int? OrderPalletQty { get; set; }
         public string RoutingDesc { get; set; }
         public decimal? FreightAmt { get; set; }
         public string FreightTypeCd { get; set; }

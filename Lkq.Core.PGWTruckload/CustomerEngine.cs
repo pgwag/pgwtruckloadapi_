@@ -1896,7 +1896,7 @@ namespace Lkq.Core.PGWTruckload
                 bool Isvalidated = await ValidateShiptoCustomer(oCusttDetails);
                 if (Isvalidated)
                 {
-                    if ((oCusttDetails.SalesPersonCd != 7 && oCusttDetails.SalesPersonCd != 2) ||              //  7	EXPORT,  2- CANADA BRANCH
+                    if ((oCusttDetails.salesRespCd != 7 && oCusttDetails.salesRespCd != 2) ||              //  7	EXPORT,  2- CANADA BRANCH
                         (oCusttDetails.Addr3Text1 != null && oCusttDetails.Addr3Text2 != null && oCusttDetails.Addr3Text3 != null))
                     {
                         var result = _mapper.Map<TlCustomerShipto>(oCusttDetails);

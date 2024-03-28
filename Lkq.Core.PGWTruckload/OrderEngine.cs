@@ -2667,6 +2667,7 @@ namespace Lkq.Core.PGWTruckload
                 {
                     var result = await _orderRepository.GetCustOrderPartInfo(orderLines.OrderNo);
                     var orderLineDeleteData = result.Where(x => x.PartNo == orderLines.PartNo && x.LineNo == orderLines.LineNo).FirstOrDefault();
+                    
                     var orderLineCancelDet = _mapper.Map<TlCustOrderPartCancel>(orderLineDeleteData);
                     var retInsertValue = await _orderRepository.SaveOrderLineInCancel(orderLineCancelDet);
                     //Update inventory Part Quantity
@@ -4034,11 +4035,14 @@ namespace Lkq.Core.PGWTruckload
                         }
                         else
                         {
-                            return (Constants.NO_MAILID_FOUND, null);
+                            // JIRA TL-17
+                            csrEmail = string.Empty;
+                            //return (Constants.NO_MAILID_FOUND, null);
                         }
                     }
-
-                    if (!string.IsNullOrEmpty(userEmail) && !string.IsNullOrEmpty(csrEmail))
+                    // JIRA TL-17
+                    //if (!string.IsNullOrEmpty(userEmail) && !string.IsNullOrEmpty(csrEmail))
+                    if (!string.IsNullOrEmpty(userEmail))
                     {
                         resStockReport = await CompileStockoutReport(orderNo);
                         await objMailService.SendEmailAsync(resStockReport, userEmail, csrEmail);
@@ -5486,7 +5490,7 @@ namespace Lkq.Core.PGWTruckload
                         if (csrDetails != null && csrDetails.Count() > 0)
                         {
                             oStockReport.StockDetail.CsrName = csrDetails?.FirstOrDefault().FirstName.ToUpper() + " " + csrDetails?.FirstOrDefault().LastName.ToUpper();
-                            oStockReport.StockDetail.CsrPhoneNumber = csrDetails?.FirstOrDefault().PhoneNumber.ToString();
+                            oStockReport.StockDetail.CsrPhoneNumber = csrDetails?.FirstOrDefault().PhoneNumber?.ToString();
                         }
                     }
                     oStockReport.StockDetail.CustomerName = CustDetails.CustNm;

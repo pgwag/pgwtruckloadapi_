@@ -63,7 +63,11 @@ namespace Lkq.Data.PGWTruckload
             string userId = await _userService.GetLoggedOnUserId();
             var tlUser = await _unitOfWork.Repository<TlUsers>().GetByIdAsync(user.UserId);
             tlUser.UpdateUserId = userId;
-            tlUser.UpdateDate = ConvertToEasternTime(DateTime.UtcNow);            
+            tlUser.UpdateDate = ConvertToEasternTime(DateTime.UtcNow);
+            tlUser.IsActive = user.IsActive;
+            tlUser.FirstName=user.FirstName;
+            tlUser.LastName=user.LastName;
+            tlUser.PhoneNumber=user.PhoneNumber;
             var userRole = _unitOfWork.Repository<TlUserRoles>().FindAllAsync(x => x.UserId == Convert.ToInt32(user.UserId)).Result.FirstOrDefault();
             userRole.RoleId = roleId;
             userRole.UpdateUserId = userId;

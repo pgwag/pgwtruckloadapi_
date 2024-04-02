@@ -21,5 +21,7 @@
         private string _origPartNo;
         public int? OrigOrderQty { get; set; }
         public decimal? PrismPrice { get; set; }
+        public string CancelUserIdNo { get { return _cancelUserIdNo?.ToUpper(); } set { _cancelUserIdNo = value?.ToUpper(); } }
+        private string _cancelUserIdNo;
     }
 }

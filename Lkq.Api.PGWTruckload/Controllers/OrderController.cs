@@ -2330,9 +2330,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
                 _logger.LogError(ex.Message);
                 return this.BadRequest();
             }
-        }
-
-
+        }        
 
     }
 }

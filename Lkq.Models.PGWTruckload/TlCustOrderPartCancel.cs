@@ -94,6 +94,7 @@ namespace Lkq.Models.PGWTruckload
         public string AddOnPartInd { get; set; }
         public int? CanPartUidNo { get; set; }
         public string CanArgPartNo { get; set; }
+        public string CancelUserIdNo { get; set; }
     }
     
 }

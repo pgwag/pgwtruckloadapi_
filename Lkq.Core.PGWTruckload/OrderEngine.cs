@@ -1935,17 +1935,17 @@ namespace Lkq.Core.PGWTruckload
                 result.ContainerGstAmt = 0;
                 result.ContainerTaxAmt = 0;
 
-                //
                 result.RetPalletCd = orderDetails.FullSteelRackInd;
                 result.OrderPalletQty = 0;
                 result.OrderTakenByNm = "ARG";
-                result.RemitToNm = shiptoDetails.FirstOrDefault().CustNm;
-                result.RemitToAddr1 = shiptoDetails.FirstOrDefault().Addr1;
-                result.RemitToAddr2 = shiptoDetails.FirstOrDefault().Addr2;
-                result.RemitToCountryCd = shiptoDetails.FirstOrDefault().CountryCd;
-                result.RemitToCityNm = shiptoDetails.FirstOrDefault().CityNm;
-                result.RemitToZipCd = shiptoDetails.FirstOrDefault().ZipCd;
-                result.RemitToStateCd = shiptoDetails.FirstOrDefault().StateCd;
+                //JIRA TL-19  -- START
+                result.RemitToNm = CustDetails.CustNm;
+                result.RemitToAddr1 = CustDetails.Addr1;
+                result.RemitToAddr2 = CustDetails.Addr2;
+                result.RemitToCountryCd = CustDetails.CountryCd;
+                result.RemitToCityNm = CustDetails.CityNm;
+                result.RemitToZipCd = CustDetails.ZipCd;
+                result.RemitToStateCd = CustDetails.StateCd;//JIRA TL-19  -- END
                 result.UserId = await _userService.GetLoggedOnUserId();
                 result.SoldToCustNm = CustDetails.CustNm;
                 result.SoldToAddr1 = CustDetails.Addr1;
@@ -2666,9 +2666,9 @@ namespace Lkq.Core.PGWTruckload
                 if (orderLines != null)
                 {
                     var result = await _orderRepository.GetCustOrderPartInfo(orderLines.OrderNo);
-                    var orderLineDeleteData = result.Where(x => x.PartNo == orderLines.PartNo && x.LineNo == orderLines.LineNo).FirstOrDefault();
-                    
+                    var orderLineDeleteData = result.Where(x => x.PartNo == orderLines.PartNo && x.LineNo == orderLines.LineNo).FirstOrDefault();             
                     var orderLineCancelDet = _mapper.Map<TlCustOrderPartCancel>(orderLineDeleteData);
+                    orderLineCancelDet.CancelUserIdNo= await _userService.GetLoggedOnUserId();
                     var retInsertValue = await _orderRepository.SaveOrderLineInCancel(orderLineCancelDet);
                     //Update inventory Part Quantity
                     if (orderLineDeleteData.PartUidNo != null && orderLines.OrderQty > 0)
@@ -5651,13 +5651,13 @@ namespace Lkq.Core.PGWTruckload
                 result.LoadSequence = 1;
 
                 result.OrderTakenByNm = await _userEngine.GetCSRInitsbyEmail(emailID);
-                result.RemitToNm = shiptoDetails.FirstOrDefault().CustNm;
-                result.RemitToAddr1 = shiptoDetails.FirstOrDefault().Addr1;
-                result.RemitToAddr2 = shiptoDetails.FirstOrDefault().Addr2;
-                result.RemitToCountryCd = shiptoDetails.FirstOrDefault().CountryCd;
-                result.RemitToCityNm = shiptoDetails.FirstOrDefault().CityNm;
-                result.RemitToZipCd = shiptoDetails.FirstOrDefault().ZipCd;
-                result.RemitToStateCd = shiptoDetails.FirstOrDefault().StateCd;
+                result.RemitToNm = CustDetails.CustNm;
+                result.RemitToAddr1 = CustDetails.Addr1;
+                result.RemitToAddr2 = CustDetails.Addr2;
+                result.RemitToCountryCd = CustDetails.CountryCd;
+                result.RemitToCityNm = CustDetails.CityNm;
+                result.RemitToZipCd = CustDetails.ZipCd;
+                result.RemitToStateCd = CustDetails.StateCd;
                 result.UserId = await _userService.GetLoggedOnUserId();
                 result.SoldToCustNm = CustDetails.CustNm;
                 result.SoldToAddr1 = CustDetails.Addr1;

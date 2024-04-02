@@ -145,7 +145,7 @@ namespace Lkq.Data.PGWTruckload
 
                 entity.Property(e => e.PartUidNo)
                   .HasPrecision(7)
-                  .HasColumnName("PART_UID_NO");               
+                  .HasColumnName("PART_UID_NO");
 
                 entity.Property(e => e.VolBreakQty)
                     .HasPrecision(5)
@@ -5214,6 +5214,10 @@ namespace Lkq.Data.PGWTruckload
                     .HasMaxLength(15)
                     .IsUnicode(false)
                     .HasColumnName("CAN_ARG_PART_NO");
+                entity.Property(e => e.CancelUserIdNo)
+                  .HasMaxLength(7)
+                   .IsUnicode(false)
+                  .HasColumnName("CANCEL_USER_ID"); 
             });
 
             modelBuilder.Entity<TlSundryPart>(entity =>
@@ -7021,7 +7025,7 @@ namespace Lkq.Data.PGWTruckload
 
                 entity.Property(e => e.LoadEnvelopPallets)
                     .HasColumnType("NUMBER(20)")
-                    .HasColumnName("LOAD_ENVELOP_PALLETS");                
+                    .HasColumnName("LOAD_ENVELOP_PALLETS");
 
                 entity.Property(e => e.RouteNumber)
                     .HasColumnType("NUMBER(10)")
@@ -8320,14 +8324,14 @@ namespace Lkq.Data.PGWTruckload
                     .HasPrecision(6)
                     .HasColumnName("LAMI_REPACK_PIECES");
 
-              /*  entity.Property(e => e.ModifiedBy)
-                    .HasMaxLength(50)
-                    .IsUnicode(false)
-                    .HasColumnName("MODIFIED_BY");
+                /*  entity.Property(e => e.ModifiedBy)
+                      .HasMaxLength(50)
+                      .IsUnicode(false)
+                      .HasColumnName("MODIFIED_BY");
 
-                entity.Property(e => e.ModifiedDt)
-                    .HasColumnType("DATE")
-                    .HasColumnName("MODIFIED_DT"); */
+                  entity.Property(e => e.ModifiedDt)
+                      .HasColumnType("DATE")
+                      .HasColumnName("MODIFIED_DT"); */
 
                 entity.Property(e => e.OrderNo)
                     .HasMaxLength(13)
@@ -8462,7 +8466,7 @@ namespace Lkq.Data.PGWTruckload
 
                 entity.Property(e => e.LoadYellowPallets)
                     .HasColumnType("NUMBER(20)")
-                    .HasColumnName("LOAD_YELLOW_PALLETS");                              
+                    .HasColumnName("LOAD_YELLOW_PALLETS");
 
 
                 entity.Property(e => e.UserId)
@@ -9095,7 +9099,7 @@ namespace Lkq.Data.PGWTruckload
                 entity.ToView("VW_TL_PART_INVT", "TRUCKLOAD");
 
                 entity.Property(e => e.PartIdNo)
-                 .HasPrecision(7)                 
+                 .HasPrecision(7)
                  .HasColumnName("PART_UID_NO");
 
                 entity.Property(e => e.PartNumber)
@@ -9113,9 +9117,9 @@ namespace Lkq.Data.PGWTruckload
                 .IsUnicode(false)
                 .HasColumnName("RESTRICT_CATGRY_CD");
 
-               entity.Property(e => e.OnHandQuantity)
-                   .HasPrecision(8)
-                   .HasColumnName("ON_HAND_QTY");
+                entity.Property(e => e.OnHandQuantity)
+                    .HasPrecision(8)
+                    .HasColumnName("ON_HAND_QTY");
 
                 entity.Property(e => e.PurchaseOrderQuantity)
                   .HasPrecision(8)
@@ -9161,7 +9165,7 @@ namespace Lkq.Data.PGWTruckload
                 entity.Property(e => e.MemoCd)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasColumnName("MEMO_CD"); 
+                .HasColumnName("MEMO_CD");
 
                 entity.Property(e => e.PartStatusCd)
                 .HasMaxLength(1)
@@ -9172,7 +9176,7 @@ namespace Lkq.Data.PGWTruckload
                 .HasMaxLength(1)
                 .IsUnicode(false)
                 .HasColumnName("PRICE_REQUIRED_IND");
-                
+
             });
             modelBuilder.Entity<TlBuildLoadTemp>(entity =>
             {
@@ -9194,15 +9198,15 @@ namespace Lkq.Data.PGWTruckload
                 .HasColumnName("ROUTE_NO");
 
                 entity.Property(e => e.LoadSequence)
-                   .HasPrecision(5)                   
+                   .HasPrecision(5)
                    .HasColumnName("LOAD_SEQUENCE");
 
                 entity.Property(e => e.ScheduleDt)
                   .HasColumnType("DATE")
-                  .HasColumnName("SCHEDULE_DT");                  
+                  .HasColumnName("SCHEDULE_DT");
 
                 entity.Property(e => e.LoadNo)
-                  .HasPrecision(7)                  
+                  .HasPrecision(7)
                   .HasColumnName("LOAD_NO");
 
                 entity.Property(e => e.InsertDt)
@@ -9224,7 +9228,7 @@ namespace Lkq.Data.PGWTruckload
                 entity.ToView("VW_TL_SUNDRY_US_CAN_XREF_UID");
 
                 entity.Property(e => e.UsPartUidNo)
-                 .HasPrecision(7)                
+                 .HasPrecision(7)
                  .HasColumnName("US_PART_UID_NO");
 
                 entity.Property(e => e.CanPartUidNo)
@@ -9240,7 +9244,7 @@ namespace Lkq.Data.PGWTruckload
                .HasMaxLength(15)
                .IsUnicode(false)
                .HasColumnName("CAN_ARG_PART_NO");
-                
+
             });
 
             modelBuilder.Entity<VwLoadOrderCust>(entity =>
@@ -9253,9 +9257,9 @@ namespace Lkq.Data.PGWTruckload
                  .HasPrecision(7)
                  .HasColumnName("LOAD_NO");
 
-                entity.Property(e => e.LoadSequence)                 
+                entity.Property(e => e.LoadSequence)
                  .HasColumnName("LOAD_SEQUENCE")
-                 .HasDefaultValueSql("NULL") ;
+                 .HasDefaultValueSql("NULL");
 
                 entity.Property(e => e.ShipToNmCity)
                 .HasMaxLength(61)
@@ -9265,7 +9269,7 @@ namespace Lkq.Data.PGWTruckload
                 entity.Property(e => e.OrderNo)
                 .HasMaxLength(13)
                 .IsUnicode(false)
-                .HasColumnName("ORDER_NO");              
+                .HasColumnName("ORDER_NO");
 
             });
 

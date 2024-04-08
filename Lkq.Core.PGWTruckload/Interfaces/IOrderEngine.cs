@@ -100,8 +100,6 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         Task<bool> ComparePartsPallets(string orderNo);
         Task<OrderSummary> SearchByCustPo(string keyword, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
 
-
-
-
+        public Task<(bool, string)> RestoreDeletedOrder(string orderNo);
     }
 }

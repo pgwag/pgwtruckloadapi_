@@ -2330,7 +2330,34 @@ namespace Lkq.Api.PGWTruckload.Controllers
                 _logger.LogError(ex.Message);
                 return this.BadRequest();
             }
-        }        
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="orderNo"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("RestoreOrder/{orderNo}")]
+        [ClaimAuthorise(ResourceName.Orders, ResourceAtrribute.OrderStatusCd, ResourceType.Create)]
+        public async Task<IActionResult> RestoreOrder(string orderNo)
+        {
+            try
+            {               
+                var result = await _orderEngine.RestoreDeletedOrder(orderNo);
+                if (result.Item1 == true)
+                    return this.Ok(_apiResponse.CreateAPI200Response(result.Item2));
+                else if (result.Item1 == false )                    
+                    return this.Ok(_apiResponse.CreateAPI400Response(result.Item2));
+                else
+                    return this.BadRequest(_apiResponse.CreateAPI404Response());
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex.Message);
+                return this.Ok(_apiResponse.CreateAPI400Response(ex.Message));
+                //return this.BadRequest(ex.InnerException);
+            }
+        }
 
     }
 }

@@ -1,7 +1,9 @@
 ﻿using Lkq.Data.PGWTruckload.Interfaces;
 using Lkq.Models.PGWTruckload;
+using Oracle.ManagedDataAccess.Client;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -55,5 +57,10 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.Repository<VwPartInventory>().FindAllAsync(x => x.PartNumber.Replace(" ", "").ToUpper().Trim().Contains(PartNumberkeyword.Replace(" ", "").ToUpper().Trim()));
         }
+        public async Task<IEnumerable<VwOemPartInventory>> GetOemPartInventory(string PartNumberkeyword)
+        {
+            return await _unitOfWork.Repository<VwOemPartInventory>().FindAllAsync(x => x.OemPartNumber.Replace(" ", "").ToUpper().Trim().Contains(PartNumberkeyword.Replace(" ", "").ToUpper().Trim()));
+        }
+
     }
 }

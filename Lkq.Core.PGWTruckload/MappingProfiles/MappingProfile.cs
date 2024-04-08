@@ -11,16 +11,16 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
         public MappingProfile()
         {
             CreateMap<TlCustomer, CustomerViewModel>()
-                .ForMember(dest => dest.ServiceCharge, opt => opt.MapFrom(src => ReturnTrueFalse(src.ServiceCharge)))
+                .ForMember(dest => dest.ServiceCharge, opt => opt.MapFrom(src => ReturnOneZero(src.ServiceCharge)))
                  .ForMember(dest => dest.InterchgInd, opt => opt.MapFrom(src => ReturnTrueFalse(src.InterchgInd)))
                .ForMember(dest => dest.AllowSubstitutions, opt => opt.MapFrom(src => ReturnTrueFalse(src.AllowSubstitutions)))
                 .ForMember(dest => dest.AllowBackOrders, opt => opt.MapFrom(src => ReturnTrueFalse(src.AllowBackOrders)))
-                 .ForMember(dest => dest.MandatoryNotes, opt => opt.MapFrom(src => ReturnTrueFalse(src.MandatoryNotes)))
+                 .ForMember(dest => dest.MandatoryNotes, opt => opt.MapFrom(src => ReturnOneZero(src.MandatoryNotes)))
                  .ForMember(dest => dest.PalletRounding, opt => opt.MapFrom(src => ReturnTrueFalse(src.PalletRounding)))
-                  .ForMember(dest => dest.MandatoryPoNo, opt => opt.MapFrom(src => ReturnTrueFalse(src.MandatoryPoNo)))
+                  .ForMember(dest => dest.MandatoryPoNo, opt => opt.MapFrom(src => ReturnOneZero(src.MandatoryPoNo)))
                   .ForMember(dest => dest.Slc, opt => opt.MapFrom(src => ReturnTrueFalse(src.Slc)))
-                   .ForMember(dest => dest.StatementFlag, opt => opt.MapFrom(src => ReturnTrueFalse(src.StatementFlag)))
-                  .ForMember(dest => dest.PrintPriceAcknowledge, opt => opt.MapFrom(src => ReturnTrueFalse(src.PrintPriceAcknowledge)));
+                   .ForMember(dest => dest.StatementFlag, opt => opt.MapFrom(src => ReturnOneZero(src.StatementFlag)))
+                  .ForMember(dest => dest.PrintPriceAcknowledge, opt => opt.MapFrom(src => ReturnOneZero(src.PrintPriceAcknowledge)));
 
             CreateMap<TlAuditLogs, UserAuditViewModel>();
             CreateMap<UserAuditViewModel, TlAuditLogs>();
@@ -36,23 +36,23 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
             CreateMap<PermissionViewModel, TlPermission>();
 
             CreateMap<TlCustomer, CustomerDetailsViewModel>()
-                .ForMember(dest => dest.ServiceCharge, opt => opt.MapFrom(src => ReturnTrueFalse(src.ServiceCharge)))
+                .ForMember(dest => dest.ServiceCharge, opt => opt.MapFrom(src => ReturnOneZero(src.ServiceCharge)))
                 .ForMember(dest => dest.AllowBackOrders, opt => opt.MapFrom(src => ReturnTrueFalse(src.AllowBackOrders)))
                 .ForMember(dest => dest.AllowSubstitutions, opt => opt.MapFrom(src => ReturnTrueFalse(src.AllowSubstitutions)))
                 .ForMember(dest => dest.AllowBackOrders, opt => opt.MapFrom(src => ReturnTrueFalse(src.AllowBackOrders)))
-                .ForMember(dest => dest.MandatoryNotes, opt => opt.MapFrom(src => ReturnTrueFalse(src.MandatoryNotes)))
-                .ForMember(dest => dest.StatementFlag, opt => opt.MapFrom(src => ReturnTrueFalse(src.StatementFlag)))
-                 .ForMember(dest => dest.MandotoryPONumbers, opt => opt.MapFrom(src => ReturnTrueFalse(src.MandatoryPoNo)));
+                .ForMember(dest => dest.MandatoryNotes, opt => opt.MapFrom(src => ReturnOneZero(src.MandatoryNotes)))
+                .ForMember(dest => dest.StatementFlag, opt => opt.MapFrom(src => ReturnOneZero(src.StatementFlag)))
+                 .ForMember(dest => dest.MandotoryPONumbers, opt => opt.MapFrom(src => ReturnOneZero(src.MandatoryPoNo)));
 
             CreateMap<TlCustomerShipto, CustomerDetailsViewModel>()
                 // .ForMember(dest => dest.ActiveInd, opt => opt.MapFrom(src => ReturnTrueFalse(src.ActiveInd)))
                 .ForMember(dest => dest.AllowSubstitutions, opt => opt.MapFrom(src => ReturnTrueFalse(src.AllowSubstitutions)))
                 .ForMember(dest => dest.AllowBackOrders, opt => opt.MapFrom(src => ReturnTrueFalse(src.AllowBackOrders)))
                 .ForMember(dest => dest.ServiceCharge, opt => opt.MapFrom(src => ReturnTrueFalse(src.ServiceCharge)))
-                .ForMember(dest => dest.MandatoryNotes, opt => opt.MapFrom(src => ReturnTrueFalse(src.MandatoryNotes)))
-                .ForMember(dest => dest.MandotoryPONumbers, opt => opt.MapFrom(src => ReturnTrueFalse(src.MandatoryPoNo)))
-                .ForMember(dest => dest.StatementFlag, opt => opt.MapFrom(src => ReturnTrueFalse(src.StatementFlag)))
-            .ForMember(dest => dest.PrintPriceOnAck, opt => opt.MapFrom(src => ReturnTrueFalse(src.PrintPriceAcknowledge)));
+                .ForMember(dest => dest.MandatoryNotes, opt => opt.MapFrom(src => ReturnOneZero(src.MandatoryNotes)))
+                .ForMember(dest => dest.MandotoryPONumbers, opt => opt.MapFrom(src => ReturnOneZero(src.MandatoryPoNo)))
+                .ForMember(dest => dest.StatementFlag, opt => opt.MapFrom(src => ReturnOneZero(src.StatementFlag)))
+            .ForMember(dest => dest.PrintPriceOnAck, opt => opt.MapFrom(src => ReturnOneZero(src.PrintPriceAcknowledge)));
 
             CreateMap<TlCustomerShipto, SparesViewModel>();
             CreateMap<TlCustomer, CustomerProfileViewModel>();
@@ -631,6 +631,7 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
                 .ForMember(dest => dest.OverallCreditLimit, opt => opt.MapFrom(src => src.OverallCreditLimit));
             CreateMap<VwPartInventory, PartsInventoryViewDetails>();
             CreateMap<OrderCommentsViewModel, TlCustOrderCmnt>();
+            CreateMap<VwOemPartInventory, PartsInventoryViewDetails>();
         }
 
         private string ReturnYesNo(bool? value)
@@ -641,6 +642,10 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
         private bool? ReturnTrueFalse(string value)
         {
             return value == null ? null : value == "Y" ? true : false;
+        }
+        private int? ReturnOneZero(string value)
+        {
+            return value == null ? null : value == "Y" ? 1 : 0;
         }
 
         public DateTime ConvertToEasternTime(DateTime inputDt)

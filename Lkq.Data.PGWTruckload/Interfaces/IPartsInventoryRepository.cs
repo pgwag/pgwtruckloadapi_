@@ -21,5 +21,6 @@ namespace Lkq.Data.PGWTruckload.Interfaces
 
         Task<IEnumerable<TlInvtAudit>> GetInventoryLedger(int partID, DateTime StarDate, DateTime EndDate);
        Task<IEnumerable<VwPartInventory>> GetPartInventorySummary(string PartNumberkeyword);
+        Task<IEnumerable<VwOemPartInventory>> GetOemPartInventory(string PartNumberkeyword);
     }
 }

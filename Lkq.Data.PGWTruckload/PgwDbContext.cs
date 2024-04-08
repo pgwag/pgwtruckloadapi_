@@ -93,6 +93,7 @@ namespace Lkq.Data.PGWTruckload
         public virtual DbSet<VwPartInventory> VwPartInventory { get; set; }
         public virtual DbSet<VwCreditMemoParts> VwCreditMemoParts { get; set; }
         public virtual DbSet<TlBuildLoadTemp> TlBuildLoadTemp { get; set; }
+        public virtual DbSet<VwOemPartInventory> VwOemPartInventory { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -9271,6 +9272,59 @@ namespace Lkq.Data.PGWTruckload
                 .IsUnicode(false)
                 .HasColumnName("ORDER_NO");
 
+            });
+            modelBuilder.Entity<VwOemPartInventory>(entity =>
+            {
+                entity.HasNoKey();
+
+                entity.ToView("VW_TL_OEM_PART_INVT", "TRUCKLOAD");
+
+                entity.Property(e => e.PartIdNo)
+                 .HasPrecision(7)
+                 .HasColumnName("PART_UID_NO");
+
+                entity.Property(e => e.PartNumber)
+                .HasMaxLength(15)
+                .IsUnicode(false)
+                .HasColumnName("ARG_PART_NO");
+
+                entity.Property(e => e.OemPartNumber)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("OEM_PART_NO");
+
+                entity.Property(e => e.RestrictedCode)
+                .HasMaxLength(4)
+                .IsUnicode(false)
+                .HasColumnName("RESTRICT_CATGRY_CD");
+
+                entity.Property(e => e.OnHandQuantity)
+                    .HasPrecision(8)
+                    .HasColumnName("ON_HAND_QTY");
+
+                entity.Property(e => e.PurchaseOrderQuantity)
+                  .HasPrecision(8)
+                  .HasColumnName("PURCHASED_ORDERS");
+
+                entity.Property(e => e.Available)
+                   .HasPrecision(8)
+                   .HasColumnName("AVAILABLE");
+
+                entity.Property(e => e.Demand)
+                   .HasPrecision(8)
+                   .HasColumnName("DEMAND_ON");
+
+                entity.Property(e => e.OpenOrders)
+                   .HasPrecision(8)
+                   .HasColumnName("OPEN_ORDERS");
+
+                entity.Property(e => e.ClosedOrders)
+                   .HasPrecision(8)
+                   .HasColumnName("CLOSED_ORDERS");
+                entity.Property(e => e.PartType)
+                   .HasMaxLength(9)
+                   .IsUnicode(false)
+                   .HasColumnName("PART_TYPE");
             });
 
             modelBuilder.HasSequence("MICROSOFTSEQDTPROPERTIESS", "TRUCKLOAD");

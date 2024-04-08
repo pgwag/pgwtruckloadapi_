@@ -449,7 +449,6 @@ namespace Lkq.Core.PGWTruckload
 
                             //Create orderPart
                             lstOrderPart.ForEach(x => x.OrderNo = order.OrderNo);
-                            // Nila - complete() missing only here - TL-24
                             await _orderRepository.SaveOrderPart(lstOrderPart);
 
                             //Update order quantity in inventory part table

@@ -43,6 +43,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         /// <summary>
         /// Gets the List of Parts Inventory details based on the parts
         /// </summary>
+        /// <param name="partType"></param>
         /// <param name="partName"></param>
         /// <param name="filters"></param>
         /// <param name="pageSize"></param>
@@ -51,15 +52,18 @@ namespace Lkq.Api.PGWTruckload.Controllers
         /// <param name="sortColumn"></param>
         /// <returns></returns>
         [HttpGet]
-        [Route("SearchByParts/{partName}")]
+        [Route("SearchByParts/{partType}/{partName}")]
         
         [ProducesResponseType(typeof(PartsInventorySummary), 200)] // ok
-        public async Task<ActionResult<PartsInventorySummary>> PartsInventorySummary(string partName, [FromQuery] PartsInventoryViewDetails filters, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "PartNumber")
+        public async Task<ActionResult<PartsInventorySummary>> PartsInventorySummary(string partType,string partName, [FromQuery] PartsInventoryViewDetails filters, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "PartNumber")
         {
             try
             {
+                if (partName.Contains("%2F"))
+                    partName.Replace("@2F", "/");
+
                 _logger.LogInformation("Parts Inventory SearchByParts API Called");
-                var partsinventoryInfo = await _partsinventoryEngine.GetInventorySummaryByParts(partName, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var partsinventoryInfo = await _partsinventoryEngine.GetInventorySummaryByParts(partType, partName, filters, pageSize, pageNumber, sortOrder, sortColumn);
 
                 if (partsinventoryInfo != null && partsinventoryInfo.partsinventoryList.Count > 0)
                     return this.Ok(_apiResponse.CreateAPI200Response(partsinventoryInfo));

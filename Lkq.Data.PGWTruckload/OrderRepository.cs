@@ -1,8 +1,10 @@
 ﻿using Lkq.Data.PGWTruckload.Interfaces;
 using Lkq.Models.PGWTruckload;
+using Microsoft.Extensions.Configuration;
 using Oracle.ManagedDataAccess.Client;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Threading.Tasks;
 
 namespace Lkq.Data.PGWTruckload
@@ -989,5 +991,30 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.ExecuteStoredProcedure("begin TRUCKLOAD.p_tl_billing_only_order(:in_order_no,:in_ship_dt,:in_user_id); end;", input);
         }
+        public async Task<(string, string)> RestoreOrder(string orderNo, string userId, string connectionString)
+        {
+            using (OracleConnection conn = new OracleConnection(connectionString))
+            {
+                await conn.OpenAsync().ConfigureAwait(false);
+
+                using (OracleCommand cmd = new OracleCommand("Truckload.p_tl_restore_order", conn))
+                {
+                    var k = new
+                    {
+                        in_order_no = orderNo,
+                        in_user_id = userId,
+                        out_status_cd = ">>",
+                        out_status_text = ">>"
+                    };
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddObject(k);
+                    cmd.ExecuteNonQuery();
+                    var StatusCd = cmd.Parameters["out_status_cd"].Value.ToString() + string.Empty;
+                    var StatusText = cmd.Parameters["out_status_text"].Value.ToString() + string.Empty;
+                    return (StatusCd, StatusText);
+                }
+            }
+        }
+
     }
 }

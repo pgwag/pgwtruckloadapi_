@@ -15,5 +15,9 @@
         public int? Available { get; set; }
         public int? OpenOrders { get; set; }
         public int? ClosedOrders { get; set; }
+        public string OemPartNumber { get { return _oemPartNumber?.ToUpper(); } set { _oemPartNumber = value?.ToUpper(); } }
+        private string _oemPartNumber;
+        public string PartType { get { return _partType?.ToUpper(); } set { _partType = value?.ToUpper(); } }
+        private string _partType;
     }
 }

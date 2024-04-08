@@ -955,6 +955,13 @@
             </summary>
             <returns></returns>
         </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.RestoreOrder(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="orderNo"></param>
+            <returns></returns>
+        </member>
         <member name="T:Lkq.Api.PGWTruckload.Controllers.OrderIntegrationController">
             <summary>
             BatchProcessOrder
@@ -1029,10 +1036,11 @@
             <param name="apiResponse"></param>
             <param name="logger"></param>
         </member>
-        <member name="M:Lkq.Api.PGWTruckload.Controllers.PartsInventoryController.PartsInventorySummary(System.String,Lkq.ViewModel.PGWTruckload.PartsInventoryViewDetails,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PartsInventoryController.PartsInventorySummary(System.String,System.String,Lkq.ViewModel.PGWTruckload.PartsInventoryViewDetails,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
             <summary>
             Gets the List of Parts Inventory details based on the parts
             </summary>
+            <param name="partType"></param>
             <param name="partName"></param>
             <param name="filters"></param>
             <param name="pageSize"></param>

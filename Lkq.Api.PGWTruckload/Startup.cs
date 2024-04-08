@@ -25,6 +25,7 @@ using System;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.OpenApi.Models;
+using Serilog;
 
 namespace Lkq.Api.PGWTruckload
 {
@@ -164,6 +165,9 @@ namespace Lkq.Api.PGWTruckload
         /// <param name="env"></param>
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
+            app.UseSerilogRequestLogging(options => {
+                options.MessageTemplate = "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0.0000} ms";
+            });
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();

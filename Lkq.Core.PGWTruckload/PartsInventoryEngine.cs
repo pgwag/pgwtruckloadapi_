@@ -41,14 +41,22 @@ namespace Lkq.Core.PGWTruckload
         /// <param name="sortOrder"></param>
         /// <param name="sortColumn"></param>
         /// <returns></returns>
-        public async Task<PartsInventorySummary> GetInventorySummaryByParts(string partNameKeyword, PartsInventoryViewDetails filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
+        public async Task<PartsInventorySummary> GetInventorySummaryByParts(string partType,string partNameKeyword, PartsInventoryViewDetails filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
         {
             PartsInventorySummary objpartsInventory = new();
+            List<PartsInventoryViewDetails> lstPartsInventory = new List<PartsInventoryViewDetails> ();
 
-           // List<PartsInventoryViewDetails> lstPartsInventory = new();
-
-            var result = await _partsinventoryRepository.GetPartInventorySummary(partNameKeyword);
-            var lstPartsInventory = _mapper.Map<List<PartsInventoryViewDetails>>(result);
+            // List<PartsInventoryViewDetails> lstPartsInventory = new();
+            if (partType?.ToUpper() == "ARG")
+            {
+                var result = await _partsinventoryRepository.GetPartInventorySummary(partNameKeyword);
+                lstPartsInventory = _mapper.Map<List<PartsInventoryViewDetails>>(result);
+            }
+            else
+            {
+                var result = await _partsinventoryRepository.GetOemPartInventory(partNameKeyword);
+                lstPartsInventory = _mapper.Map<List<PartsInventoryViewDetails>>(result);
+            }
 
             lstPartsInventory = lstPartsInventory.Where(x => (x.Available == filters.Available) || filters.Available == null)
                                            .Where(x => (x.ClosedOrders == filters.ClosedOrders) || filters.ClosedOrders == null)
@@ -59,6 +67,7 @@ namespace Lkq.Core.PGWTruckload
                                            .Where(x => (x.PartNumber != null && filters.PartNumber != null && x.PartNumber.Replace(" ", "").ToUpper().Trim().Contains(filters.PartNumber.Replace(" ", "").ToUpper().Trim())) || filters.PartNumber == null)
                                            .Where(x => (x.PartDescription != null && filters.PartDescription != null && x.PartDescription.ToUpper().Contains(filters.PartDescription.ToUpper())) || filters.PartDescription == null)
                                            .Where(x => (x.RestrictedCode != null && filters.RestrictedCode != null && x.RestrictedCode.ToUpper().Contains(filters.RestrictedCode.ToUpper())) || filters.RestrictedCode == null)
+                                           .Where(x => (x.OemPartNumber != null && filters.OemPartNumber != null && x.PartNumber.Replace(" ", "").ToUpper().Trim().Contains(filters.OemPartNumber.Replace(" ", "").ToUpper().Trim())) || filters.OemPartNumber == null)
                                            .ToList();
 
             var orderByProperty = typeof(PartsInventoryViewDetails).GetProperty(sortColumn);

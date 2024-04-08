@@ -174,5 +174,6 @@
         public const string DUPL_LOAD_SEQ = "Load numbers ({0}) have duplicate Load Sequence.";
         public const string CMNT_REQD_FOR_BATCH = "Comment required for Invoicing, can't be deleted or updated. ";
         public const string BRK_ORDER_PALLETS_MISS = "The Order cannot be broken as AIMBOCS has sent incomplete Pallet Information.";
+        public const string ORADB_INVALID_CONNECTION = "Database connection not valid";
     }
 }

@@ -94,6 +94,7 @@ namespace Lkq.Data.PGWTruckload
         public virtual DbSet<VwCreditMemoParts> VwCreditMemoParts { get; set; }
         public virtual DbSet<TlBuildLoadTemp> TlBuildLoadTemp { get; set; }
         public virtual DbSet<VwOemPartInventory> VwOemPartInventory { get; set; }
+        public virtual DbSet<VwOemParts> VwOemParts { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -9325,6 +9326,26 @@ namespace Lkq.Data.PGWTruckload
                    .HasMaxLength(9)
                    .IsUnicode(false)
                    .HasColumnName("PART_TYPE");
+            });
+            modelBuilder.Entity<VwOemParts>(entity =>
+            {
+                entity.HasNoKey();
+
+                entity.ToView("VW_TL_OEM_PARTS", "TRUCKLOAD");
+
+                entity.Property(e => e.PartIdNo)
+                 .HasPrecision(7)
+                 .HasColumnName("PART_UID_NO");
+
+                entity.Property(e => e.PartNumber)
+                .HasMaxLength(15)
+                .IsUnicode(false)
+                .HasColumnName("ARG_PART_NO");
+
+                entity.Property(e => e.OemPartNumber)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("OEM_PART_NO");                
             });
 
             modelBuilder.HasSequence("MICROSOFTSEQDTPROPERTIESS", "TRUCKLOAD");

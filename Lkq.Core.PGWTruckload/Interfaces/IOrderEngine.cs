@@ -1,4 +1,5 @@
 ﻿using Lkq.Core.PGWTruckload.Enum;
+using Lkq.Models.PGWTruckload;
 using Lkq.Utilities.PGWTruckload.Paging;
 using Lkq.ViewModel.PGWTruckload;
 using Microsoft.AspNetCore.Http;
@@ -101,5 +102,6 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         Task<OrderSummary> SearchByCustPo(string keyword, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
 
         public Task<(bool, string)> RestoreDeletedOrder(string orderNo);
+        Task<List<VwOemParts>> GetOemParts(string partNo);
     }
 }

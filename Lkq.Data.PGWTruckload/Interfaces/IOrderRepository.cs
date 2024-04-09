@@ -185,5 +185,6 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         Task<IEnumerable<VwLoadOrderCust>> GetOrderByLoadView(int loadNo);
         Task<bool> UpdateBillingOnly(OracleParameter[] input);
         public Task<(string, string)> RestoreOrder(string orderNo, string userId, string connectionString);
+        Task<IEnumerable<VwOemParts>> GetOemParts(string partNo);
     }
 }

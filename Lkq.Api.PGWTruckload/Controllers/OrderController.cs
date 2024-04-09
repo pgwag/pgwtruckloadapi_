@@ -3,6 +3,7 @@ using Lkq.Api.PGWTruckload.Model;
 using Lkq.Core.PGWTruckload.Common;
 using Lkq.Core.PGWTruckload.Enum;
 using Lkq.Core.PGWTruckload.Interfaces;
+using Lkq.Models.PGWTruckload;
 using Lkq.Utilities.PGWTruckload.Paging;
 using Lkq.ViewModel.PGWTruckload;
 using Microsoft.AspNetCore.Http;
@@ -2356,6 +2357,35 @@ namespace Lkq.Api.PGWTruckload.Controllers
                 _logger.LogError(ex.Message);
                 return this.Ok(_apiResponse.CreateAPI400Response(ex.Message));
                 //return this.BadRequest(ex.InnerException);
+            }
+        }
+        /// <summary>
+        /// Get the list of all OEM (HT / MOPAR parts)
+        /// </summary>
+        /// <param name="partNo"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("GetOemParts/{partNo}")]
+        [ProducesResponseType(typeof(OrderHistorySummary), 200)] // ok
+        [ClaimAuthorise(ResourceName.ClosedOrders, ResourceAtrribute.Null, ResourceType.View)]
+        public async Task<ActionResult<VwOemParts>> GetOemParts(string partNo)
+        {
+            try
+            {
+                if (partNo.Contains("%2F"))
+                    partNo.Replace("%2F", "/");
+
+                _logger.LogInformation("Get OEM Parts list API called ");
+                var order = await _orderEngine.GetOemParts(partNo);
+                if (order != null)
+                    return this.Ok(_apiResponse.CreateAPI200Response(order));
+                else
+                    return this.NotFound(_apiResponse.CreateAPI404Response());
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex.Message);
+                return this.BadRequest(_apiResponse.CreateAPI400Response(ex.Message));
             }
         }
 

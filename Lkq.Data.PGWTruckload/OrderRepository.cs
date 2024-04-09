@@ -1015,6 +1015,14 @@ namespace Lkq.Data.PGWTruckload
                 }
             }
         }
+        public async Task<IEnumerable<VwOemParts>> GetOemParts(string partNo)
+        {
+            return await _unitOfWork.Repository<VwOemParts>().FindAllAsync(x => x.OemPartNumber.ToUpper().Replace(" ", "").StartsWith(partNo.ToUpper().Replace(" ", "")));
+        }
+        public async Task<IEnumerable<TlCustOrderPart>> GetOrdersbyPartUid(int partUidNo)
+        {
+            return await _unitOfWork.Repository<TlCustOrderPart>().FindAllAsync(a => a.PartUidNo == partUidNo);
+        }
 
     }
 }

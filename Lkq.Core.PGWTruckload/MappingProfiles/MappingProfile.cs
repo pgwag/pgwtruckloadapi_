@@ -632,6 +632,7 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
             CreateMap<VwPartInventory, PartsInventoryViewDetails>();
             CreateMap<OrderCommentsViewModel, TlCustOrderCmnt>();
             CreateMap<VwOemPartInventory, PartsInventoryViewDetails>();
+            CreateMap<VwOemParts, PartsInventoryViewDetails>();
         }
 
         private string ReturnYesNo(bool? value)

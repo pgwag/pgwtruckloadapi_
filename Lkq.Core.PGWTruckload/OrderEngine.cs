@@ -6873,6 +6873,16 @@ namespace Lkq.Core.PGWTruckload
             var result = await _orderRepository.RestoreOrder(orderNo, UserID, ConnString);
             return ((result.Item1 == "1"), result.Item2);
         }
+        public async Task<List<VwOemParts>> GetOemParts(string partNo)
+        {
+            if (partNo != null)
+            {
+                var partMasterDetails = await _orderRepository.GetOemParts(partNo.ToUpper());
+                var partLst = partMasterDetails.Select(x => x).Distinct();
+                return partLst.ToList();
+            }
+            return null;
+        }
 
     }
 

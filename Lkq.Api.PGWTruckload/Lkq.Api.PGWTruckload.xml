@@ -962,6 +962,13 @@
             <param name="orderNo"></param>
             <returns></returns>
         </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetOemParts(System.String)">
+            <summary>
+            Get the list of all OEM (HT / MOPAR parts)
+            </summary>
+            <param name="partNo"></param>
+            <returns></returns>
+        </member>
         <member name="T:Lkq.Api.PGWTruckload.Controllers.OrderIntegrationController">
             <summary>
             BatchProcessOrder

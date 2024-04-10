@@ -36,6 +36,8 @@ namespace Lkq.ViewModel.PGWTruckload
         public string AimIncompleteFlag { get { return _aimIncompleteFlag?.ToUpper(); } set { _aimIncompleteFlag = value?.ToUpper(); } }
         private string _aimIncompleteFlag;
 
+        public int? PartUidNo { get; set; }
+
 
     }
 }

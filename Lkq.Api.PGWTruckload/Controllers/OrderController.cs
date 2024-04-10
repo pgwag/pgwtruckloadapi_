@@ -300,9 +300,12 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API Searched By Part Number Called ");
+                _logger.LogInformation("Open Order API Searched By Part Number Called ");
                 if (partno.Length >= 3)
                 {
+                    if(partno.Contains("%2F"))
+                        partno.Replace("%2F", "/");
+
                     var order = await _orderEngine.SearchByPartNo(partno, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
                     if (order != null)
                         return this.Ok(_apiResponse.CreateAPI200Response(order));

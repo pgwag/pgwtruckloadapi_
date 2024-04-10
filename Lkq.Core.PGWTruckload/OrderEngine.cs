@@ -519,22 +519,40 @@ namespace Lkq.Core.PGWTruckload
                 OrderViewModel objCustOrderPartViewModel = new OrderViewModel();
                 IEnumerable<TlCustOrder> orderDetailData;
                 string status_str = status.ToString().ToUpper();
+                int partUid = -999;
                 if (status_str == "ADD_ON")
                 {
                     status_str = "ADD-ON";
                 }
                 var objCustomerOrder = new OrderSummary();
-                var partDetails = await _orderRepository.GetOrdersByPartNo(partNo);
+                IEnumerable<TlCustOrderPart> partDetails;
+                if (partNo.All(char.IsNumber))
+                {
+                    partUid = Convert.ToInt32(partNo);
+                    partDetails = await _orderRepository.GetOrdersbyPartUid(partUid);
+                }
+                else
+                    partDetails = await _orderRepository.GetOrdersByPartNo(partNo);
                 var partResult = partDetails.GroupBy(x => x.OrderNo).Select(x => new OrderViewModel
-                { ORDERNO = x.FirstOrDefault().OrderNo, PartNo = x.FirstOrDefault().PartNo, ORDERQTY = x.Sum(c => c.OrderQty), ORIGORDERQTY = x.Sum(c => c.OrigOrderQty) }).ToList();
+                { ORDERNO = x.FirstOrDefault().OrderNo, PartNo = x.FirstOrDefault().PartNo, PartUidNo = x.FirstOrDefault().PartUidNo, ORDERQTY = x.Sum(c => c.OrderQty), ORIGORDERQTY = x.Sum(c => c.OrigOrderQty) }).ToList();
 
                 //Some order having duplicate part number.So we will avoid duplicate
                 // partDetails = partDetails.GroupBy(x => x.OrderNo).Select(x => x.FirstOrDefault()).ToList();
                 var orderDetails = await _orderRepository.GetOrdersListAsync();
-                orderDetailData = from pd in partResult
-                                  join od in orderDetails on pd.ORDERNO equals od.OrderNo
-                                  where pd.PartNo.StartsWith(partNo) && od.OrderStatusCd == (status_str != "ALLSTATUS" ? status_str : od.OrderStatusCd)
-                                  select od;
+                if (partNo.All(char.IsNumber))
+                {
+                    orderDetailData = from pd in partResult
+                                      join od in orderDetails on pd.ORDERNO equals od.OrderNo
+                                      where pd.PartUidNo == partUid && od.OrderStatusCd == (status_str != "ALLSTATUS" ? status_str : od.OrderStatusCd)
+                                      select od;
+                }
+                else
+                {
+                    orderDetailData = from pd in partResult
+                                      join od in orderDetails on pd.ORDERNO equals od.OrderNo
+                                      where pd.PartNo.StartsWith(partNo) && od.OrderStatusCd == (status_str != "ALLSTATUS" ? status_str : od.OrderStatusCd)
+                                      select od;
+                }
 
                 List<OrderViewModel> lstOrders = new List<OrderViewModel>();
                 foreach (TlCustOrder orderDetail in orderDetailData.ToList())

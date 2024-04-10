@@ -1307,13 +1307,22 @@ namespace Lkq.Core.PGWTruckload
         {
             OrderHistorySummary orderHistorySummary = new OrderHistorySummary();
             string status_str = status.ToString().ToUpper();
+            int partUid = -999;
+            IEnumerable<TlCustOrderPartHist> orderPartDetails;
             if (status_str == "ADD_ON")
             {
                 status_str = "ADD-ON";
             }
             if (partNo != null)
             {
-                var orderPartDetails = await _orderRepository.GetClosedOrdersByPartNo(partNo.ToUpper());
+                if (partNo.All(char.IsNumber))
+                {
+                    partUid = Convert.ToInt32(partNo);
+                    orderPartDetails = await _orderRepository.GetClosedOrdersbyPartUid(partUid);
+                }
+                else
+                    orderPartDetails = await _orderRepository.GetClosedOrdersByPartNo(partNo.ToUpper());
+
                 var orders = orderPartDetails.Select(x => x.OrderNo).Distinct().ToList();
                 List<OrderHistoryViewModel> lstOrders = new List<OrderHistoryViewModel>();
                 var orderHistDetails = await _orderRepository.GetClosedOrderByOrderNo(orders, status_str);

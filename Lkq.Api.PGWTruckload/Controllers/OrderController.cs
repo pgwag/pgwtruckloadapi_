@@ -303,7 +303,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
                 _logger.LogInformation("Open Order API Searched By Part Number Called ");
                 if (partno.Length >= 3)
                 {
-                    if(partno.Contains("%2F"))
+                    if (partno.Contains("%2F"))
                         partno.Replace("%2F", "/");
 
                     var order = await _orderEngine.SearchByPartNo(partno, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
@@ -586,6 +586,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
+                partNo.Replace("%2F", "/");
                 _logger.LogInformation("Closed Order API Searched By Part No Called ");
                 var order = await _orderEngine.GetClosedOrdersByPartNo(partNo, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
@@ -881,7 +882,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
             {
                 //Nila
                 _logger.LogInformation("Order Details PUT API Called");
-                if ( editOrder.OrderStatusCd == Constants.ORDERSTATUSINVOICED)
+                if (editOrder.OrderStatusCd == Constants.ORDERSTATUSINVOICED)
                     return this.Ok(_apiResponse.CreateAPI400Response("Order in INVPOICED Status can not be saved"));
                 if (editOrder.OrderStatusCd == Constants.ORDERSTATUSTRANSMITTED || editOrder.OrderStatusCd == Constants.ORDERSTATUSADDON)
                 {
@@ -2002,7 +2003,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
                 _logger.LogError(ex.Message);
                 return this.Ok(_apiResponse.CreateAPI400Response(ex.Message));
             }
-            
+
         }
         /// <summary>
         /// Create Credit/ Debit Memo
@@ -2074,7 +2075,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
                 var order = await _orderEngine.UpdateCreditMemo(altHeaderViewModel);
                 if (order.result)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
-                else if(!string.IsNullOrEmpty(order.strError))
+                else if (!string.IsNullOrEmpty(order.strError))
                     return this.Ok(_apiResponse.CreateAPI400Response(order.strError));
                 else
                     return this.NotFound(_apiResponse.CreateAPI404Response());
@@ -2346,11 +2347,11 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<IActionResult> RestoreOrder(string orderNo)
         {
             try
-            {               
+            {
                 var result = await _orderEngine.RestoreDeletedOrder(orderNo);
                 if (result.Item1 == true)
                     return this.Ok(_apiResponse.CreateAPI200Response(result.Item2));
-                else if (result.Item1 == false )                    
+                else if (result.Item1 == false)
                     return this.Ok(_apiResponse.CreateAPI400Response(result.Item2));
                 else
                     return this.BadRequest(_apiResponse.CreateAPI404Response());

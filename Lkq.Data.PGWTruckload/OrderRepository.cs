@@ -1023,6 +1023,10 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.Repository<TlCustOrderPart>().FindAllAsync(a => a.PartUidNo == partUidNo);
         }
+        public async Task<IEnumerable<TlCustOrderPartHist>> GetClosedOrdersbyPartUid(int partUidNo)
+        {
+            return await _unitOfWork.Repository<TlCustOrderPartHist>().FindAllAsync(a => a.PartUidNo == partUidNo && a.OrderQty > 0);
+        }
 
     }
 }

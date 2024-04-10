@@ -187,5 +187,6 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         public Task<(string, string)> RestoreOrder(string orderNo, string userId, string connectionString);
         Task<IEnumerable<VwOemParts>> GetOemParts(string partNo);
         Task<IEnumerable<TlCustOrderPart>> GetOrdersbyPartUid(int partUidNo);
+        Task<IEnumerable<TlCustOrderPartHist>> GetClosedOrdersbyPartUid(int partUidNo);
     }
 }

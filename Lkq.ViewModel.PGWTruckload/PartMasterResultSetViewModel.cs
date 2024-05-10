@@ -1,4 +1,6 @@
-﻿namespace Lkq.ViewModel.PGWTruckload
+﻿using System.Collections.Generic;
+
+namespace Lkq.ViewModel.PGWTruckload
 {
     public class PartMasterResultSetViewModel
     {
@@ -10,5 +12,8 @@
         private string _priceRequired;
         public int? OnhandQty { get; set; }
         public int? AvailableQty { get; set; }
+        public List<string> OemParts { get; set; }
+        public string OemPartNo { get; set; }
+        public List<string> ArgParts { get; set; }
     }
 }

@@ -969,6 +969,13 @@
             <param name="partNo"></param>
             <returns></returns>
         </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetHeavyTruckParts(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="partNo"></param>
+            <returns></returns>
+        </member>
         <member name="T:Lkq.Api.PGWTruckload.Controllers.OrderIntegrationController">
             <summary>
             BatchProcessOrder

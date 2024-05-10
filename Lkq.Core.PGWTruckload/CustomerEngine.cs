@@ -303,8 +303,8 @@ namespace Lkq.Core.PGWTruckload
             var customer = await _customerRepository.GetCustomerById(customerId);
             var shiptoCustomer = await _customerRepository.GetShipToCustomer(customerId);
             if (onlyActive == true)
-            { 
-                customer =  customer?.ActiveInd == Constants.ACTIVE_IND_Y? customer : null;
+            {
+                customer = customer?.ActiveInd == Constants.ACTIVE_IND_Y ? customer : null;
                 shiptoCustomer = shiptoCustomer?.ActiveInd == Constants.ACTIVE_IND_Y ? shiptoCustomer : null;
             }
             var lstSaleResponsibilityCodes = await _customerRepository.GetParamsByParamName(Constants.VALID_PARMS_SALESRESPONSIBILITYCODE);
@@ -391,13 +391,13 @@ namespace Lkq.Core.PGWTruckload
         /// <param name="sortOrder"></param>
         /// <param name="sortColumn"></param>
         /// <returns></returns>
-        public async Task<CustomerSummary> GetCustomerSummaryByKeyword(string keyword, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn, CustomerSummaryItem filters,  bool onlyActive)
+        public async Task<CustomerSummary> GetCustomerSummaryByKeyword(string keyword, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn, CustomerSummaryItem filters, bool onlyActive)
         {
-            
+
             CustomerSummary objSummary = new CustomerSummary();
             List<CustomerSummaryItem> lstCustomerSummary = new List<CustomerSummaryItem>();
             var customers = await _customerRepository.GetCustomersByKeyword(keyword);
-            
+
             var shipToCustomers = await _customerRepository.GetCustomersShiptoListAsync(keyword);
             if (onlyActive == true)
             {
@@ -407,11 +407,11 @@ namespace Lkq.Core.PGWTruckload
             var custIds = customers.Select(x => x.CustNo);
             var shipToIds = shipToCustomers.Select(x => x.ShipToNo);
             var lstSaleResponsibilityCodes = await _customerRepository.GetParamsByParamName(Constants.VALID_PARMS_SALESRESPONSIBILITYCODE);
-            
+
             var lstOrders = await _customerRepository.GetOrdersByShipToNo(shipToIds.ToList());
-            
+
             var lstClosedOrders = await _orderRepository.GetClosedOrdersByShipToNos(shipToIds.ToList());
-            
+
             var customerSummaryItems = customers.GroupJoin(lstOrders, Cust => Cust.CustNo, Order => Order.CustNo, (Cust, Order) =>
             new
             {
@@ -463,7 +463,7 @@ namespace Lkq.Core.PGWTruckload
                                                  .Where(x => (x.SICCode != null && filters.SICCode != null && x.SICCode.ToUpper().Contains(filters.SICCode.ToUpper())) || filters.SICCode == null)
                                                  .ToList();
 
-            
+
             var orderByProperty = typeof(CustomerSummaryItem).GetProperty(sortColumn);
             var pagedData = PagedList<CustomerSummaryItem>.ToPagedList(lstCustomerSummary, pageNumber,
                 pageSize, sortOrder, x => orderByProperty.GetValue(x));
@@ -478,7 +478,7 @@ namespace Lkq.Core.PGWTruckload
                 TotalPages = pagedData.TotalPages
             };
             objSummary.customerList = pagedData;
-            objSummary.pagingMetaData = pagingMetadata;       
+            objSummary.pagingMetaData = pagingMetadata;
             return objSummary;
         }
         /// <summary>
@@ -718,7 +718,7 @@ namespace Lkq.Core.PGWTruckload
         {
             CustomerSummary objSummary = new CustomerSummary();
             List<CustomerSummaryItem> lstCustomerSummary = new List<CustomerSummaryItem>();
-            var shipToCustomers = await _customerRepository.GetShipToCustomer(masterCustomerId, shipTOcustomerId);            
+            var shipToCustomers = await _customerRepository.GetShipToCustomer(masterCustomerId, shipTOcustomerId);
             var generalCustomer = await _customerRepository.GetGeneralCustomerByMasterCustomerId(masterCustomerId, shipTOcustomerId);
             var shipToIds = shipToCustomers.Select(x => x.ShipToNo);
             var lstOrders = await _customerRepository.GetOrdersByShipToNo(shipToIds.ToList());
@@ -812,7 +812,7 @@ namespace Lkq.Core.PGWTruckload
             CustomerSummary objSummary = new CustomerSummary();
             List<CustomerSummaryItem> lstCustomerSummary = new List<CustomerSummaryItem>();
             var shipToCustomers = await _customerRepository.GetShipToCustomer(masterCustomerId, keyword.ToUpper());
-            var lstSaleResponsibilityCodes = await _customerRepository.GetParamsByParamName(Constants.VALID_PARMS_SALESRESPONSIBILITYCODE);            
+            var lstSaleResponsibilityCodes = await _customerRepository.GetParamsByParamName(Constants.VALID_PARMS_SALESRESPONSIBILITYCODE);
             var generalCustomer = await _customerRepository.GetGeneralCustomerByMasterCustomerId(masterCustomerId, keyword);
             var shipToIds = shipToCustomers.Select(x => x.ShipToNo);
             var lstOrders = await _customerRepository.GetOrdersByShipToNo(shipToIds.ToList());
@@ -1057,7 +1057,7 @@ namespace Lkq.Core.PGWTruckload
         {
             List<ContainerTypeViewModel> containerTypes = new List<ContainerTypeViewModel>();
             var containerTypesList = await _customerRepository.GetParamsByParamName(Constants.VALID_PARMS_TLCONTAINERTYPE);
-            var containerTypeViewModels = containerTypesList.Where(o =>  o.ParmDesc != null).Distinct();
+            var containerTypeViewModels = containerTypesList.Where(o => o.ParmDesc != null).Distinct();
             if (containerTypeViewModels != null && containerTypeViewModels.Count() > 0)
             {
                 containerTypes = containerTypeViewModels.Select(x => new ContainerTypeViewModel()
@@ -1780,7 +1780,7 @@ namespace Lkq.Core.PGWTruckload
                 zipCode = zipCode.Substring(0, 5); // Takes the first 5 digits , if it is with US.
             }
             var zipStates = await _customerRepository.GetZipcodeByID(zipCode);
-            
+
             if (zipStates != null && zipStates.Count() > 0)
             {
                 var states = await _customerRepository.GetStates(zipStates.Select(x => x.StateCd).ToList());
@@ -1831,7 +1831,11 @@ namespace Lkq.Core.PGWTruckload
                 }
                 if (result.SalesRespCd == Constants.SIC_EXPORT)//Export
                 {
-                    result.Addr3 = result.CityNm + "/" + result.CountryNm + "/" + result.ZipCd;
+                    if (customerDetails.CountryCd == "US")
+                        result.Addr3 = result.CityNm + "/" + result.CountryCd + "/" + result.ZipCd;
+                    else
+                        result.Addr3 = result.CityNm + "/" + result.CountryNm + "/" + result.ZipCd;
+
                 }
                 result.ArNo = customerDetails.customerProfile.ArNo;
                 result.CsrInits = customerDetails.customerProfile.CsrInits;
@@ -2010,15 +2014,15 @@ namespace Lkq.Core.PGWTruckload
                 result.UpdateUserIdNo = _userId;
                 result.UpdateDt = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
                 //check if state_cd is always 2 chars, UI is sending the wrong state_Cd at times
-               /* if(oCusttDetails.StateCd.Length > 2)
-                {
-                      var stateDetails = await _customerRepository.GetStateCdByName(oCusttDetails.StateCd);
-                    if (stateDetails.Any())
-                        oCusttDetails.StateCd = stateDetails.FirstOrDefault().StateCode;
-                    else
-                        oCusttDetails.StateCd = "XX";
-                    
-                }*/
+                /* if(oCusttDetails.StateCd.Length > 2)
+                 {
+                       var stateDetails = await _customerRepository.GetStateCdByName(oCusttDetails.StateCd);
+                     if (stateDetails.Any())
+                         oCusttDetails.StateCd = stateDetails.FirstOrDefault().StateCode;
+                     else
+                         oCusttDetails.StateCd = "XX";
+
+                 }*/
                 if (result.salesRespCd == Constants.SIC_CANADA_BRANCH || result.salesRespCd == Constants.SIC_CANADA_FACTORY_BUYER || result.salesRespCd == Constants.SIC_PPG_CANADA)//Canadian 
                 {
                     result.ProvinceCd = oCusttDetails.StateCd;
@@ -2028,7 +2032,7 @@ namespace Lkq.Core.PGWTruckload
                 {
                     result.Addr3 = result.CityNm + "/" + result.CountryNm + "/" + result.ZipCd;
                 }
-                
+
                 result.DiscountPer = oCusttDetails.DiscountPer;
 
                 var response = await _customerRepository.UpdateShipToCustomer(result);

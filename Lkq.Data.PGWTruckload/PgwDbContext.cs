@@ -95,6 +95,7 @@ namespace Lkq.Data.PGWTruckload
         public virtual DbSet<TlBuildLoadTemp> TlBuildLoadTemp { get; set; }
         public virtual DbSet<VwOemPartInventory> VwOemPartInventory { get; set; }
         public virtual DbSet<VwOemParts> VwOemParts { get; set; }
+        public virtual DbSet<TlHeavytruckPartXref> TlHeavytruckPartXref { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -5219,7 +5220,7 @@ namespace Lkq.Data.PGWTruckload
                 entity.Property(e => e.CancelUserIdNo)
                   .HasMaxLength(7)
                    .IsUnicode(false)
-                  .HasColumnName("CANCEL_USER_ID"); 
+                  .HasColumnName("CANCEL_USER_ID");
             });
 
             modelBuilder.Entity<TlSundryPart>(entity =>
@@ -9345,9 +9346,44 @@ namespace Lkq.Data.PGWTruckload
                 entity.Property(e => e.OemPartNumber)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasColumnName("OEM_PART_NO");                
+                .HasColumnName("OEM_PART_NO");
             });
+            modelBuilder.Entity<TlHeavytruckPartXref>(entity =>
+            {
+                entity.ToTable("TL_HEAVYTRUCK_PART_XREF", "ARGMAINT");
 
+                entity.HasNoKey();
+
+                entity.Property(e => e.ArgPartNo)
+                    .HasMaxLength(15)
+                    .IsUnicode(false)
+                    .HasColumnName("ARG_PART_NO");
+
+                entity.Property(e => e.PartUidNo)
+                .HasPrecision(7)
+                .HasColumnName("PART_UID_NO");
+
+                entity.Property(e => e.PartGroupCd)
+                   .HasMaxLength(1)
+                    .IsUnicode(false)
+                   .HasColumnName("PART_GROUP_CD");
+
+                entity.Property(e => e.PartStatusCd)
+                  .HasMaxLength(1)
+                   .IsUnicode(false)
+                 .HasColumnName("PART_STATUS_CD");
+
+                entity.Property(e => e.OemPartNo)
+                  .HasMaxLength(30)
+                   .IsUnicode(false)
+                  .HasColumnName("OEM_PART_NO");
+
+                entity.Property(e => e.ProductDesc)
+                  .HasMaxLength(75)
+                   .IsUnicode(false)
+                  .HasColumnName("PRODUCT_DESC");
+
+            });
             modelBuilder.HasSequence("MICROSOFTSEQDTPROPERTIESS", "TRUCKLOAD");
 
             //OnModelCreatingPartial(modelBuilder);

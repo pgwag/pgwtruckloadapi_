@@ -3,6 +3,9 @@ using System;
 
 namespace Lkq.Models.PGWTruckload
 {
+    /// <summary>
+    /// 
+    /// </summary>
     [Serializable()]
     public class TLMappingTableObject
     {

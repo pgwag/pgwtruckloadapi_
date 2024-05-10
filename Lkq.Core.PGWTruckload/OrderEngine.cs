@@ -2131,6 +2131,7 @@ namespace Lkq.Core.PGWTruckload
                 var partMasterResultSet = await _orderRepository.GetActivePartNo(partNo);
                 var lstPartUidNo = partMasterResultSet.Select(x => Convert.ToInt32(x.PartUidNo)).ToList();
                 var lstInventory = await _orderRepository.GetAllPartInventory(lstPartUidNo);
+                var lstHeavyParts = await _orderRepository.GetOemPartsbyPartUid(lstPartUidNo);
                 if (partMasterResultSet != null && partMasterResultSet.Count() > 0)
                 {
                     var partMasterResults = partMasterResultSet
@@ -2139,7 +2140,8 @@ namespace Lkq.Core.PGWTruckload
                             ArgPartNo = x.ArgPartNo,
                             PartDesc = x.PartDesc,
                             OnhandQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty,
-                            AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty - lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.AssignedQty
+                            AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty - lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.AssignedQty,
+                            OemParts = lstHeavyParts.Where(y => y.PartUidNo == x.PartUidNo).Select(a=>a.OemPartNo).ToList()
 
                         }).OrderBy(x => x.ArgPartNo);
                     return partMasterResults;
@@ -2417,6 +2419,7 @@ namespace Lkq.Core.PGWTruckload
                         if (interchgSuccess)
                             result.PartFailedDueto = _configuration.GetSection("PartValidation:InterchangeSucess").Value;
                         //SAVE ORDEr LINE
+                        result.CustPartNo = orderLine.CustPartNo;
                         retInsertValue = await _orderRepository.SaveOrderLine(result);
 
                         // UPDATE COMMENTS TABLE FOR INTERCHG PARTS
@@ -6907,6 +6910,31 @@ namespace Lkq.Core.PGWTruckload
                 var partMasterDetails = await _orderRepository.GetOemParts(partNo.ToUpper());
                 var partLst = partMasterDetails.Select(x => x).Distinct();
                 return partLst.ToList();
+            }
+            return null;
+        }
+        public async Task<IEnumerable<PartMasterResultSetViewModel>> GetHeavyTruckParts(string partNo)
+        {
+            if (partNo != null)
+            {
+                var partMasterResultSet = await _orderRepository.GetHeavyTruckParts(partNo);
+                var lstPartUidNo = partMasterResultSet.Select(x => Convert.ToInt32(x.PartUidNo)).ToList();
+                var lstInventory = await _orderRepository.GetAllPartInventory(lstPartUidNo);
+                var lstHeavyParts = await _orderRepository.GetOemPartsbyPartUid(lstPartUidNo);
+                if (partMasterResultSet != null && partMasterResultSet.Count() > 0)
+                {
+                    var partMasterResults = partMasterResultSet
+                        .Select(x => new PartMasterResultSetViewModel()
+                        {
+                            OemPartNo = x.OemPartNo,
+                            PartDesc = x.ProductDesc,
+                            OnhandQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty,
+                            AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty - lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.AssignedQty,
+                            ArgParts = lstHeavyParts.Where(y => y.PartUidNo == x.PartUidNo).Select(a => a.ArgPartNo).ToList()
+
+                        }).OrderBy(x => x.ArgPartNo);
+                    return partMasterResults;
+                }
             }
             return null;
         }

@@ -103,5 +103,6 @@ namespace Lkq.Core.PGWTruckload.Interfaces
 
         public Task<(bool, string)> RestoreDeletedOrder(string orderNo);
         Task<List<VwOemParts>> GetOemParts(string partNo);
+        Task<IEnumerable<PartMasterResultSetViewModel>> GetHeavyTruckParts(string partNo);
     }
 }

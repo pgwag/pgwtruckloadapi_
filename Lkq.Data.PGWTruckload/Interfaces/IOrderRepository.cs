@@ -188,5 +188,7 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         Task<IEnumerable<VwOemParts>> GetOemParts(string partNo);
         Task<IEnumerable<TlCustOrderPart>> GetOrdersbyPartUid(int partUidNo);
         Task<IEnumerable<TlCustOrderPartHist>> GetClosedOrdersbyPartUid(int partUidNo);
+        Task<IEnumerable<TlHeavytruckPartXref>> GetOemPartsbyPartUid(List<int> partUidNo);
+        Task<IEnumerable<TlHeavytruckPartXref>> GetHeavyTruckParts(string partNo);
     }
 }

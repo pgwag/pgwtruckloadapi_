@@ -293,7 +293,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
             {
                 if (partno.Length >= 3)
                 {
-                    partno.Replace("%2F", "/");
+                    partno = partno.Replace("$2F", "/");
                     var order = await _orderEngine.SearchByPartNo(partno, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
                     if (order != null)
                         return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -321,7 +321,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult<OrderExportProfileViewModel>> GetCustExportProfileByOrderNo(string orderno, string orderType)
         {
             try
-            {                
+            {
                 var order = await _orderEngine.GetCustOrderExportProfile(orderno, orderType);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -345,7 +345,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult<OrderLinesViewModel>> GetOrderLinesByOrderNo(string orderno, string orderType, [FromQuery] OrderLinesFilterViewModel filters, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "PartNo")
         {
             try
-            {               
+            {
                 var order = await _orderEngine.GetOrderLinesInfo(orderno, orderType, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -369,7 +369,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult<AIMBOCSViewModel>> GetAIMBOCSByOrderNo(string orderno, string orderType)
         {
             try
-            {               
+            {
                 var order = await _orderEngine.GetAIMBOCSInfo(orderno, orderType);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -394,7 +394,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult> GetOrderNotesByOrderNo(string orderno, string orderType, [FromQuery] commentsNotesFiltersViewModel filters, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "InsertDt")
         {
             try
-            {                
+            {
                 var order = await _orderEngine.GetCustOrderCommentsByOrderNo(orderno, orderType, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -419,7 +419,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult> GetOrderLineNotesByOrderNo(string orderno, int lineNo, string orderType, [FromQuery] commentsNotesFiltersViewModel filters, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "InsertDt")
         {
             try
-            {                
+            {
                 var order = await _orderEngine.GetCustOrderLineCommentsByOrderNo(orderno, lineNo, orderType, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -443,7 +443,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult<OrderHeaderInfoViewModel>> GetOrderHeaderInfoByOrderNo(string orderno, string orderType)
         {
             try
-            {                
+            {
                 var order = await _orderEngine.GetOrderHeaderInfoByOrderNo(orderno, orderType);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -467,7 +467,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult<OrderHistorySummary>> SearchClosedOrdersByOrderNo(string orderNo, Status status, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "OrderNo")
         {
             try
-            {                
+            {
                 var order = await _orderEngine.GetClosedOrdersByOrderNo(orderNo, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -491,7 +491,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult<OrderHistorySummary>> SearchClosedOrdersByCustNo(long custNo, Status status, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "OrderNo")
         {
             try
-            {                
+            {
                 var order = await _orderEngine.GetClosedOrdersByCustNo(custNo, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -515,7 +515,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult<OrderHistorySummary>> SearchClosedOrdersByKeyword(string keyword, Status status, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "OrderNo")
         {
             try
-            {                
+            {
                 var order = await _orderEngine.GetClosedOrdersByKeyword(keyword, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -564,7 +564,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                partNo.Replace("%2F", "/");                
+                partNo = partNo.Replace("$2F", "/");
                 var order = await _orderEngine.GetClosedOrdersByPartNo(partNo, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -588,7 +588,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult<OrderHistorySummary>> SearchClosedOrdersByInvoiceDate(string startInvoiceDate, string endInvoiceDate, Status status, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "OrderNo")
         {
             try
-            {               
+            {
                 var order = await _orderEngine.GetClosedOrdersByInvoiceDate(startInvoiceDate, endInvoiceDate, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -612,7 +612,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult<OrderHistorySummary>> SearchClosedOrdersByInvoiceNo(long invoiceNo, Status status, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "OrderNo")
         {
             try
-            {                
+            {
                 var order = await _orderEngine.GetClosedOrdersByInvoiceNo(invoiceNo, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -685,7 +685,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult<OrderAltHeaderViewModel>> CreateOpenOrder([FromBody] OrderAltHeaderViewModel altHeaderViewModel)
         {
             try
-            {                
+            {
                 var order = await _orderEngine.SaveOrderDetails(altHeaderViewModel);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -710,7 +710,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult> SaveReinvoice(string Orderno)
         {
             try
-            {                
+            {
                 var order = await _orderEngine.GenerateReInvoice(Orderno);
                 if (!string.IsNullOrEmpty(order))
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -733,7 +733,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult<string>> GetOrderIconInfoByOrderNo(string orderno, string orderType)
         {
             try
-            {                
+            {
                 var order = await _orderEngine.GetOrderInfo(orderno, orderType);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -777,7 +777,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<IActionResult> StatusList()
         {
             try
-            {                
+            {
                 var statusList = await _orderEngine.GetStatusList();
                 if (statusList != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(statusList));
@@ -799,7 +799,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<IActionResult> RoutingList()
         {
             try
-            {                
+            {
                 var routingList = await _orderEngine.GetRoutingList();
                 if (routingList != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(routingList));
@@ -885,7 +885,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<IActionResult> UpdateOrderLine([FromBody] OrderLineViewModel editOrderLine)
         {
             try
-            {                
+            {
                 var result = await _orderEngine.UpdateOrderLine(editOrderLine);
                 if (result.ret == true && result.noInvtOrderQty == false && string.IsNullOrEmpty(result.errorMsg))
                     return this.Ok(_apiResponse.CreateAPI200Response());
@@ -941,7 +941,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                partNo.Replace("%2F", "/");
+                partNo = partNo.Replace("$2F", "/");
                 var order = await _orderEngine.GetPartsInfoFromPartMaster(partNo);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -1263,7 +1263,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult<AIMBOCSViewModel>> AIMBOCSBreakOrderDetails(string orderno)
         {
             try
-            {                
+            {
                 bool result = await _orderEngine.ComparePartsPallets(orderno);
                 if (result)
                 {
@@ -1716,7 +1716,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult> GetBuildLoadMod()
         {
             try
-            {                
+            {
                 var order = await _orderEngine.GetBuilLoadModes();
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -2293,7 +2293,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                partNo.Replace("%2F", "/");
+                partNo = partNo.Replace("$2F", "/");
                 var order = await _orderEngine.GetOemParts(partNo);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -2319,7 +2319,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                partNo.Replace("%2F", "/");
+                partNo = partNo.Replace("$2F", "/");
                 var parts = await _orderEngine.GetHeavyTruckParts(partNo);
                 if (parts != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(parts));

@@ -53,16 +53,13 @@ namespace Lkq.Api.PGWTruckload.Controllers
         /// <returns></returns>
         [HttpGet]
         [Route("SearchByParts/{partType}/{partName}")]
-        
+
         [ProducesResponseType(typeof(PartsInventorySummary), 200)] // ok
-        public async Task<ActionResult<PartsInventorySummary>> PartsInventorySummary(string partType,string partName, [FromQuery] PartsInventoryViewDetails filters, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "PartNumber")
+        public async Task<ActionResult<PartsInventorySummary>> PartsInventorySummary(string partType, string partName, [FromQuery] PartsInventoryViewDetails filters, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "PartNumber")
         {
             try
             {
-                if (partName.Contains("%2F"))
-                    partName.Replace("@2F", "/");
-
-                _logger.LogInformation("Parts Inventory SearchByParts API Called");
+                partName = partName.Replace("$2F", "/");
                 var partsinventoryInfo = await _partsinventoryEngine.GetInventorySummaryByParts(partType, partName, filters, pageSize, pageNumber, sortOrder, sortColumn);
 
                 if (partsinventoryInfo != null && partsinventoryInfo.partsinventoryList.Count > 0)
@@ -92,8 +89,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         public async Task<ActionResult<PartsInventoryLedgerSummary>> PartsInventoryLedger(int partID, DateTime startDate, DateTime endDate, int pageSize = 20, int pageNumber = 1)
         {
             try
-            {
-                _logger.LogInformation("Parts InventoryLedger API Called");
+            {                
                 var partsinventoryInfo = await _partsinventoryEngine.GetInventorySummaryLedger(partID, startDate, endDate, pageSize, pageNumber);
                 if (partsinventoryInfo != null && partsinventoryInfo.partsinventoryLedgerList.Count > 0)
                     return this.Ok(_apiResponse.CreateAPI200Response(partsinventoryInfo));

@@ -6892,7 +6892,7 @@ namespace Lkq.Core.PGWTruckload
             };
             return await _orderRepository.UpdateBillingOnly(parameters);
         }
-        public async Task<(bool, string)> RestoreDeletedOrder(string orderNo)
+        public async Task<(bool, string)> RestoreDeletedOrder(string orderNo, string invtUpdateInd)
         {
             string ConnString = _configuration.GetConnectionString("OracleDBConnection");
             string UserID = await _userService.GetLoggedOnUserId();
@@ -6900,7 +6900,7 @@ namespace Lkq.Core.PGWTruckload
             {
                 return (false, Constants.ORADB_INVALID_CONNECTION);
             }
-            var result = await _orderRepository.RestoreOrder(orderNo, UserID, ConnString);
+            var result = await _orderRepository.RestoreOrder(orderNo, UserID, invtUpdateInd, ConnString);
             return ((result.Item1 == "1"), result.Item2);
         }
         public async Task<List<VwOemParts>> GetOemParts(string partNo)

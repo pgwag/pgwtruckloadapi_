@@ -991,7 +991,7 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.ExecuteStoredProcedure("begin TRUCKLOAD.p_tl_billing_only_order(:in_order_no,:in_ship_dt,:in_user_id); end;", input);
         }
-        public async Task<(string, string)> RestoreOrder(string orderNo, string userId, string connectionString)
+        public async Task<(string, string)> RestoreOrder(string orderNo, string userId, string invtUpdateInd, string connectionString)
         {
             using (OracleConnection conn = new OracleConnection(connectionString))
             {
@@ -1003,6 +1003,7 @@ namespace Lkq.Data.PGWTruckload
                     {
                         in_order_no = orderNo,
                         in_user_id = userId,
+                        in_invt_update_ind = invtUpdateInd,
                         out_status_cd = ">>",
                         out_status_text = ">>"
                     };

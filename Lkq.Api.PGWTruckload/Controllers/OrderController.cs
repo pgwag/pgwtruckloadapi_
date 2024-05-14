@@ -2258,15 +2258,16 @@ namespace Lkq.Api.PGWTruckload.Controllers
         /// 
         /// </summary>
         /// <param name="orderNo"></param>
+        /// <param name="invtUpdateInd"></param>
         /// <returns></returns>
         [HttpPost]
-        [Route("RestoreOrder/{orderNo}")]
+        [Route("RestoreOrder/{orderNo}/{invtUpdateInd}")]
         [ClaimAuthorise(ResourceName.Orders, ResourceAtrribute.OrderStatusCd, ResourceType.Create)]
-        public async Task<IActionResult> RestoreOrder(string orderNo)
+        public async Task<IActionResult> RestoreOrder(string orderNo, string invtUpdateInd)
         {
             try
             {
-                var result = await _orderEngine.RestoreDeletedOrder(orderNo);
+                var result = await _orderEngine.RestoreDeletedOrder(orderNo, invtUpdateInd);
                 if (result.Item1 == true)
                     return this.Ok(_apiResponse.CreateAPI200Response(result.Item2));
                 else if (result.Item1 == false)

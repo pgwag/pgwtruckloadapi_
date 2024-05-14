@@ -955,11 +955,12 @@
             </summary>
             <returns></returns>
         </member>
-        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.RestoreOrder(System.String)">
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.RestoreOrder(System.String,System.String)">
             <summary>
             
             </summary>
             <param name="orderNo"></param>
+            <param name="invtUpdateInd"></param>
             <returns></returns>
         </member>
         <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetOemParts(System.String)">

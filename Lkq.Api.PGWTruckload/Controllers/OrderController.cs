@@ -2262,7 +2262,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         /// <returns></returns>
         [HttpPost]
         [Route("RestoreOrder/{orderNo}/{invtUpdateInd}")]
-        [ClaimAuthorise(ResourceName.Orders, ResourceAtrribute.OrderStatusCd, ResourceType.Create)]
+        [ClaimAuthorise(ResourceName.RestoreOrders, ResourceAtrribute.OrderStatusCd, ResourceType.Create)]
         public async Task<IActionResult> RestoreOrder(string orderNo, string invtUpdateInd)
         {
             try

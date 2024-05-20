@@ -17,7 +17,8 @@
         PartsInventoryLedger,
         BreakOrder,
         CSR,
-        CombineOrders
+        CombineOrders,
+        RestoreOrders
     }
 
     public enum ResourceType

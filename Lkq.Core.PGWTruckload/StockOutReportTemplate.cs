@@ -147,7 +147,7 @@ color: white;
                                 </table>
                             </body>
                         </html>");
-            string strPhone = Regex.Replace(stockdetail.CsrPhoneNumber, @"(\d{3})(\d{3})(\d{4})", "($1) $2-$3");
+            string strPhone = stockdetail.CsrPhoneNumber!=null?Regex.Replace(stockdetail.CsrPhoneNumber, @"(\d{3})(\d{3})(\d{4})", "($1) $2-$3"):string.Empty;
             sb.Replace("@stockdetail", stockdetail.CsrName);
             sb.Replace("@phoneNumber", strPhone);
             sb.Replace("@customerName", stockdetail.CustomerName);

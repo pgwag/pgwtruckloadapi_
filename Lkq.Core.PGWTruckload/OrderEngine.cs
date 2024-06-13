@@ -1636,7 +1636,17 @@ namespace Lkq.Core.PGWTruckload
                 }
                 else if (searchViewModel.partNo != null)
                 {
-                    var orderPartDetails = await _orderRepository.GetClosedOrdersByPartNo(searchViewModel.partNo);
+                    // NILA - CLOSED ORDERS , OEM PART SEARCH
+                    int partUid = -999;
+                    IEnumerable<TlCustOrderPartHist> orderPartDetails;
+                    if (searchViewModel.partNo.All(char.IsNumber))
+                    {
+                        partUid = Convert.ToInt32(searchViewModel.partNo);
+                        orderPartDetails = await _orderRepository.GetClosedOrdersbyPartUid(partUid);
+                    }
+                    else
+                        orderPartDetails = await _orderRepository.GetClosedOrdersByPartNo(searchViewModel.partNo);
+                     
                     //Get the Order qty and Orig Order Qty
                     var partResult = orderPartDetails.GroupBy(x => x.OrderNo).Select(x => new OrderViewModel
                     { ORDERNO = x.FirstOrDefault().OrderNo, PartNo = x.FirstOrDefault().PartNo, ORDERQTY = x.Sum(c => c.OrderQty), ORIGORDERQTY = x.Sum(c => c.OrigOrderQty) }).ToList();

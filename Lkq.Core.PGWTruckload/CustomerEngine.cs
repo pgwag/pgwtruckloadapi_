@@ -1137,11 +1137,14 @@ namespace Lkq.Core.PGWTruckload
                         if (result.SalesRespCd == Constants.SIC_CANADA_BRANCH || result.SalesRespCd == Constants.SIC_CANADA_FACTORY_BUYER || result.SalesRespCd == Constants.SIC_PPG_CANADA)//Canadian 
                         {
                             result.ProvinceCd = oCusttDetails.StateCd;
-                            result.Addr3 = result.CityNm + "/" + result.ProvinceCd + "/" + result.ZipCd;
+                            //NILA - ADDR3 ISSUE
+                            // result.Addr3 = result.CityNm + "/" + result.ProvinceCd + "/" + result.ZipCd;
+                            result.Addr3 = result.Addr3Text1 + "/" + result.Addr3Text2 + "/" + result.Addr3Text3;
                         }
                         if (result.SalesRespCd == Constants.SIC_EXPORT)//Export
                         {
-                            result.Addr3 = result.CityNm + "/" + result.CountryNm + "/" + result.ZipCd;
+                           // result.Addr3 = result.CityNm + "/" + result.CountryNm + "/" + result.ZipCd;
+                            result.Addr3 = result.Addr3Text1 + "/" + result.Addr3Text2 + "/" + result.Addr3Text3;
                         }
                         var parameters = new OracleParameter("result", OracleDbType.Decimal, null, System.Data.ParameterDirection.Output);
                         result.PriceNo = Convert.ToInt32(await _orderRepository.GetPriceNextSequenceValue(parameters));
@@ -1827,14 +1830,20 @@ namespace Lkq.Core.PGWTruckload
                 if (result.SalesRespCd == Constants.SIC_CANADA_BRANCH || result.SalesRespCd == Constants.SIC_CANADA_FACTORY_BUYER || result.SalesRespCd == Constants.SIC_PPG_CANADA)//Canadian 
                 {
                     result.ProvinceCd = customerDetails.StateCd;
-                    result.Addr3 = result.CityNm + "/" + result.ProvinceCd + "/" + result.ZipCd;
+                    // result.Addr3 = result.CityNm + "/" + result.ProvinceCd + "/" + result.ZipCd;
+                    result.Addr3 = result.Addr3Text1 + "/" + result.Addr3Text2 + "/" + result.Addr3Text3;
                 }
                 if (result.SalesRespCd == Constants.SIC_EXPORT)//Export
                 {
-                    if (customerDetails.CountryCd == "US")
-                        result.Addr3 = result.CityNm + "/" + result.CountryCd + "/" + result.ZipCd;
-                    else
-                        result.Addr3 = result.CityNm + "/" + result.CountryNm + "/" + result.ZipCd;
+                    result.Addr3 = result.Addr3Text1 + "/" + result.Addr3Text2 + "/" + result.Addr3Text3;
+                    //if (customerDetails.CountryCd == "US")
+                    //{
+                    //    //NILA -- ADDR3 ISSUE
+                    //    // result.Addr3 = result.CityNm + "/" + result.CountryCd + "/" + result.ZipCd;
+
+                    //}
+                    //else
+                    //    result.Addr3 = result.CityNm + "/" + result.CountryNm + "/" + result.ZipCd;
 
                 }
                 result.ArNo = customerDetails.customerProfile.ArNo;

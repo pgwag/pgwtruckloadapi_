@@ -540,6 +540,7 @@ namespace Lkq.Core.PGWTruckload
                 objCustomerViewModel.MaxPalletsQty = shipModel.MaxPalletQty;
                 objCustomerViewModel.MaxWeight = shipModel.MaxWgtQty;
                 objCustomerViewModel.LeadTmCd = shipModel.LeadTmCd;
+                objCustomerViewModel.CustomerCategory = shipModel.CustomerCategory;
                 objCustomerViewModel.InvoiceByPO = shipModel.InvoiceByPoInd == null ? null : shipModel.InvoiceByPoInd == "Y" ? true : false;
                 if (shipModel.LeadTmCd != null)
                     objCustomerViewModel.LeadTmName = leadTimes.Where(x => x.ParmCd == shipModel.LeadTmCd.ToString())?.FirstOrDefault()?.ParmDesc;

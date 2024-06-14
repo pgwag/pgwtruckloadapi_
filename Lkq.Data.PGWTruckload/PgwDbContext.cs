@@ -3158,6 +3158,26 @@ namespace Lkq.Data.PGWTruckload
                     .IsUnicode(false)
                     .HasColumnName("ALT_CONTACT");
 
+                entity.Property(e => e.PrimaryLocNo)
+                 .HasPrecision(4)
+                 .HasColumnName("PRIMARY_LOC_NO");
+
+                entity.Property(e => e.CustomerCategory)
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnName("CUSTOMER_CATEGORY");
+
+                entity.Property(e => e.SentToWMSInd)
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnName("SENT_TO_WMS_IND");
+
+                entity.Property(e => e.LastTransactionCd)
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnName("LAST_TRANSACTION_CD");
+
+
                 entity.HasOne(d => d.BillToNoNavigation)
                     .WithMany(p => p.TlCustomerShiptoBillToNoNavigations)
                     .HasForeignKey(d => d.BillToNo)

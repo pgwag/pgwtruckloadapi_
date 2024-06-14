@@ -206,6 +206,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
+                //NILA - WMS TL CHANGE
                 _logger.LogInformation("Customer Spares API Called");
                 var spareDetail = await _customerEngine.GetSpares(customerId);
                 if (spareDetail != null)
@@ -234,6 +235,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
+                //NILA - WMS TL CHANGE
                 _logger.LogInformation("CustomerProfile API Called");
                 var customerProfile = await _customerEngine.ViewCustomerProfile(customerId);
                 if (customerProfile != null)
@@ -636,6 +638,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
+                //NILA - WMS TL CHANGE
                 _logger.LogInformation("Customer Shipto PUT API Called");
                 var result = await _customerEngine.UpdateCustomerShipToDetails(customerDetails);
                 if (result == true)

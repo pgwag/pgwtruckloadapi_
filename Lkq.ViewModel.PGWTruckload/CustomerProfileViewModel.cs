@@ -193,6 +193,7 @@
         //public string Country { get; set; }    
         private string _expCountry;
         public string ExpCountry { get { return _expCountry?.ToUpper(); } set { _expCountry = value?.ToUpper(); } }
+        public int? PrimaryLocNo { get; set; }
         //public string State { get; set; }        
         //public string City { get; set; }        
         //public string Zip { get; set; }

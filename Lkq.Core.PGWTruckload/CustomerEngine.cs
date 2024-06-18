@@ -2335,5 +2335,10 @@ namespace Lkq.Core.PGWTruckload
             }
             return null;
         }
+        public async Task<List<ValidParm>> GetValidParmValues(string keyword, string searchParameter)
+        {
+            var valiParmLst = await _customerRepository.GetValidParmValues(keyword, searchParameter);          
+            return valiParmLst == null? null: valiParmLst.ToList();
+        }
     }
 }

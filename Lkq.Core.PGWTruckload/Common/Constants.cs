@@ -179,6 +179,9 @@
         public const string WMS_UPDATE_TRANSACTION_CD = "UPDATE";
         public const string WMS_DEL_TRANSACTION_CD = "DELETE";
         public const string COMMON_YES = "Y";
-        public const string COMMON_NO = "N";    
+        public const string COMMON_NO = "N";
+        public const string VALID_PARM_PARM_CD = "PARM_CD";
+        public const string VALID_PARM_PARM_NM = "PARM_NM";
+
     }
 }

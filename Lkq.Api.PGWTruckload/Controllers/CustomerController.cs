@@ -587,6 +587,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
+                //NILA - WINS-TL CHANGES
                 _logger.LogInformation("ShiptoCustomerPsot API Called");
                 var result = await _customerEngine.SaveShiptoCustomerDetails(shiptoDetails);
                 if (string.IsNullOrEmpty(result))
@@ -1590,7 +1591,24 @@ namespace Lkq.Api.PGWTruckload.Controllers
             }
 
         }
+        /// <summary>
+        /// Get valid parm values 
+        /// </summary>
+        /// <param name="keyword"></param>
+        /// <param name="search"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("ValidParmValues")]
+        public async Task<IActionResult> GetValidParmValues(string keyword, string search)
+        {
+                var Value = await _customerEngine.GetValidParmValues(keyword,search);
+                if (Value != null)
+                    return this.Ok(_apiResponse.CreateAPI200Response(Value));
+                else
+                    return this.Ok(_apiResponse.CreateAPI200Response());            
+        }
 
+        // Get customer comments, update customer comments
 
     }
 

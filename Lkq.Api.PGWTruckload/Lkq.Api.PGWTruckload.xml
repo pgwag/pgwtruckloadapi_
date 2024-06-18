@@ -379,6 +379,14 @@
             </summary>
             <returns></returns>
         </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.GetValidParmValues(System.String,System.String)">
+            <summary>
+            Get valid parm values 
+            </summary>
+            <param name="keyword"></param>
+            <param name="search"></param>
+            <returns></returns>
+        </member>
         <member name="T:Lkq.Api.PGWTruckload.Controllers.ExportController">
             <summary>
             BatchProcessOrder

@@ -1,4 +1,5 @@
 using Lkq.Core.PGWTruckload.Enum;
+using Lkq.Models.PGWTruckload;
 using Lkq.Utilities.PGWTruckload.Paging;
 using Lkq.ViewModel.PGWTruckload;
 using System.Collections.Generic;
@@ -73,5 +74,6 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         Task<IEnumerable<AreaViewModel>> GetArea();
         Task<IEnumerable<InvoiceFormatParmViewModel>> GetInvoiceFormat();
         Task<AcreViewModel> ARNoDetails(long arNo);
+        public Task<List<ValidParm>> GetValidParmValues(string keyword, string searchParameter);
     }
 }

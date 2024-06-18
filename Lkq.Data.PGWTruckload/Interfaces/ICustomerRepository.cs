@@ -113,6 +113,7 @@ namespace Lkq.Data.PGWTruckload.Interfaces
 
         Task<IEnumerable<TlSundryPart>> GetSundryParts(string SundryPart, string Vendor, string DOTNumber);
         Task<IEnumerable<TlVendorPart>> GetVendorParts(string VendorCd);
+        public Task<IEnumerable<ValidParm>> GetValidParmValues(string keyword, string searchParameter);
         Task<IEnumerable<VwTlActiveBranches>> GetActiveBranches();
         Task<IEnumerable<VwTlAreaRegion>> GetAreaRegion();
         Task<IEnumerable<VwTlArea>> GetArea();

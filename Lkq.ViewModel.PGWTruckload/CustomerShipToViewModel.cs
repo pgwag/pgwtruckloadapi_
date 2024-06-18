@@ -167,7 +167,7 @@ namespace Lkq.ViewModel.PGWTruckload
         public string CustomerCategory { get { return _customerCategory?.ToUpper(); } set { _customerCategory = value?.ToUpper(); } }
 
         public int PrimaryLocNo { get; set; }
-        public string? SentToWMSInd { get; set; }
+        public string SentToWMSInd { get; set; }
         public string LastTransactionCd { get; set; }
 
         public CustomerProfileViewModel customerProfile { get; set; }

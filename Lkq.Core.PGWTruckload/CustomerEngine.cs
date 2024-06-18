@@ -1920,6 +1920,11 @@ namespace Lkq.Core.PGWTruckload
                         result.FaxPhoneNo = oCusttDetails.FaxPhoneNo;
                         result.UserId = _userId;
                         result.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                        //NILA - TL-WMS CUSTOMER CHANGES - 18 JUN 2024
+                        result.CustomerCategory = oCusttDetails.CustomerCategory;
+                        result.PrimaryLocNo = oCusttDetails.PrimaryLocNo;
+                        result.SentToWMSInd = Constants.COMMON_NO;
+                        result.LastTransactionCd = Constants.WMS_ADD_TRANSACTION_CD;
                         if (result.salesRespCd == Constants.SIC_CANADA_BRANCH || result.salesRespCd == Constants.SIC_CANADA_FACTORY_BUYER || result.salesRespCd == Constants.SIC_PPG_CANADA)//Canadian 
                         {
                             result.ProvinceCd = oCusttDetails.StateCd;
@@ -1998,6 +2003,14 @@ namespace Lkq.Core.PGWTruckload
                 var result = await _customerRepository.GetShipToCustomersById(oCusttDetails.ShipToNo);
                 oCusttDetails.CustNo = result.CustNo;
                 oCusttDetails.SentToOracleInd = result.SentToOracleInd;
+                oCusttDetails.LastTransactionCd = result.LastTransactionCd;
+                oCusttDetails.SentToWMSInd = result.SentToWMSInd;
+                // check LAST_TRANSASACTION_CD VALUE HERE BEFORE MAPPING - NILA - TL- WMS CHANGES 18 JUN 2024
+                if (oCusttDetails.LastTransactionCd == Constants.WMS_ADD_TRANSACTION_CD && oCusttDetails.SentToWMSInd == Constants.COMMON_NO)
+                    oCusttDetails.LastTransactionCd = Constants.WMS_ADD_TRANSACTION_CD;
+                else
+                    oCusttDetails.LastTransactionCd = Constants.WMS_UPDATE_TRANSACTION_CD;
+
                 _mapper.Map(oCusttDetails, result);
                 result.FaxPhoneNo = oCusttDetails.FaxPhoneNo;
                 result.ArgGeoArea = oCusttDetails.customerProfile.ArgGeoArea;
@@ -2044,6 +2057,9 @@ namespace Lkq.Core.PGWTruckload
                 }
 
                 result.DiscountPer = oCusttDetails.DiscountPer;
+                //NILA - TL -WMS CUSTOMER CHANGES - 18 JUN 2024
+                result.SentToWMSInd = Constants.COMMON_NO;
+                result.CustomerCategory = oCusttDetails.CustomerCategory;
 
                 var response = await _customerRepository.UpdateShipToCustomer(result);
                 if (response)

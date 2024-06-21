@@ -387,6 +387,13 @@
             <param name="search"></param>
             <returns></returns>
         </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.GetCustomerComments(System.Int64)">
+            <summary>
+            Get Customer Comments for a Shipto Customer
+            </summary>
+            <param name="shipToNo"></param>
+            <returns></returns>
+        </member>
         <member name="T:Lkq.Api.PGWTruckload.Controllers.ExportController">
             <summary>
             BatchProcessOrder

@@ -1608,8 +1608,40 @@ namespace Lkq.Api.PGWTruckload.Controllers
                     return this.Ok(_apiResponse.CreateAPI200Response());            
         }
 
-        // Get customer comments, update customer comments
+        /// <summary>
+        /// Get Customer Comments for a Shipto Customer
+        /// </summary>
+        /// <param name="shipToNo"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("CustomerComments")]
+        public async Task<IActionResult> GetCustomerComments(long shipToNo)
+        {
+            var result = await _customerEngine.GetCustomerComments(shipToNo);
+            if (result != null)
+                return this.Ok(_apiResponse.CreateAPI200Response(result));
+            else
+                return this.Ok(_apiResponse.CreateAPI200Response());
+        }
+        /// <summary>
+        /// Insert / Update customer comments for Customers
+        /// </summary>
+        /// <param name="param"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("CustomerComments")]
+        [ClaimAuthorise(ResourceName.Customers, ResourceAtrribute.Null, ResourceType.Create)]
+        public async Task<IActionResult> SaveCustomerComments([FromBody] CustomerComments param)
+        {
+            if (param == null)
+                return this.BadRequest("Empty Parameter");
 
+            var result = await _customerEngine.SaveCustomerComments(param);
+            if (result)
+                return this.Ok(_apiResponse.CreateAPI200Response(result));
+            else
+                return this.BadRequest(_apiResponse.CreateAPI400Response("Something went wrong"));
+        }
     }
 
 }

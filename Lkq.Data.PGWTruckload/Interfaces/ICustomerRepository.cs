@@ -127,6 +127,9 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         Task<IEnumerable<TlCustomerAversion>> GetCustomerAversionDetails(List<long> AversionIds);
         Task <TlAcre>GetARNo(long arNo);
         Task<IEnumerable<TlState>> GetStates(List<string> states);
-      //  Task<IEnumerable<TlState>> GetStateByCode(string stateCd);
+        //  Task<IEnumerable<TlState>> GetStateByCode(string stateCd);
+        Task<IEnumerable<TlCustomerComments>> GetCustomerComments(long shipToNo);
+        Task<bool> SaveCustomerComments(TlCustomerComments comments);
+        Task<bool> UpdateCustomerComments(TlCustomerComments comments);
     }
 }

@@ -8,6 +8,7 @@ using Lkq.Utilities.PGWTruckload;
 using Lkq.Utilities.PGWTruckload.Interface;
 using Lkq.Utilities.PGWTruckload.Paging;
 using Lkq.ViewModel.PGWTruckload;
+using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
 using Microsoft.Extensions.Logging;
 using Oracle.ManagedDataAccess.Client;
 using System;
@@ -1144,7 +1145,7 @@ namespace Lkq.Core.PGWTruckload
                         }
                         if (result.SalesRespCd == Constants.SIC_EXPORT)//Export
                         {
-                           // result.Addr3 = result.CityNm + "/" + result.CountryNm + "/" + result.ZipCd;
+                            // result.Addr3 = result.CityNm + "/" + result.CountryNm + "/" + result.ZipCd;
                             result.Addr3 = result.Addr3Text1 + "/" + result.Addr3Text2 + "/" + result.Addr3Text3;
                         }
                         var parameters = new OracleParameter("result", OracleDbType.Decimal, null, System.Data.ParameterDirection.Output);
@@ -2337,8 +2338,99 @@ namespace Lkq.Core.PGWTruckload
         }
         public async Task<List<ValidParm>> GetValidParmValues(string keyword, string searchParameter)
         {
-            var valiParmLst = await _customerRepository.GetValidParmValues(keyword, searchParameter);          
-            return valiParmLst == null? null: valiParmLst.ToList();
+            var valiParmLst = await _customerRepository.GetValidParmValues(keyword, searchParameter);
+            return valiParmLst == null ? null : valiParmLst.ToList();
+        }
+        public async Task<CustomerComments> GetCustomerComments(long shipToNo)
+        {
+            var customerComments = await _customerRepository.GetCustomerComments(shipToNo);
+            TlCustomerComments comments = customerComments?.FirstOrDefault();
+            CustomerComments result = new CustomerComments();
+            return _mapper.Map(comments, result);
+        }
+        public async Task<bool> SaveCustomerComments(CustomerComments custComments)
+        {
+            TlCustomerComments tlComments = new TlCustomerComments();
+            DateTime easterDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+
+            Func<string?, string> IsNull = d => d == null ? "" : d;
+            if (custComments != null)
+            {
+
+                CustomerComments existingComments = await GetCustomerComments(custComments.ShipToNo);
+                if (existingComments == null)
+                {
+                    _mapper.Map(custComments, tlComments);
+                    tlComments.ActiveInd = Constants.ACTIVE_IND_Y;
+                    tlComments.InsertDt = easterDate;
+                    tlComments.UserID = _userId;
+                    tlComments.SentToWMSInd = Constants.COMMON_NO;
+                    tlComments.LastTransactionCd = Constants.WMS_ADD_TRANSACTION_CD;
+                    if (!string.IsNullOrEmpty(tlComments.ShipInstr))
+                    {
+                        tlComments.LastShipInstrDt = easterDate;
+                        tlComments.LastShipUser = _userId;
+                    }
+                    if (!string.IsNullOrEmpty(tlComments.CarrierInstr))
+                    {
+                        tlComments.LastCarrierInstrDt = easterDate;
+                        tlComments.LastCarrierUser = _userId;
+                    }
+                    if (!string.IsNullOrEmpty(tlComments.LoadInstr))
+                    {
+                        tlComments.LastLoadInstrDt = easterDate;
+                        tlComments.LastLoadUser = _userId;
+                    }
+                    if (!string.IsNullOrEmpty(tlComments.PackInstr))
+                    {
+                        tlComments.LastPackInstrDt = easterDate;
+                        tlComments.LastPackUser = _userId;
+                    }
+                    return await _customerRepository.SaveCustomerComments(tlComments);
+
+                }
+                else
+                {
+                    _mapper.Map(existingComments, tlComments);
+                    tlComments.LastUpdateDt = easterDate;
+                    tlComments.LastUpdateUserId = _userId;
+                    tlComments.SentToWMSInd = Constants.COMMON_NO;
+                    tlComments.ActiveInd = Constants.ACTIVE_IND_Y;
+                    tlComments.ShipInstr = custComments.ShipInstr;
+                    tlComments.CarrierInstr = custComments.CarrierInstr;
+                    tlComments.PackInstr = custComments.PackInstr;
+                    tlComments.LoadInstr = custComments.LoadInstr;
+
+                    if (existingComments.SentToWMSInd == Constants.COMMON_NO && existingComments.LastTransactionCd == Constants.WMS_ADD_TRANSACTION_CD)
+                        tlComments.LastTransactionCd = Constants.WMS_ADD_TRANSACTION_CD;
+                    else
+                        tlComments.LastTransactionCd = Constants.WMS_UPDATE_TRANSACTION_CD;
+
+                    if (IsNull(existingComments.ShipInstr) != IsNull(custComments.ShipInstr))
+                    {
+                        tlComments.LastShipInstrDt = easterDate;
+                        tlComments.LastShipUser = _userId;
+                    }
+                    if (IsNull(existingComments.CarrierInstr) != IsNull(custComments.CarrierInstr))
+                    {
+                        tlComments.LastCarrierInstrDt = easterDate;
+                        tlComments.LastCarrierUser = _userId;
+                    }
+                    if (IsNull(existingComments.LoadInstr) != IsNull(custComments.LoadInstr))
+                    {
+                        tlComments.LastLoadInstrDt = easterDate;
+                        tlComments.LastLoadUser = _userId;
+                    }
+                    if (IsNull(existingComments.PackInstr) != IsNull(custComments.PackInstr))
+                    {
+                        tlComments.LastPackInstrDt = easterDate;
+                        tlComments.LastPackUser = _userId;
+                    }
+                    return await _customerRepository.UpdateCustomerComments(tlComments);
+                }
+            }
+            return false;
+
         }
     }
 }

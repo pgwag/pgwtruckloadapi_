@@ -96,6 +96,7 @@ namespace Lkq.Data.PGWTruckload
         public virtual DbSet<VwOemPartInventory> VwOemPartInventory { get; set; }
         public virtual DbSet<VwOemParts> VwOemParts { get; set; }
         public virtual DbSet<TlHeavytruckPartXref> TlHeavytruckPartXref { get; set; }
+        public virtual DbSet<TlCustomerComments> TlCustomerComments { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -9402,6 +9403,111 @@ namespace Lkq.Data.PGWTruckload
                   .HasMaxLength(75)
                    .IsUnicode(false)
                   .HasColumnName("PRODUCT_DESC");
+
+            });
+            modelBuilder.Entity<TlCustomerComments>(entity =>
+            {
+                entity.HasKey(e => e.ShipToNo);
+
+                entity.ToTable("TL_CUSTOMER_COMMENTS", "TRUCKLOAD");
+
+                entity.Property(e => e.ShipToNo)
+                    .HasPrecision(10)
+                    .HasColumnName("SHIP_TO_NO");
+
+                entity.Property(e => e.OldShipToNo)
+                 .HasMaxLength(8)
+                  .IsUnicode(false)
+                 .HasColumnName("OLD_SHIP_TO_NO");
+
+                entity.Property(e => e.PackInstr)
+                 .HasMaxLength(400)
+                  .IsUnicode(false)
+                 .HasColumnName("PACK_INSTR");
+
+                entity.Property(e => e.LoadInstr)
+                .HasMaxLength(400)
+                 .IsUnicode(false)
+                .HasColumnName("LOAD_INSTR");
+
+                entity.Property(e => e.ShipInstr)
+                    .HasMaxLength(400)
+                    .IsUnicode(false)
+                    .HasColumnName("SHIP_INSTR");
+
+                entity.Property(e => e.CarrierInstr)
+                    .HasMaxLength(400)
+                    .IsUnicode(false)
+                    .HasColumnName("CARRIER_INSTR");
+
+                entity.Property(e => e.LastPackInstrDt)
+                    .HasColumnType("DATE")
+                    .HasColumnName("LAST_PACK_INSTR_DT");
+
+                entity.Property(e => e.LastPackUser)
+                    .HasMaxLength(7)
+                    .IsUnicode(false)
+                    .HasColumnName("LAST_PACK_USER");
+
+                entity.Property(e => e.LastLoadInstrDt)
+                    .HasColumnType("DATE")
+                    .HasColumnName("LAST_LOAD_INSTR_DT");
+
+                entity.Property(e => e.LastLoadUser)
+                    .HasMaxLength(7)
+                    .IsUnicode(false)
+                    .HasColumnName("LAST_LOAD_USER");
+
+                entity.Property(e => e.LastShipInstrDt)
+                    .HasColumnType("DATE")
+                    .HasColumnName("LAST_SHIP_INSTR_DT");
+
+                entity.Property(e => e.LastShipUser)
+                    .HasMaxLength(7)
+                    .IsUnicode(false)
+                    .HasColumnName("LAST_SHIP_USER");
+
+                entity.Property(e => e.LastCarrierInstrDt)
+                    .HasColumnType("DATE")
+                    .HasColumnName("LAST_CARRIER_INSTR_DT");
+
+                entity.Property(e => e.LastCarrierUser)
+                    .HasMaxLength(7)
+                    .IsUnicode(false)
+                    .HasColumnName("LAST_CARRIER_USER");
+
+                entity.Property(e => e.SentToWMSInd)
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnName("SENT_TO_WMS_IND");
+
+                entity.Property(e => e.LastTransactionCd)
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnName("LAST_TRANSACTION_CD");
+
+                entity.Property(e => e.InsertDt)
+                    .HasColumnType("DATE")
+                    .HasColumnName("INSERT_DT");
+
+                entity.Property(e => e.UserID)
+                    .HasMaxLength(7)
+                    .IsUnicode(false)
+                    .HasColumnName("USER_ID");
+
+                entity.Property(e => e.LastUpdateDt)
+                   .HasColumnType("DATE")
+                   .HasColumnName("LAST_UPDATE_DT");
+
+                entity.Property(e => e.LastUpdateUserId)
+                    .HasMaxLength(7)
+                    .IsUnicode(false)
+                    .HasColumnName("LAST_UPDATE_USER_ID");
+
+                entity.Property(e => e.ActiveInd)
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnName("ACTIVE_IND");
 
             });
             modelBuilder.HasSequence("MICROSOFTSEQDTPROPERTIESS", "TRUCKLOAD");

@@ -75,5 +75,7 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         Task<IEnumerable<InvoiceFormatParmViewModel>> GetInvoiceFormat();
         Task<AcreViewModel> ARNoDetails(long arNo);
         public Task<List<ValidParm>> GetValidParmValues(string keyword, string searchParameter);
+        Task<CustomerComments> GetCustomerComments(long shipToNo);
+        Task<bool> SaveCustomerComments(CustomerComments custComments);
     }
 }

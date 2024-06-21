@@ -175,7 +175,7 @@
         public const string CMNT_REQD_FOR_BATCH = "Comment required for Invoicing, can't be deleted or updated. ";
         public const string BRK_ORDER_PALLETS_MISS = "The Order cannot be broken as AIMBOCS has sent incomplete Pallet Information.";
         public const string ORADB_INVALID_CONNECTION = "Database connection not valid";
-        public const string WMS_ADD_TRANSACTION_CD = "ADD";
+        public const string WMS_ADD_TRANSACTION_CD = "NEW";
         public const string WMS_UPDATE_TRANSACTION_CD = "UPDATE";
         public const string WMS_DEL_TRANSACTION_CD = "DELETE";
         public const string COMMON_YES = "Y";

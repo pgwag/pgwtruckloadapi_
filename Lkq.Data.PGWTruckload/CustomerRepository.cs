@@ -668,6 +668,37 @@ namespace Lkq.Data.PGWTruckload
                 return null;
         }
 
+        public async Task<IEnumerable<TlCustomerComments>> GetCustomerComments(long shipToNo)
+        {
+            return await _unitOfWork.Repository<TlCustomerComments>().FindAllAsync(x => x.ShipToNo == shipToNo && x.ActiveInd == "Y");
+        }
+        public async Task<bool> SaveCustomerComments(TlCustomerComments comments)
+        {
+            try
+            {
+                await _unitOfWork.Repository<TlCustomerComments>().AddAsync(comments);
+                _unitOfWork.Complete();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public async Task<bool> UpdateCustomerComments(TlCustomerComments comments)
+        {
+            try
+            {
+                await _unitOfWork.Repository<TlCustomerComments>().UpdateAsync(comments);
+                _unitOfWork.Complete();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
 
     }
 }

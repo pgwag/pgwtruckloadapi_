@@ -394,6 +394,13 @@
             <param name="shipToNo"></param>
             <returns></returns>
         </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.SaveCustomerComments(Lkq.ViewModel.PGWTruckload.CustomerComments)">
+            <summary>
+            Insert / Update customer comments for Customers
+            </summary>
+            <param name="param"></param>
+            <returns></returns>
+        </member>
         <member name="T:Lkq.Api.PGWTruckload.Controllers.ExportController">
             <summary>
             BatchProcessOrder

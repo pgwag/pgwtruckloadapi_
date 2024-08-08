@@ -68,5 +68,6 @@ namespace Lkq.ViewModel.PGWTruckload
         public string UserName { get; set; }
         public RoleViewModel roleViewModel { get; set; }
         public IEnumerable<PermissionViewModel> PermissionViewModel { get; set; }
+        public int? DefaultLocNo { get; set; }
     }
 }

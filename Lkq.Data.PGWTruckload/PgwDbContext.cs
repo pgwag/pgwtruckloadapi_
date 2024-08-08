@@ -2044,6 +2044,11 @@ namespace Lkq.Data.PGWTruckload
                 entity.Property(e => e.UpdateDate)
                     .HasColumnType("DATE")
                     .HasColumnName("UPDATE_DT");
+
+                entity.Property(e => e.DefaultLocNo)
+                .HasPrecision(4)
+                //   .HasColumnType("NUMBER(4)")
+                .HasColumnName("DEFAULT_LOC_NO");
             });
             modelBuilder.Entity<TlRoles>(entity =>
             {

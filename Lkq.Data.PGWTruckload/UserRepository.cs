@@ -68,6 +68,7 @@ namespace Lkq.Data.PGWTruckload
             tlUser.FirstName=user.FirstName;
             tlUser.LastName=user.LastName;
             tlUser.PhoneNumber=user.PhoneNumber;
+            tlUser.DefaultLocNo = user.DefaultLocNo;
             var userRole = _unitOfWork.Repository<TlUserRoles>().FindAllAsync(x => x.UserId == Convert.ToInt32(user.UserId)).Result.FirstOrDefault();
             userRole.RoleId = roleId;
             userRole.UpdateUserId = userId;

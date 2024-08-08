@@ -1260,6 +1260,11 @@
             Record updated date
             </summary>
         </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUsers.DefaultLocNo">
+            <summary>
+            Default Loc No
+            </summary>
+        </member>
         <member name="T:Lkq.Models.PGWTruckload.ValidParm">
             <summary>
             

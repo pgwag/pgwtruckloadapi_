@@ -44,14 +44,14 @@ namespace Lkq.Api.PGWTruckload.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpGet]
-        [Route("GetProductivitySettings")]
+        [Route("GetProductivitySettings/{LocNo}")]
         [ClaimAuthorise(ResourceName.ProductivitySettings, ResourceAtrribute.Null, ResourceType.View)]
-        public async Task<ActionResult<PackersSettingViewModel>> PackersSettings()
+        public async Task<ActionResult<PackersSettingViewModel>> PackersSettings(int LocNo)
         {
             try
             {
                 _logger.LogInformation("GetProductivitySettings API Called");
-                var packersSettings = await _packersEngine.GetPackersProductivitySettings();
+                var packersSettings = await _packersEngine.GetPackersProductivitySettings(LocNo);
                 if (packersSettings != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(packersSettings));
                 else
@@ -69,14 +69,14 @@ namespace Lkq.Api.PGWTruckload.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpGet]
-        [Route("GetPrackersProjectionbyDateSearch/{fromscheduleDate}/{toscheduleDate}")]
+        [Route("GetPrackersProjectionbyDateSearch/{LocNo}/{fromscheduleDate}/{toscheduleDate}")]
         [ClaimAuthorise(ResourceName.Packers, ResourceAtrribute.Null, ResourceType.View)]
-        public async Task<ActionResult<PackersProjectionSummary>> PackersProjection(DateTime fromscheduleDate, DateTime toscheduleDate, [FromQuery] PackersProjectionViewModel filters, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "ProjectionDate")
+        public async Task<ActionResult<PackersProjectionSummary>> PackersProjection(int LocNo, DateTime fromscheduleDate, DateTime toscheduleDate, [FromQuery] PackersProjectionViewModel filters, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "ProjectionDate")
         {
             try
             {
                 _logger.LogInformation("GetPrackersProjectionDateSearch API Called");
-                var packersSettings = await _packersEngine.GetPackersProjectionDateFilters(fromscheduleDate, toscheduleDate, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var packersSettings = await _packersEngine.GetPackersProjectionDateFilters(LocNo, fromscheduleDate, toscheduleDate, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (packersSettings != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(packersSettings));
                 else
@@ -90,19 +90,20 @@ namespace Lkq.Api.PGWTruckload.Controllers
         }
 
         /// <summary>
-        /// Save the PackersProductivity info
+        /// 
         /// </summary>
+        /// <param name="LocNo"></param>
         /// <param name="packersProductivityInfo"></param>
         /// <returns></returns>
         [HttpPost]
-        [Route("SaveProductivitySettings")]
+        [Route("SaveProductivitySettings/{LocNo}")]
         [ClaimAuthorise(ResourceName.ProductivitySettings, ResourceAtrribute.Null, ResourceType.Edit)]
-        public async Task<ActionResult<PackersSettingViewModel>> SavePackersProductivitySetting([FromBody] IEnumerable<PackersSettingViewModel> packersProductivityInfo)
+        public async Task<ActionResult<PackersSettingViewModel>> SavePackersProductivitySetting(int LocNo, [FromBody] IEnumerable<PackersSettingViewModel> packersProductivityInfo)
         {
             try
             {
                 _logger.LogInformation("SaveProductivitySettings API Called");
-                var result = await _packersEngine.SaveProductivitySettings(packersProductivityInfo);
+                var result = await _packersEngine.SaveProductivitySettings(packersProductivityInfo, LocNo);
                 if (result == true)
                     return this.Ok(_apiResponse.CreateAPI200Response(result));
                 else
@@ -116,19 +117,20 @@ namespace Lkq.Api.PGWTruckload.Controllers
         }
 
         /// <summary>
-        /// Update the Packers Projection info
+        /// 
         /// </summary>
+        /// <param name="LocNo"></param>
         /// <param name="packersprojectionInfo"></param>
         /// <returns></returns>
         [HttpPut]
-        [Route("PackersProjection")]
+        [Route("PackersProjection/{LocNo}")]
         [ClaimAuthorise(ResourceName.Packers, ResourceAtrribute.Null, ResourceType.Edit)]
-        public async Task<ActionResult<PackersProjectionViewModel>> UpdatePackersProjection([FromBody] IEnumerable<PackersProjectionViewModel> packersprojectionInfo)
+        public async Task<ActionResult<PackersProjectionViewModel>> UpdatePackersProjection(int LocNo, [FromBody] IEnumerable<PackersProjectionViewModel> packersprojectionInfo)
         {
             try
             {
                 _logger.LogInformation("UpdatePackersProjection API Called");
-                var result = await _packersEngine.UpdatePackersProjection(packersprojectionInfo);
+                var result = await _packersEngine.UpdatePackersProjection(LocNo, packersprojectionInfo);
                 if (result == true)
                     return this.Ok(_apiResponse.CreateAPI200Response(result));
                 else

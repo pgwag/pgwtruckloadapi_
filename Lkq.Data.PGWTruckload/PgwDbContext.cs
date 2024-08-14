@@ -8886,6 +8886,10 @@ namespace Lkq.Data.PGWTruckload
                 entity.Property(e => e.UpdateDate)
                     .HasColumnType("DATE")
                     .HasColumnName("UPDATE_DT");
+
+                entity.Property(e => e.LocNo)
+               .HasPrecision(4)
+               .HasColumnName("LOC_NO");
             });
             modelBuilder.Entity<TlBreakOrderSequence>(entity =>
             {
@@ -8986,6 +8990,10 @@ namespace Lkq.Data.PGWTruckload
                 entity.Property(e => e.UpdateDate)
                     .HasColumnType("DATE")
                     .HasColumnName("UPDATE_DT");
+
+                entity.Property(e => e.LocNo)
+                .HasPrecision(4)
+                .HasColumnName("LOC_NO");
             });
 
             modelBuilder.Entity<TlPartInventorySummary>(entity =>

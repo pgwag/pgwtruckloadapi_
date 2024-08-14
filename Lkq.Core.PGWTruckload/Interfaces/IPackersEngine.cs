@@ -8,12 +8,12 @@ namespace Lkq.Core.PGWTruckload.Interfaces
 {
     public interface IPackersEngine
     {
-        Task<IEnumerable<PackersSettingViewModel>> GetPackersProductivitySettings();
+        Task<IEnumerable<PackersSettingViewModel>> GetPackersProductivitySettings(int LocNo);
 
-        Task<PackersProjectionSummary> GetPackersProjectionDateFilters(DateTime fromscheduleDate, DateTime toscheduleDate, PackersProjectionViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        Task<PackersProjectionSummary> GetPackersProjectionDateFilters(int locNo,DateTime fromscheduleDate, DateTime toscheduleDate, PackersProjectionViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
 
-        Task<bool> SaveProductivitySettings(IEnumerable<PackersSettingViewModel> objpacketsettingtupdate);
+        Task<bool> SaveProductivitySettings(IEnumerable<PackersSettingViewModel> objpacketsettingtupdate, int LocNo);
 
-        Task<bool> UpdatePackersProjection(IEnumerable<PackersProjectionViewModel> updatePackersProjection);
+        Task<bool> UpdatePackersProjection(int LocNo, IEnumerable<PackersProjectionViewModel> updatePackersProjection);
     }
 }

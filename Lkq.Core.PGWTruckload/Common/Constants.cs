@@ -183,5 +183,7 @@
         public const string VALID_PARM_PARM_CD = "PARM_CD";
         public const string VALID_PARM_PARM_NM = "PARM_NM";
 
+        public const int DEFAULT_LOC_NO = 329;
+
     }
 }

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Lkq.Core.PGWTruckload.Common;
 using Lkq.Core.PGWTruckload.Interfaces;
 using Lkq.Data.PGWTruckload.Interfaces;
 using Lkq.Models.PGWTruckload;
@@ -32,7 +33,7 @@ namespace Lkq.Core.PGWTruckload
             this._convertDate = convertDate;
         }
 
-        public async Task<IEnumerable<PackersSettingViewModel>> GetPackersProductivitySettings()
+        public async Task<IEnumerable<PackersSettingViewModel>> GetPackersProductivitySettings(int LocNo)
         {
             _logger.LogInformation(MethodBase.GetCurrentMethod().DeclaringType.FullName + " Start");
 
@@ -44,7 +45,7 @@ namespace Lkq.Core.PGWTruckload
 
             try
             {
-                var model = await _packersRepository.GetProcutivitySettings();
+                var model = await _packersRepository.GetProcutivitySettings(LocNo);
 
                 if (model != null)
                 {
@@ -59,6 +60,7 @@ namespace Lkq.Core.PGWTruckload
                         objpackerssettingvm.PalletCategory = item.PalletCategory;
                         objpackerssettingvm.ProductivityFactor = item.ProductivityFactor + "-" + _revisedFactor.OrderByDescending(x => x.RevisedFactor).Select(v => v.ProductivityFactor).FirstOrDefault();
                         objpackerssettingvm.RevisedFactor = _revisedFactor.OrderByDescending(x => x.RevisedFactor).FirstOrDefault() != null ? Convert.ToDateTime(_revisedFactor.OrderByDescending(x => x.RevisedFactor).FirstOrDefault().RevisedFactor) : null;
+                        objpackerssettingvm.LocNo=item.LocNo;
                         _packersSettings.Add(objpackerssettingvm);
                     }
 
@@ -73,24 +75,18 @@ namespace Lkq.Core.PGWTruckload
             return _result;
         }
 
-        public async Task<bool> SaveProductivitySettings(IEnumerable<PackersSettingViewModel> objpacketsettingtupdate)
+        public async Task<bool> SaveProductivitySettings(IEnumerable<PackersSettingViewModel> objpacketsettingtupdate, int LocNo)
         {
             bool IsUpdated = false;
-
             try
-            {
-                _logger.LogInformation(MethodBase.GetCurrentMethod().DeclaringType.FullName + " Start");
-
+            {            
                 List<TlPackersProdsetting> _packersSettings = new List<TlPackersProdsetting>();
-
                 TlPackersProdsetting objpackerssetting;
-
-                var model = await _packersRepository.GetProcutivitySettings();
+                var model = await _packersRepository.GetProcutivitySettings(LocNo);
 
                 foreach (var item in objpacketsettingtupdate)
                 {
                     var IsExists = model.Where(x => x.PalletCategory == item.PalletCategory.Trim() && x.ProductivityFactor == item.ProductivityFactor.Trim() && x.Isactive == "1").ToList();
-
                     if (IsExists.Count() == 0)
                     {
                         var updateResult = model.Where(x => x.PalletCategory == item.PalletCategory && x.Isactive == "1").ToList();
@@ -104,7 +100,6 @@ namespace Lkq.Core.PGWTruckload
                         }
 
                         objpackerssetting = new TlPackersProdsetting();
-
                         objpackerssetting.PalletCategory = item.PalletCategory;
                         objpackerssetting.ProductivityFactor = item.ProductivityFactor;
                         objpackerssetting.RevisedFactor = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
@@ -128,22 +123,15 @@ namespace Lkq.Core.PGWTruckload
             return IsUpdated;
         }
 
-        public async Task<PackersProjectionSummary> GetPackersProjectionDateFilters(DateTime fromscheduleDate, DateTime toscheduleDate, PackersProjectionViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
+        public async Task<PackersProjectionSummary> GetPackersProjectionDateFilters(int locNo, DateTime fromscheduleDate, DateTime toscheduleDate, PackersProjectionViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
         {
-            _logger.LogInformation(MethodBase.GetCurrentMethod().DeclaringType.FullName + " Start");
-
             PackersProjectionViewModel objGetPackesProjection = null;
-
             List<PackersProjectionViewModel> lstGetPackersProj = new();
-
             PackersProjectionSummary objpacjersprojectionSummary = new();
-
             try
             {
-                var projectionFilter = await _packersRepository.GetPackersProjection(fromscheduleDate, toscheduleDate);
-
-                var GetAssignedPackersCount = await _packersRepository.GetAssignedPackers(fromscheduleDate, toscheduleDate);
-
+                var projectionFilter = await _packersRepository.GetPackersProjection(locNo, fromscheduleDate, toscheduleDate);
+                var GetAssignedPackersCount = await _packersRepository.GetAssignedPackers(locNo, fromscheduleDate, toscheduleDate);
                 if (projectionFilter.Any())
                 {
                     foreach (var item in projectionFilter)
@@ -196,12 +184,9 @@ namespace Lkq.Core.PGWTruckload
             return null;
         }
 
-        public async Task<bool> UpdatePackersProjection(IEnumerable<PackersProjectionViewModel> packersProjection)
+        public async Task<bool> UpdatePackersProjection(int LocNo, IEnumerable<PackersProjectionViewModel> packersProjection)
         {
             bool IsUpdated = false;
-
-            _logger.LogInformation(MethodBase.GetCurrentMethod().DeclaringType.FullName + " Start");
-
             try
             {
                 var updatePackersProjection = _mapper.Map<List<TlPackersProjection>>(packersProjection);

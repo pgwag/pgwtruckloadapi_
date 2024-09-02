@@ -50,7 +50,7 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         public Task<bool> UpdateExportProfile(OrderDetailViewModel orderExportProfile);
         public Task<long?> GenerateNewInvoiceNumber();
         public Task<bool> UpdateCustomerProfile(OrderDetailViewModel orderExportProfile);
-        public Task<OptimizeSummary> GetOptimizeOrder(string orderNo, int custno, string custkeyword, OptimizeOrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        public Task<OptimizeSummary> GetOptimizeOrder(int locNo, string orderNo, int custno, string custkeyword, OptimizeOrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<(bool updateOptimizeOrder, bool emptyDateFields, string strError)> UpdateOptimizeOrder(List<OptimizedOrderScheduleDataViewModel> optimizeOrder);
         public Task<CombineOrderSummary> GetOrderListByOrderNo(SearchByCustnmOrKeyword search, string searchValue, OrderListFiltersViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<List<string>> GetCustOrderCommentTypeList();

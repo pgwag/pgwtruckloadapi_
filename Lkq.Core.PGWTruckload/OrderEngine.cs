@@ -2916,7 +2916,7 @@ namespace Lkq.Core.PGWTruckload
             }
             return false;
         }
-        async public Task<OptimizeSummary> GetOptimizeOrder(string orderNo, int custno, string custkeyword, OptimizeOrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
+        async public Task<OptimizeSummary> GetOptimizeOrder(int locNo, string orderNo, int custno, string custkeyword, OptimizeOrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
         {
             var optimizeOrder = new List<OptimizeOrderViewModel>();
             var objOptimizeOrderSummary = new OptimizeSummary();
@@ -2925,17 +2925,17 @@ namespace Lkq.Core.PGWTruckload
             if (orderNo != null)
             {
                 var orderDetail = await _orderRepository.GetOrdersByOrderNo(orderNo, Constants.ORDERSTATUSRELEASED);
-                objCustOrderDetail = orderDetail.ToList();
+                objCustOrderDetail = orderDetail.Where(x => x.LocNo == locNo).ToList();
             }
             else if (custno > 0)
             {
                 var orderDetail = await _orderRepository.GetOrdersByCustNo(custno, Constants.ORDERSTATUSRELEASED);
-                objCustOrderDetail = orderDetail.ToList();
+                objCustOrderDetail = orderDetail.Where(x => x.LocNo == locNo).ToList();
             }
             else if (custkeyword != null)
             {
                 var orderDetail = await _orderRepository.GetOrdersByKeyword(custkeyword, Constants.ORDERSTATUSRELEASED);
-                objCustOrderDetail = orderDetail.ToList();
+                objCustOrderDetail = orderDetail.Where(x => x.LocNo == locNo).ToList();
             }
             else
             {

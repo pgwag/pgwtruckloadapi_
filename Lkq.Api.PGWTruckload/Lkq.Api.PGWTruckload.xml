@@ -435,7 +435,7 @@
             <returns></returns>
         </member>
         <!-- Badly formed XML comment ignored for member "T:Lkq.Api.PGWTruckload.Controllers.OrderController" -->
-        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IOrderEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.OrderController},Lkq.Core.PGWTruckload.Interfaces.IUserEngine)">
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IOrderEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.OrderController},Lkq.Core.PGWTruckload.Interfaces.IUserEngine,Microsoft.AspNetCore.Http.IHttpContextAccessor)">
             <summary>
             Get the data for Orders Info Tab 
             </summary>

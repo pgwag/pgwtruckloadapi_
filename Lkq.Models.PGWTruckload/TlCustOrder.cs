@@ -179,6 +179,14 @@ namespace Lkq.Models.PGWTruckload
         /// Record updated date
         /// </summary>
         public DateTime? UpdateDate { get; set; }
+        public string CarrierServiceLevel { get; set; }
+        public string ProNumber { get; set; }
+        public string CarrierCode { get; set; }
+        public string CarrierScac { get; set; }
+        public string SealNumber { get; set; }
+        public string OrderPriorityInd { get; set; }
+        public string ExactQtyInd { get; set; }
+
         //public decimal? Estimated_packers { get; set; }
         public virtual TlCustomer CustNoNavigation { get; set; }
         public virtual ICollection<TlCustOrderCmnt> TlCustOrderCmnts { get; set; }

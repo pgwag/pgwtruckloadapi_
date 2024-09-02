@@ -20,7 +20,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
     /// OrderController
     [ApiController]
     [ApiVersion("1")]
-    [Route("/v1/[controller]")]
+    [Route("/v1/{LocNo}/[controller]")]
     [Produces("application/json")]
     [Consumes("application/json")]
     [ProducesResponseType(typeof(PgwTruckloadApiResponse), 401)]
@@ -33,19 +33,29 @@ namespace Lkq.Api.PGWTruckload.Controllers
         private readonly ILogger<OrderController> _logger;
         private readonly IOrderEngine _orderEngine;
         private readonly IUserEngine _userEngine;
+        private readonly IHttpContextAccessor _httpContextAccessor;
         /// <summary>
         /// Get the data for Orders Info Tab 
         /// </summary>
         /// <param name="orderEngine"></param>
         /// <param name="apiResponse"></param>
         /// <param name="logger"></param>
-        public OrderController(IOrderEngine orderEngine, IPgwTruckloadApiResponse apiResponse, ILogger<OrderController> logger, IUserEngine userEngine)
+        public OrderController(IOrderEngine orderEngine, IPgwTruckloadApiResponse apiResponse, ILogger<OrderController> logger, IUserEngine userEngine, IHttpContextAccessor httpContextAccessor)
         {
             this._orderEngine = orderEngine;
             this._apiResponse = apiResponse;
             this._logger = logger;
             this._userEngine = userEngine;
+            this._httpContextAccessor = httpContextAccessor;
 
+        }
+        [HttpGet]
+        [Route("OrderTest")]
+       
+        public async Task<IActionResult> TestEndpoint()
+        {
+            var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+            return this.Ok(_apiResponse.CreateAPI200Response(routeValue));
         }
         /// <summary>
         /// Get the Orders list

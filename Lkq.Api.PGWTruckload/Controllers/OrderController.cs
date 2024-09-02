@@ -92,7 +92,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                var order = await _orderEngine.SearchByOrderNo(orderno, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.SearchByOrderNo(locNo, orderno, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -274,7 +276,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
             {
                 if (!string.IsNullOrEmpty(status.ToString()))
                 {
-                    var order = await _orderEngine.GetOrdersByStatus(status, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                    var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                    int locNo = Convert.ToInt32(routeValue);
+                    var order = await _orderEngine.GetOrdersByStatus(locNo, status, filters, pageSize, pageNumber, sortOrder, sortColumn);
                     if (order != null)
                         return this.Ok(_apiResponse.CreateAPI200Response(order));
                     else

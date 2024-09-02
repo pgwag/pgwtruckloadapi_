@@ -23,6 +23,7 @@ using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using Lkq.Data.PGWTruckload;
+using DocumentFormat.OpenXml.Office2016.Drawing;
 
 namespace Lkq.Core.PGWTruckload
 {
@@ -95,7 +96,7 @@ namespace Lkq.Core.PGWTruckload
                 return null;
 
         }
-        public async Task<OrderSummary> SearchByOrderNo(string orderNo, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
+        public async Task<OrderSummary> SearchByOrderNo(int locNo, string orderNo, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
         {
             if (orderNo != null)
             {
@@ -106,6 +107,7 @@ namespace Lkq.Core.PGWTruckload
                     status_str = "ADD-ON";
                 }
                 var orderDetails = await _orderRepository.GetOrdersByOrderNo(orderNo, status_str);
+                orderDetails = orderDetails.Where(x => x.LocNo == locNo);
                 orderDetails = ResultFilter<TlCustOrder>(orderDetails);
                 List<OrderViewModel> lstOrderDetails = new List<OrderViewModel>();
                 var objCustomerOrder = new OrderSummary();
@@ -456,7 +458,7 @@ namespace Lkq.Core.PGWTruckload
             else
                 return null;
         }
-        public async Task<OrderSummary> GetOrdersByStatus(Status status, OrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
+        public async Task<OrderSummary> GetOrdersByStatus(int locNo, Status status, OrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
         {
             if (!string.IsNullOrEmpty(status.ToString()))
             {
@@ -466,7 +468,9 @@ namespace Lkq.Core.PGWTruckload
                 {
                     status_str = "ADD-ON";
                 }
+                // NILA - LOC_NO CHANGE
                 var orderDetails = await _orderRepository.GetOrdersByStatus(status_str);
+                orderDetails = orderDetails.Where(x => x.LocNo == locNo);
                 orderDetails = ResultFilter<TlCustOrder>(orderDetails);
                 List<OrderViewModel> lstOrderDetails = new List<OrderViewModel>();
                 var objCustomerOrder = new OrderSummary();
@@ -2940,7 +2944,7 @@ namespace Lkq.Core.PGWTruckload
             else
             {
                 var orderDetail = await _orderRepository.GetOrdersByStatus(Constants.ORDERSTATUSRELEASED);
-                objCustOrderDetail = orderDetail.ToList();
+                objCustOrderDetail = orderDetail.Where(x => x.LocNo == locNo).ToList();
             }
 
             foreach (TlCustOrder orderDetail in objCustOrderDetail)

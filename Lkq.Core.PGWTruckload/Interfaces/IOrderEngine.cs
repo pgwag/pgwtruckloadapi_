@@ -11,11 +11,11 @@ namespace Lkq.Core.PGWTruckload.Interfaces
 {
     public interface IOrderEngine
     {
-        public Task<OrderSummary> SearchByOrderNo(string orderNo, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        public Task<OrderSummary> SearchByOrderNo(int locNo, string orderNo, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<OrderSummary> GetOrdersListAsync(int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<OrderSummary> SearchByCustNo(int? custNo, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<OrderSummary> SearchByKeyword(string keyword, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
-        Task<OrderSummary> GetOrdersByStatus(Status status, OrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        Task<OrderSummary> GetOrdersByStatus(int locNo,Status status, OrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<OrderSummary> SearchByPartNo(string partNo, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<OrderDetailsViewModel> GetOrderInfoByOrderNo(string orderNo, string orderType);
         public Task<AltHeaderViewModel> GetAltHeaderInfo(string orderNo, string orderType);

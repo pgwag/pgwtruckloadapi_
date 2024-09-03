@@ -130,6 +130,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
             try
             {
                 _logger.LogInformation("UpdatePackersProjection API Called");
+                
                 var result = await _packersEngine.UpdatePackersProjection(LocNo, packersprojectionInfo);
                 if (result == true)
                     return this.Ok(_apiResponse.CreateAPI200Response(result));

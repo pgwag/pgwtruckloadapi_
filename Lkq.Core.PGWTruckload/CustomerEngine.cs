@@ -652,6 +652,7 @@ namespace Lkq.Core.PGWTruckload
             {
                 custDetails.AddressType = exportInfo?.AddressType;
                 custDetails = _mapper.Map<CustomerProfileViewModel>(exportInfo);
+                custDetails.PrimaryLocNo = shipToCustomerProfile.PrimaryLocNo;
             }
 
             if (masterCustDetails != null && masterCustDetails.ArNo != null)

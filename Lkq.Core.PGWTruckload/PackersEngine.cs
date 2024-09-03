@@ -106,6 +106,7 @@ namespace Lkq.Core.PGWTruckload
                         objpackerssetting.Isactive = "1";
                         objpackerssetting.UserId = await _userService.GetLoggedOnUserId();
                         objpackerssetting.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                        objpackerssetting.LocNo = LocNo;
                         _packersSettings.Add(objpackerssetting);
                     }
                 }

@@ -13,10 +13,10 @@ namespace Lkq.Core.PGWTruckload.Interfaces
     {
         public Task<OrderSummary> SearchByOrderNo(int locNo, string orderNo, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<OrderSummary> GetOrdersListAsync(int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
-        public Task<OrderSummary> SearchByCustNo(int? custNo, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
-        public Task<OrderSummary> SearchByKeyword(string keyword, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        public Task<OrderSummary> SearchByCustNo(int locNo, int? custNo, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        public Task<OrderSummary> SearchByKeyword(int locNo, string keyword, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         Task<OrderSummary> GetOrdersByStatus(int locNo,Status status, OrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
-        public Task<OrderSummary> SearchByPartNo(string partNo, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        public Task<OrderSummary> SearchByPartNo(int locNo, string partNo, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<OrderDetailsViewModel> GetOrderInfoByOrderNo(string orderNo, string orderType);
         public Task<AltHeaderViewModel> GetAltHeaderInfo(string orderNo, string orderType);
         public Task<LogisticsViewModel> GetLogisticsInfo(string orderNo, string orderType);
@@ -35,7 +35,7 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         public Task<OrderHistorySummary> GetClosedOrdersByInvoiceDate(string startInvoiceDate, string endInvoiceDate, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<OrderHistorySummary> GetClosedOrdersByInvoiceNo(long invoiceNo, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<OrderHistorySummary> GetClosedOrdersByOrderStatus(string orderStatus, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
-        public Task<OrderHistorySummary> SearchClosedOrders(SearchViewModel searchViewModel, OrderHistoryFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn, bool isReInvoice);
+        public Task<OrderHistorySummary> SearchClosedOrders(int locNo, SearchViewModel searchViewModel, OrderHistoryFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn, bool isReInvoice);
         public Task<OrderDetailsAltViewModel> SaveOrderDetails(OrderAltHeaderViewModel orderDetails);
         public Task<IEnumerable<StatusViewModel>> GetStatusList();
         public Task<IEnumerable<PriceTypeViewModel>> GetPriceType();
@@ -99,7 +99,7 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         Task<ClosedOrderPartsSummary> GetClosedOrderPartCreditMemo(long custNo, int orderNo, string partNo, ClosedOrderPartsCreditMemo filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
 
         Task<bool> ComparePartsPallets(string orderNo);
-        Task<OrderSummary> SearchByCustPo(string keyword, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        Task<OrderSummary> SearchByCustPo(int locNo, string keyword, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
 
         public Task<(bool, string)> RestoreDeletedOrder(string orderNo, string invtUpdateInd);
         Task<List<VwOemParts>> GetOemParts(string partNo);

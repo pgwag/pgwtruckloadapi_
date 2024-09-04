@@ -1036,6 +1036,14 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.Repository<TlHeavytruckPartXref>().FindAllAsync(x => x.OemPartNo.Replace(" ", "").StartsWith(partNo.Replace(" ", "").ToUpper()));
         }
+        public async Task<IEnumerable<TlCustOrder>> GetOrdersbyLocNo(int locNo)
+        {
+            return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(a => a.LocNo == locNo);
+        }
+        public async Task<IEnumerable<TlCustOrderHist>> GetClosedOrdersbyLocNo(int locNo)
+        {
+            return await _unitOfWork.Repository<TlCustOrderHist>().FindAllAsync(a => a.LocNo == locNo);
+        }
 
     }
 }

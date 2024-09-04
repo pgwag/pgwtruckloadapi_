@@ -346,7 +346,7 @@ namespace Lkq.Core.PGWTruckload
             }
         }
 
-        public async Task<OrderSummary> SearchByCustNo(int? custNo, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
+        public async Task<OrderSummary> SearchByCustNo(int locNo, int? custNo, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
         {
             if (custNo != null)
             {
@@ -357,6 +357,7 @@ namespace Lkq.Core.PGWTruckload
                     status_str = "ADD-ON";
                 }
                 var orderDetails = await _orderRepository.GetOrdersByCustNo(custNo, status_str);
+                orderDetails = orderDetails.Where(x => x.LocNo == locNo);
                 orderDetails = ResultFilter<TlCustOrder>(orderDetails);
                 List<OrderViewModel> lstOrderDetails = new List<OrderViewModel>();
                 var objCustomerOrder = new OrderSummary();
@@ -402,7 +403,7 @@ namespace Lkq.Core.PGWTruckload
             else
                 return null;
         }
-        public async Task<OrderSummary> SearchByKeyword(string keyword, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
+        public async Task<OrderSummary> SearchByKeyword(int locNo, string keyword, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
         {
             if (keyword != null)
             {
@@ -413,6 +414,7 @@ namespace Lkq.Core.PGWTruckload
                     status_str = "ADD-ON";
                 }
                 var orderDetails = await _orderRepository.GetOrdersByKeyword(keyword, status_str);
+                orderDetails = orderDetails.Where(x => x.LocNo == locNo);
                 orderDetails = ResultFilter<TlCustOrder>(orderDetails);
                 List<OrderViewModel> lstOrderDetails = new List<OrderViewModel>();
                 var objCustomerOrder = new OrderSummary();
@@ -516,7 +518,7 @@ namespace Lkq.Core.PGWTruckload
             else
                 return null;
         }
-        public async Task<OrderSummary> SearchByPartNo(string partNo, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
+        public async Task<OrderSummary> SearchByPartNo(int locNo, string partNo, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
         {
             if (partNo != null)
             {
@@ -542,7 +544,7 @@ namespace Lkq.Core.PGWTruckload
 
                 //Some order having duplicate part number.So we will avoid duplicate
                 // partDetails = partDetails.GroupBy(x => x.OrderNo).Select(x => x.FirstOrDefault()).ToList();
-                var orderDetails = await _orderRepository.GetOrdersListAsync();
+                var orderDetails = await _orderRepository.GetOrdersbyLocNo(locNo);
                 if (partNo.All(char.IsNumber))
                 {
                     orderDetailData = from pd in partResult
@@ -1602,7 +1604,7 @@ namespace Lkq.Core.PGWTruckload
             return null;
         }
 
-        public async Task<OrderHistorySummary> SearchClosedOrders(SearchViewModel searchViewModel, OrderHistoryFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn, bool isReInvoice)
+        public async Task<OrderHistorySummary> SearchClosedOrders(int locNo, SearchViewModel searchViewModel, OrderHistoryFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn, bool isReInvoice)
         {
             OrderHistorySummary orderHistorySummary = new OrderHistorySummary();
             List<OrderHistoryViewModel> lstOrderHistoryViewModel = new List<OrderHistoryViewModel>();
@@ -1618,6 +1620,7 @@ namespace Lkq.Core.PGWTruckload
                 {
                     var orderHistDetails = isReInvoice == true ? await _orderRepository.GetClosedReInvoiceOrdersByOrderNo(searchViewModel.orderNo, status_str)
                         : await _orderRepository.GetClosedOrdersByOrderNo(searchViewModel.orderNo, status_str);
+                    orderHistDetails = orderHistDetails.Where(x => x.LocNo == locNo);
                     var ordersList = _mapper.Map<IEnumerable<OrderHistoryViewModel>>(orderHistDetails);
                     foreach (var orderList in ordersList)
                         lstOrderHistoryViewModel.Add(orderList);
@@ -1626,6 +1629,7 @@ namespace Lkq.Core.PGWTruckload
                 {
                     var orderHistDetails = isReInvoice == true ? await _orderRepository.GetClosedReInvoiceOrdersByCustNo(searchViewModel.custNo, status_str)
                         : await _orderRepository.GetClosedOrdersByCustNo(searchViewModel.custNo, status_str);
+                    orderHistDetails = orderHistDetails.Where(x => x.LocNo == locNo);
                     var ordersList = _mapper.Map<IEnumerable<OrderHistoryViewModel>>(orderHistDetails);
                     foreach (var orderList in ordersList)
                         lstOrderHistoryViewModel.Add(orderList);
@@ -1634,6 +1638,7 @@ namespace Lkq.Core.PGWTruckload
                 {
                     var orderHistDetails = isReInvoice == true ? await _orderRepository.GetClosedReInvoiceOrdersByKeyword(searchViewModel.keyword, status_str)
                         : await _orderRepository.GetClosedOrdersByKeyword(searchViewModel.keyword, status_str);
+                    orderHistDetails = orderHistDetails.Where(x => x.LocNo == locNo);
                     var ordersList = _mapper.Map<IEnumerable<OrderHistoryViewModel>>(orderHistDetails);
                     foreach (var orderList in ordersList)
                         lstOrderHistoryViewModel.Add(orderList);
@@ -1659,6 +1664,7 @@ namespace Lkq.Core.PGWTruckload
                     OrderHistoryViewModel orderHistoryViewModel = new OrderHistoryViewModel();
                     var orderHistDetails = isReInvoice == true ? await _orderRepository.GetClosedReInvoiceOrderByOrderNo(orders.ToList(), status_str)
                         : await _orderRepository.GetClosedOrderByOrderNo(orders.ToList(), status_str);
+                    orderHistDetails = orderHistDetails.Where(x => x.LocNo == locNo);
                     foreach (TlCustOrderHist orderDetail in orderHistDetails)
                     {
                         orderHistoryViewModel = _mapper.Map<OrderHistoryViewModel>(orderDetail);
@@ -1673,6 +1679,7 @@ namespace Lkq.Core.PGWTruckload
                 {
                     var orderHistDetails = isReInvoice == true ? await _orderRepository.GetClosedReInvoiceOrdersByInvoiceNo(searchViewModel.invoiceNo, status_str)
                         : await _orderRepository.GetClosedOrdersByInvoiceNo(searchViewModel.invoiceNo, status_str);
+                    orderHistDetails = orderHistDetails.Where(x => x.LocNo == locNo);
                     var ordersList = _mapper.Map<IEnumerable<OrderHistoryViewModel>>(orderHistDetails);
                     foreach (var orderList in ordersList)
                         lstOrderHistoryViewModel.Add(orderList);
@@ -1681,6 +1688,7 @@ namespace Lkq.Core.PGWTruckload
                 {
                     var orderHistDetails = isReInvoice == true ? await _orderRepository.GetClosedReInvoiceOrderByInvoiceDate(searchViewModel.startInvoiceDate, searchViewModel.endInvoiceDate, status_str)
                         : await _orderRepository.GetClosedOrderByInvoiceDate(searchViewModel.startInvoiceDate, searchViewModel.endInvoiceDate, status_str);
+                    orderHistDetails = orderHistDetails.Where(x => x.LocNo == locNo);
                     var ordersList = _mapper.Map<IEnumerable<OrderHistoryViewModel>>(orderHistDetails);
                     foreach (var orderList in ordersList)
                         lstOrderHistoryViewModel.Add(orderList);
@@ -6810,7 +6818,7 @@ namespace Lkq.Core.PGWTruckload
                 return null;
         }
 
-        public async Task<OrderSummary> SearchByCustPo(string keyword, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
+        public async Task<OrderSummary> SearchByCustPo(int locNo, string keyword, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
         {
             if (keyword != null)
             {
@@ -6824,6 +6832,7 @@ namespace Lkq.Core.PGWTruckload
                 }
                 var orderDetails = await _orderRepository.GetOpenordersByPo(keyword, status_str);
                 orderDetails = ResultFilter<TlCustOrder>(orderDetails);
+                orderDetails = orderDetails.Where(x => x.LocNo == locNo);
                 List<OrderViewModel> lstOrderDetails = new List<OrderViewModel>();
                 var objCustomerOrder = new OrderSummary();
                 foreach (TlCustOrder orderDetail in orderDetails)

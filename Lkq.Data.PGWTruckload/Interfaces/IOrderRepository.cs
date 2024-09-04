@@ -47,14 +47,14 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         public Task<IEnumerable<TlCustOrderHist>> GetClosedReInvoiceOrdersByInvoiceNo(long invoiceNo, string status);
         public Task<IEnumerable<TlCustOrderHist>> GetClosedOrdersByOrderStatus(string orderStatus);
         public Task<string> GetMaxOrderNo();
-        Task<string> GetMaxCancelOrderNo();        
+        Task<string> GetMaxCancelOrderNo();
         public Task<bool> SaveOrderDetails(TlCustOrder orderDetails);
         public Task<bool> SaveLoadDetails(TlLoad model);
-        public Task<bool> SaveCustOrderExportDetails(TlCustOrderExport model);       
+        public Task<bool> SaveCustOrderExportDetails(TlCustOrderExport model);
         public Task<IEnumerable<TlCustOrderExport>> GetCustOrderExport(string orderNo);
         Task<IEnumerable<TlCustOrderExportHist>> GetCustOrderExportHist(string orderNo);
         public Task<IEnumerable<ValidParm>> GetValidParmsList();
-        public Task<IEnumerable<TlCustOrderHist>> GetClosedOrderInfo(string orderNo);        
+        public Task<IEnumerable<TlCustOrderHist>> GetClosedOrderInfo(string orderNo);
         public Task<IEnumerable<TlCustOrderPartHist>> GetClosedOrderLinesInfo(string orderNo);
 
         public Task<IEnumerable<TlLoadOrderHist>> GetAIMBOCSFromLoadOrderHist(string orderNo);
@@ -184,11 +184,14 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         Task<bool> GetOrderDeatilsinCSV(OracleParameter[] input);
         Task<IEnumerable<VwLoadOrderCust>> GetOrderByLoadView(int loadNo);
         Task<bool> UpdateBillingOnly(OracleParameter[] input);
-        public Task<(string, string)> RestoreOrder(string orderNo, string userId,string invtUpdateInd, string connectionString);
+        public Task<(string, string)> RestoreOrder(string orderNo, string userId, string invtUpdateInd, string connectionString);
         Task<IEnumerable<VwOemParts>> GetOemParts(string partNo);
         Task<IEnumerable<TlCustOrderPart>> GetOrdersbyPartUid(int partUidNo);
         Task<IEnumerable<TlCustOrderPartHist>> GetClosedOrdersbyPartUid(int partUidNo);
         Task<IEnumerable<TlHeavytruckPartXref>> GetOemPartsbyPartUid(List<int> partUidNo);
         Task<IEnumerable<TlHeavytruckPartXref>> GetHeavyTruckParts(string partNo);
+        Task<IEnumerable<TlCustOrder>> GetOrdersbyLocNo(int locNo);
+        Task<IEnumerable<TlCustOrderHist>> GetClosedOrdersbyLocNo(int locNo);
+
     }
 }

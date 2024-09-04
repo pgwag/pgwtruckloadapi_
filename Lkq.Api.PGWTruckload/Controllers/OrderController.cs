@@ -215,7 +215,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                var order = await _orderEngine.SearchByCustNo(custno, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.SearchByCustNo(locNo, custno, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -241,7 +243,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
             {
                 if (keyword.Length >= 3)
                 {
-                    var order = await _orderEngine.SearchByKeyword(keyword, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
+                    var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                    int locNo = Convert.ToInt32(routeValue);
+                    var order = await _orderEngine.SearchByKeyword(locNo, keyword, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
                     if (order != null)
                         return this.Ok(_apiResponse.CreateAPI200Response(order));
                     else
@@ -308,7 +312,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
                 if (partno.Length >= 3)
                 {
                     partno = partno.Replace("$2F", "/");
-                    var order = await _orderEngine.SearchByPartNo(partno, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
+                    var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                    int locNo = Convert.ToInt32(routeValue);
+                    var order = await _orderEngine.SearchByPartNo(locNo, partno, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
                     if (order != null)
                         return this.Ok(_apiResponse.CreateAPI200Response(order));
                     else
@@ -676,7 +682,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                var order = await _orderEngine.SearchClosedOrders(searchViewModel, filters, status, pageSize, pageNumber, sortOrder, sortColumn, isReInvoice);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.SearchClosedOrders(locNo, searchViewModel, filters, status, pageSize, pageNumber, sortOrder, sortColumn, isReInvoice);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -2255,7 +2263,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
             {
                 if (custpo.Length >= 3)
                 {
-                    var order = await _orderEngine.SearchByCustPo(custpo, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
+                    var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                    int locNo = Convert.ToInt32(routeValue);
+                    var order = await _orderEngine.SearchByCustPo(locNo, custpo, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
                     if (order != null)
                         return this.Ok(_apiResponse.CreateAPI200Response(order));
                     else

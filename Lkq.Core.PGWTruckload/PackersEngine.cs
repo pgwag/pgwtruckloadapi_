@@ -106,6 +106,7 @@ namespace Lkq.Core.PGWTruckload
                         objpackerssetting.Isactive = "1";
                         objpackerssetting.UserId = await _userService.GetLoggedOnUserId();
                         objpackerssetting.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                        objpackerssetting.LocNo = LocNo;
                         _packersSettings.Add(objpackerssetting);
                     }
                 }
@@ -189,9 +190,9 @@ namespace Lkq.Core.PGWTruckload
             bool IsUpdated = false;
             try
             {
-                var updatePackersProjection = _mapper.Map<List<TlPackersProjection>>(packersProjection);
+                var updatePackersProjection = _mapper.Map<List<TlPackersProjection>>(packersProjection);                
                 string userId = await _userService.GetLoggedOnUserId();
-                updatePackersProjection.ForEach(x => { x.UpdateUserId = userId; x.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result; });
+                updatePackersProjection.ForEach(x => { x.UpdateUserId = userId; x.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;x.LocNo = LocNo; });
                 IsUpdated = await _packersRepository.UpdatePackersProjection(updatePackersProjection);
             }
             catch (Exception ex)

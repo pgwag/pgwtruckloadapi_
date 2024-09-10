@@ -1026,7 +1026,7 @@
             <param name=""></param>
             <returns></returns>
         </member>
-        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IPackersEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.PackersController})">
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IPackersEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.PackersController},Microsoft.AspNetCore.Http.IHttpContextAccessor)">
             <summary>
             Get the data for Packers Settings
             </summary>
@@ -1034,31 +1034,29 @@
             <param name="apiResponse"></param>
             <param name="logger"></param>
         </member>
-        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.PackersSettings(System.Int32)">
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.PackersSettings">
             <summary>
             Get all Packers Settings
             </summary>
             <returns></returns>
         </member>
-        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.PackersProjection(System.Int32,System.DateTime,System.DateTime,Lkq.ViewModel.PGWTruckload.PackersProjectionViewModel,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.PackersProjection(System.DateTime,System.DateTime,Lkq.ViewModel.PGWTruckload.PackersProjectionViewModel,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
             <summary>
             Get Packers Projections based on schedule Dates
             </summary>
             <returns></returns>
         </member>
-        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.SavePackersProductivitySetting(System.Int32,System.Collections.Generic.IEnumerable{Lkq.ViewModel.PGWTruckload.PackersSettingViewModel})">
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.SavePackersProductivitySetting(System.Collections.Generic.IEnumerable{Lkq.ViewModel.PGWTruckload.PackersSettingViewModel})">
             <summary>
             
-            </summary>
-            <param name="LocNo"></param>
+            </summary>       
             <param name="packersProductivityInfo"></param>
             <returns></returns>
         </member>
-        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.UpdatePackersProjection(System.Int32,System.Collections.Generic.IEnumerable{Lkq.ViewModel.PGWTruckload.PackersProjectionViewModel})">
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.UpdatePackersProjection(System.Collections.Generic.IEnumerable{Lkq.ViewModel.PGWTruckload.PackersProjectionViewModel})">
             <summary>
             
             </summary>
-            <param name="LocNo"></param>
             <param name="packersprojectionInfo"></param>
             <returns></returns>
         </member>

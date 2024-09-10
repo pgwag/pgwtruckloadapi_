@@ -3817,7 +3817,7 @@ namespace Lkq.Core.PGWTruckload
 
             return await _orderRepository.GetOptimizationCSV(parameters);
         }
-        public async Task<TransmitOrderSummary> GetTransmitOrder(string key, int keyvalue, string status, string scheduleDt, TransmitOrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
+        public async Task<TransmitOrderSummary> GetTransmitOrder(int locNo, string key, int keyvalue, string status, string scheduleDt, TransmitOrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
         {
             var transmitOrder = new List<TransmitOrderViewModel>();
             var objTransmitOrderSummary = new TransmitOrderSummary();
@@ -3847,7 +3847,7 @@ namespace Lkq.Core.PGWTruckload
             {
                 var orderDetail = await _orderRepository.GetTransmitOrders(loadNo, status, scheduleDt);
                 objCustOrderDetail = orderDetail.Where(x => (x.OrderStatusCd == Constants.ORDERSTATUSSCHEDULED || x.OrderStatusCd == Constants.ORDERSTATUSADDON) &&
-                x.ShipToNo != null).ToList();
+                x.ShipToNo != null && x.LocNo == locNo).ToList();
             }
             var custAbvNames = _orderRepository.GetCustomerAbvName().Result;
             foreach (TlCustOrder orderDetail in objCustOrderDetail)
@@ -5047,7 +5047,7 @@ namespace Lkq.Core.PGWTruckload
             return Constants.MESSAGE_ERROR;
 
         }
-        public async Task<BuildLoadHistorySummary> GetBuldLoadHistoryDetails(string orderNo, int? loadNo, string fromDt, string toDt, BuildLoadViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
+        public async Task<BuildLoadHistorySummary> GetBuldLoadHistoryDetails(int locNo, string orderNo, int? loadNo, string fromDt, string toDt, BuildLoadViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
         {
             var buildLoad = new BuildLoadViewModel();
             var buildLoadListHistSummary = new BuildLoadHistorySummary();
@@ -5062,7 +5062,7 @@ namespace Lkq.Core.PGWTruckload
                          .ToString("MMM-dd-yy");
 
             var orderDetail = await _orderRepository.GetOrderListForBuildLoadHistory(orderNo, loadNo, fromDt, toDt, Constants.ORDERSTATUSSCHEDULED);
-            orderDetail = orderDetail.Where(x => x.OrderStatusCd == Constants.ORDERSTATUSSCHEDULED || x.OrderStatusCd == Constants.ORDERSTATUSTRANSMITTED || x.OrderStatusCd == Constants.ORDERSTATUSADDON).Select(y => y);
+            orderDetail = orderDetail.Where(x => x.LocNo == locNo && (x.OrderStatusCd == Constants.ORDERSTATUSSCHEDULED || x.OrderStatusCd == Constants.ORDERSTATUSTRANSMITTED || x.OrderStatusCd == Constants.ORDERSTATUSADDON)).Select(y => y);
             objCustOrderDetail = orderDetail.ToList();
 
             if (orderDetail.Count() > 0)

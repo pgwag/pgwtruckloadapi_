@@ -66,7 +66,7 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         Task<bool> ExportTransmitOrders(string orderNo, bool isAddOn);
         Task<bool> GetScheduleCSV(string orderNo);
         Task<bool> GetOptimizationCSV(string orderNo);
-        public Task<TransmitOrderSummary> GetTransmitOrder(string key, int loadNo, string status, string scheduleDt, TransmitOrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        public Task<TransmitOrderSummary> GetTransmitOrder(int locNo, string key, int loadNo, string status, string scheduleDt, TransmitOrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<(bool updateTransmitOrder, bool emptyInputFields, string scheduledOrders, string addOnOrders, string strError)> UpdateTransmitOrder(List<TransmitOrderScheduleDataViewModel> transmitOrder);
         Task<bool> SendOrderDetailsToAimbocs(string orderNo);
         Task<(string message, string file)> SendStockOutReport(string orderNo,bool ondemand = false);
@@ -78,7 +78,7 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         public Task<string> GenerateReInvoice(string orderNo);
 
         Task<(string Message, int LoadNo)> SaveBuildLoadDetails(List<BuildLoadSorting> orderList, int loadNo);
-        Task<BuildLoadHistorySummary> GetBuldLoadHistoryDetails(string orderNo, int? loadNo, string fromDt, string toDt, BuildLoadViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        Task<BuildLoadHistorySummary> GetBuldLoadHistoryDetails(int locNo, string orderNo, int? loadNo, string fromDt, string toDt, BuildLoadViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         Task<BuildLoadHistoryDetailsSummary> GetBuldLoadHistoryDetailsList(int loadNo, BuildLoadHistoryViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         Task<List<string>> GetBuilLoadModes();
         public Task<(bool result, string lstOrderNosCreated)> UpdateBreakOrders(List<BreakOrderEditViewModel> breakOrders, int loadMaxPallet, int loadMaxWeight);

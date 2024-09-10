@@ -1548,7 +1548,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                var order = await _orderEngine.GetTransmitOrder(key, loadno, status, scheduleDt, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.GetTransmitOrder(locNo, key, loadno, status, scheduleDt, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -1791,7 +1793,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                var order = await _orderEngine.GetBuldLoadHistoryDetails(orderNo, loadNo, fromDt, toDt, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.GetBuldLoadHistoryDetails(locNo, orderNo, loadNo, fromDt, toDt, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else

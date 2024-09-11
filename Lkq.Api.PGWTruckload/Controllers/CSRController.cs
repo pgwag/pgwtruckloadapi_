@@ -17,7 +17,8 @@ namespace Lkq.Api.PGWTruckload.Controllers
     /// </summary>
     [ApiController]
     [ApiVersion("1")]
-    [Route("/v1/[controller]")]
+    // [Route("/v1/[controller]")]
+    [Route("/v1/{LocNo}/[controller]")]
     [Produces("application/json")]
 
     [ProducesResponseType(typeof(PgwTruckloadApiResponse), 401)]

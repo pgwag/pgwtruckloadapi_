@@ -6388,8 +6388,8 @@ namespace Lkq.Data.PGWTruckload
                     .HasColumnName("UPDATE_DT");
 
                 entity.Property(e => e.LocNo)
-                   .HasPrecision(8)
-                   .HasColumnName("WHSE_LOC_NO");
+                   .HasPrecision(4)
+                   .HasColumnName("LOC_NO");
             });
             modelBuilder.Entity<TlCustOrderHist>().ToTable("TL_CUST_ORDER_HIST");
 
@@ -9150,6 +9150,10 @@ namespace Lkq.Data.PGWTruckload
                     .HasMaxLength(20)
                     .IsUnicode(false)
                     .HasColumnName("RESTRICTEDCODE");
+
+                entity.Property(e => e.LocNo)
+                  .HasPrecision(8)
+                  .HasColumnName("LOC_NO");
             });
 
             modelBuilder.Entity<TlInvtAudit>(entity =>
@@ -9224,6 +9228,10 @@ namespace Lkq.Data.PGWTruckload
                     .HasPrecision(10)
                     .HasColumnName("UPDATED_ONHAND_QTY");
 
+                entity.Property(e => e.LocNo)
+                  .HasPrecision(4)
+                  .HasColumnName("LOC_NO");
+
             });
             modelBuilder.Entity<CustStockoutView>(entity =>
             {
@@ -9283,6 +9291,10 @@ namespace Lkq.Data.PGWTruckload
                 entity.Property(e => e.ClosedOrders)
                    .HasPrecision(8)
                    .HasColumnName("CLOSED_ORDERS");
+                entity.Property(e => e.LocNo)
+                .HasMaxLength(30)
+                .IsUnicode(false)
+                .HasColumnName("LOC_NO");
             });
             modelBuilder.Entity<VwCreditMemoParts>(entity =>
             {
@@ -9463,10 +9475,16 @@ namespace Lkq.Data.PGWTruckload
                 entity.Property(e => e.ClosedOrders)
                    .HasPrecision(8)
                    .HasColumnName("CLOSED_ORDERS");
+
                 entity.Property(e => e.PartType)
                    .HasMaxLength(9)
                    .IsUnicode(false)
                    .HasColumnName("PART_TYPE");
+
+                entity.Property(e => e.LocNo)
+                  .HasMaxLength(30)
+                   .IsUnicode(false)
+                  .HasColumnName("LOC_NO");
             });
             modelBuilder.Entity<VwOemParts>(entity =>
             {

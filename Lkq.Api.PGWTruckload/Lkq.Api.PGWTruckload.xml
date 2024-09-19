@@ -1065,7 +1065,7 @@
             Inventory Operations
             </summary>
         </member>
-        <member name="M:Lkq.Api.PGWTruckload.Controllers.PartsInventoryController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IPartsInventoryEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.PartsInventoryController})">
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PartsInventoryController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IPartsInventoryEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.PartsInventoryController},Microsoft.AspNetCore.Http.IHttpContextAccessor)">
             <summary>
             Get the data for PartInventory Info Tab for a PartN
             </summary>

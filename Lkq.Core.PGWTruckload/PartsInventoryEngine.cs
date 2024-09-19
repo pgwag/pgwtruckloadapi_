@@ -41,7 +41,7 @@ namespace Lkq.Core.PGWTruckload
         /// <param name="sortOrder"></param>
         /// <param name="sortColumn"></param>
         /// <returns></returns>
-        public async Task<PartsInventorySummary> GetInventorySummaryByParts(string partType,string partNameKeyword, PartsInventoryViewDetails filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
+        public async Task<PartsInventorySummary> GetInventorySummaryByParts(string locNo, string partType,string partNameKeyword, PartsInventoryViewDetails filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
         {
             PartsInventorySummary objpartsInventory = new();
             List<PartsInventoryViewDetails> lstPartsInventory = new List<PartsInventoryViewDetails> ();
@@ -49,12 +49,12 @@ namespace Lkq.Core.PGWTruckload
             // List<PartsInventoryViewDetails> lstPartsInventory = new();
             if (partType?.ToUpper() == "ARG")
             {
-                var result = await _partsinventoryRepository.GetPartInventorySummary(partNameKeyword);
+                var result = await _partsinventoryRepository.GetPartInventorySummary(partNameKeyword, locNo);
                 lstPartsInventory = _mapper.Map<List<PartsInventoryViewDetails>>(result);
             }
             else
             {
-                var result = await _partsinventoryRepository.GetOemPartInventory(partNameKeyword);
+                var result = await _partsinventoryRepository.GetOemPartInventory(partNameKeyword, locNo);
                 lstPartsInventory = _mapper.Map<List<PartsInventoryViewDetails>>(result);
             }
 
@@ -102,7 +102,7 @@ namespace Lkq.Core.PGWTruckload
         /// <param name="pageSize"></param>
         /// <param name="pageNumber"></param>
         /// <returns></returns>
-        public async Task<PartsInventoryLedgerSummary> GetInventorySummaryLedger(int partID, DateTime startDate, DateTime endDate, int pageSize, int pageNumber)
+        public async Task<PartsInventoryLedgerSummary> GetInventorySummaryLedger(string locNo, int partID, DateTime startDate, DateTime endDate, int pageSize, int pageNumber)
         {
             PartsInventoryLedgerSummary objpartsInventoryLedger = new();
 
@@ -112,7 +112,7 @@ namespace Lkq.Core.PGWTruckload
 
             string strtDt = startDate.ToUniversalTime().ToString("MM-dd-yy 01:01:01");
             string endDt = endDate.ToUniversalTime().ToString("MM-dd-yy 11:59:59");
-            var partsInventoryLedger = await _partsinventoryRepository.GetInventoryLedger(partID, DateTime.Parse(strtDt), DateTime.Parse(endDt));
+            var partsInventoryLedger = await _partsinventoryRepository.GetInventoryLedger(locNo, partID, DateTime.Parse(strtDt), DateTime.Parse(endDt));
 
             if (partsInventoryLedger.Count() > 0)
             {

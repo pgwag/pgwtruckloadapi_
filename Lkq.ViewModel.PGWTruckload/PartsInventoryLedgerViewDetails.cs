@@ -16,5 +16,6 @@ namespace Lkq.ViewModel.PGWTruckload
         public int? Balance { get; set; }
         public string InserttDate { get { return _insertDate?.ToUpper(); } set { _insertDate = value?.ToUpper(); } }
         private string _insertDate;
+        public int LocNo { get; set; }
     }
 }

@@ -16,5 +16,6 @@ namespace Lkq.Models.PGWTruckload
         public int? Demand { get; set; }
         public int? OpenOrders { get; set; }
         public int? ClosedOrders { get; set; }
+        public string LocNo { get; set; }
     }
 }

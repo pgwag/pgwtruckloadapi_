@@ -19,5 +19,6 @@
         private string _oemPartNumber;
         public string PartType { get { return _partType?.ToUpper(); } set { _partType = value?.ToUpper(); } }
         private string _partType;
+        public int LocNo { get; set; }
     }
 }

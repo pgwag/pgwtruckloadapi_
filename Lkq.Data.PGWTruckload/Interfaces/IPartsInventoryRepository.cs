@@ -19,8 +19,8 @@ namespace Lkq.Data.PGWTruckload.Interfaces
 
         Task<IEnumerable<TlCustOrderPartHist>> GetClosedOrderDataTable(List<int> partUIDs);
 
-        Task<IEnumerable<TlInvtAudit>> GetInventoryLedger(int partID, DateTime StarDate, DateTime EndDate);
-       Task<IEnumerable<VwPartInventory>> GetPartInventorySummary(string PartNumberkeyword);
-        Task<IEnumerable<VwOemPartInventory>> GetOemPartInventory(string PartNumberkeyword);
+        Task<IEnumerable<TlInvtAudit>> GetInventoryLedger(string locNo, int partID, DateTime StarDate, DateTime EndDate);
+       Task<IEnumerable<VwPartInventory>> GetPartInventorySummary(string PartNumberkeyword, string locNo);
+        Task<IEnumerable<VwOemPartInventory>> GetOemPartInventory(string PartNumberkeyword, string locNo);
     }
 }

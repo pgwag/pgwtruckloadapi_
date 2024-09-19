@@ -108,7 +108,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
                 {
                     if (file != null)
                     {
-                        var resultValue = await _csrEngine.CreateBuildLoadData(file);
+                        var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                        int locNo = Convert.ToInt32(routeValue);
+                        var resultValue = await _csrEngine.CreateBuildLoadData(file, locNo);
                         if (resultValue.result)
                             return this.Ok(_apiResponse.CreateAPI200Response(resultValue.resultMsg));
                         else

@@ -861,7 +861,7 @@ namespace Lkq.Core.PGWTruckload
             }
             return (Constants.MESSAGE_ERROR, false);
         }
-        public async Task<(string resultMsg, bool result)> CreateBuildLoadData(dynamic file)
+        public async Task<(string resultMsg, bool result)> CreateBuildLoadData(dynamic file, int locNo)
         {
             try
             {
@@ -908,7 +908,7 @@ namespace Lkq.Core.PGWTruckload
                     bool insertResult = await _orderRepository.SaveTlBuildLoadTemp(orderList);
                     if (insertResult)
                     {
-                        await CallBuildLoadProc(userId);
+                        await CallBuildLoadProc(userId, locNo);
                         return ("Build Load Process started. You will receive mail once Build Load is completed", true);
                     }
                     else
@@ -931,13 +931,18 @@ namespace Lkq.Core.PGWTruckload
                 return (ex.Message, false);
             }
         }
-        public async Task<bool> CallBuildLoadProc(string userID)
+        public async Task<bool> CallBuildLoadProc(string userID, int locNo)
         {
             var parameters = new[] {
                 new OracleParameter("in_user_id", OracleDbType.Varchar2)
                 {
                   Direction = ParameterDirection.Input,
                   Value = userID
+                },
+                new OracleParameter("in_loc_no", OracleDbType.Varchar2)
+                {
+                  Direction = ParameterDirection.Input,
+                  Value = locNo
                 }
             };
 

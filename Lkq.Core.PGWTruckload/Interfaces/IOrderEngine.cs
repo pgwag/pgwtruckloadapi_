@@ -46,19 +46,19 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         public Task<(bool insertOrderLine, bool duplicateOrderLine, string connditionCheck, bool conditionCheckValue, string errorMsg)> SaveOrderLine(CreateOrderLineViewModel orderLine);
         public Task<(bool ret, bool statusUpdateEror, bool aimBocsRunning, string errorMsg)> UpdateOrderDetail(OrderDetailViewModel orderDetails);
         public Task<(bool ret, bool noInvtOrderQty, bool aimbocsRunning, string errorMsg)> UpdateOrderLine(OrderLineViewModel orderLines);
-        public Task<(bool ret, bool aimbocsRunning)> DeleteOrderLine(OrderLineViewModel orderLines);
+        public Task<(bool ret, bool aimbocsRunning)> DeleteOrderLine(OrderLineViewModel orderLines, int locNo);
         public Task<bool> UpdateExportProfile(OrderDetailViewModel orderExportProfile);
         public Task<long?> GenerateNewInvoiceNumber();
         public Task<bool> UpdateCustomerProfile(OrderDetailViewModel orderExportProfile);
         public Task<OptimizeSummary> GetOptimizeOrder(int locNo, string orderNo, int custno, string custkeyword, OptimizeOrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<(bool updateOptimizeOrder, bool emptyDateFields, string strError)> UpdateOptimizeOrder(List<OptimizedOrderScheduleDataViewModel> optimizeOrder);
-        public Task<CombineOrderSummary> GetOrderListByOrderNo(SearchByCustnmOrKeyword search, string searchValue, OrderListFiltersViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        public Task<CombineOrderSummary> GetOrderListByOrderNo(int locNo,SearchByCustnmOrKeyword search, string searchValue, OrderListFiltersViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<List<string>> GetCustOrderCommentTypeList();
         public Task<(bool saveCustOrderCmnt, bool duplicateCustOrderCmnt, bool aimbocsRunning)> SaveCustOrderCmnt(CustOrderCmntViewModel custOrderCmnt);
         public Task<(bool updateCmnt, bool duplicateCmnt, bool aimbocsRunning, string errorMsg)> UpdateCustOrderCmnt(CustOrderCmntViewModel editCustOrderCmnt);
         public Task<(bool ret, bool aimbocsRunning, string errorMsg)> DeleteCustOrderCmnt(CustOrderCmntViewModel deleteCustOrderCmnt);
         public Task<string> SaveCombineOrder(string masterOrderNo, int total, int weight, List<OrderList> orderList);
-        public Task<BreakOrderSummary> BreakOrderSearch(SearchBreakOrdersViewModel breakOrdersViewModel, BreakOrderFiltersViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        public Task<BreakOrderSummary> BreakOrderSearch(int locNo, SearchBreakOrdersViewModel breakOrdersViewModel, BreakOrderFiltersViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<AIMBOCSViewModel> GetAIMBOCSInfoBreakOrders(string orderNo);
         public Task<(bool ret, string res)> UpdateBreakOrderCriteria(AIMBOCSViewModel orderLines);
         public Task<CombineCustomerSummary> GetShiptoCustomerSummary(SearchByCustnmOrKeyword search, string searchValue, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn, CustomerSummaryItem filters);
@@ -93,15 +93,15 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         Task<IEnumerable<CreditMemoReasonViewModel>> GetCreditMemoReasons();
         Task<IEnumerable<PartMasterResultSetViewModel>> GetCreditMemoParts(string creditMemoCd, string partNo);
         Task<(List<BuildLoadViewModel> orders, string errorMsg)> GetOrdersByLoadNO(int loadNo);
-        Task<string> ValidateOrders(List<string> lstOrderNo);
-        Task<(BuildLoadSummary buildLoad, string errorMsg)> BuilLoadPreview(List<BuildLoadPrevInputViewModel> orders, int loadNo, BuildLoadSorting filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
-        Task<PartQtyViewModel> GetPartQtyInfo(string partNo);
+        Task<string> ValidateOrders(List<string> lstOrderNo, int locNo);
+        Task<(BuildLoadSummary buildLoad, string errorMsg)> BuilLoadPreview(int locNo, List<BuildLoadPrevInputViewModel> orders, int loadNo, BuildLoadSorting filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        Task<PartQtyViewModel> GetPartQtyInfo(string partNo, int locNo);
         Task<ClosedOrderPartsSummary> GetClosedOrderPartCreditMemo(long custNo, int orderNo, string partNo, ClosedOrderPartsCreditMemo filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
 
         Task<bool> ComparePartsPallets(string orderNo);
         Task<OrderSummary> SearchByCustPo(int locNo, string keyword, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
 
-        public Task<(bool, string)> RestoreDeletedOrder(string orderNo, string invtUpdateInd);
+        public Task<(bool, string)> RestoreDeletedOrder(string orderNo, string invtUpdateInd, int locNo);
         Task<List<VwOemParts>> GetOemParts(string partNo);
         Task<IEnumerable<PartMasterResultSetViewModel>> GetHeavyTruckParts(string partNo);
     }

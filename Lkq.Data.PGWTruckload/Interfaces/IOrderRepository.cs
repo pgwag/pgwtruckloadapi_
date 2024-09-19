@@ -92,7 +92,7 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         Task<IEnumerable<CustOpenToBuyView>> GetCustOpenToBuyPartList(long custNo, string restrictedCatgryCd);
         Task<IEnumerable<NoCombineOrderShipto>> GetnoCombineOrderShiptoKeyword(string oldCust);
         Task<IEnumerable<NoCombineOrderShipto>> GetnoCombineOrderShiptoNo(long shipNo);
-        public Task<IEnumerable<TLInvt>> GetPartInventoryByPartUidNo(int partUidNo);
+        public Task<IEnumerable<TLInvt>> GetPartInventoryByPartUidNo(int partUidNo, int? locNo);
         Task<IEnumerable<TLInvt>> GetAllPartInventory(List<int> partUidNo);
         Task<IEnumerable<TlCustOrder>> GetOrderListBasedOnStatus(long shiptoNo, string firstStatus, string secondStatus, string releasedStatus, string route);
         Task<IEnumerable<TlCustOrder>> GetOrderListBasedOnKeyword(string keyword, string firstStatus, string secondStatus, string releasedStatus, string route);
@@ -109,8 +109,8 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         public Task<IEnumerable<TlInterchg>> GetInterchgInfo();
         public Task<bool> DeleteOrderPart(List<TlCustOrderPart> orderParts);
         public Task<TlLoad> GetLoadDetailsByLoadNo(int? loadNo);
-        public Task<IEnumerable<TlCustOrder>> GetOrderByOrderedDate(string startDt, string endDt);
-        public Task<IEnumerable<TlCustOrder>> GetBreakOrdersByOrderNo(string orderNo);
+        public Task<IEnumerable<TlCustOrder>> GetOrderByOrderedDate(string startDt, string endDt, int locNo);
+        public Task<IEnumerable<TlCustOrder>> GetBreakOrdersByOrderNo(string orderNo, int locNo);
 
         public Task<IEnumerable<TlCustOrderCmnt>> GetOrderLinesNotesInfoFromCmnt(string orderNo, int LineNo);
         public Task<bool> UpdateLoad(TlLoad load);
@@ -184,7 +184,7 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         Task<bool> GetOrderDeatilsinCSV(OracleParameter[] input);
         Task<IEnumerable<VwLoadOrderCust>> GetOrderByLoadView(int loadNo);
         Task<bool> UpdateBillingOnly(OracleParameter[] input);
-        public Task<(string, string)> RestoreOrder(string orderNo, string userId, string invtUpdateInd, string connectionString);
+        public Task<(string, string)> RestoreOrder(string orderNo, string userId, string invtUpdateInd, string connectionString, int locNo);
         Task<IEnumerable<VwOemParts>> GetOemParts(string partNo);
         Task<IEnumerable<TlCustOrderPart>> GetOrdersbyPartUid(int partUidNo);
         Task<IEnumerable<TlCustOrderPartHist>> GetClosedOrdersbyPartUid(int partUidNo);

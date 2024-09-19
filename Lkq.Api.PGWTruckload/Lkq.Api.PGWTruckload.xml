@@ -9,7 +9,7 @@
             
             </summary>
         </member>
-        <member name="M:Lkq.Api.PGWTruckload.Controllers.CSRController.#ctor(Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Lkq.Core.PGWTruckload.Interfaces.ICSREngine,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.CustomerController},Lkq.Core.PGWTruckload.Interfaces.IUserEngine)">
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CSRController.#ctor(Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Lkq.Core.PGWTruckload.Interfaces.ICSREngine,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.CustomerController},Lkq.Core.PGWTruckload.Interfaces.IUserEngine,Microsoft.AspNetCore.Http.IHttpContextAccessor)">
             <summary>
             
             </summary>

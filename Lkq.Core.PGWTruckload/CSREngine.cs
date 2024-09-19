@@ -54,7 +54,7 @@ namespace Lkq.Core.PGWTruckload
             this._convertDate = convertDate;
         }
 
-        public async Task<string> CreateOrder(dynamic file, string custEmail)
+        public async Task<string> CreateOrder(dynamic file, string custEmail, int locNo)
         {
 
             lstOrderCmnt = new List<TlCustOrderCmnt>();
@@ -290,7 +290,7 @@ namespace Lkq.Core.PGWTruckload
                                 TLInvt partInventory = new TLInvt();
                                 if (!lstPartInvetory.Where(x => x.PartUidNo == _partUidNo).Any())
                                 {
-                                    partInventory = _orderRepository.GetPartInventoryByPartUidNo(_partUidNo).Result.FirstOrDefault();
+                                    partInventory = _orderRepository.GetPartInventoryByPartUidNo(_partUidNo, locNo).Result.FirstOrDefault();
                                 }
                                 else
                                 {

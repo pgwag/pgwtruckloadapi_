@@ -56,9 +56,9 @@ namespace Lkq.Data.PGWTruckload
             else
                 return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(a => a.OrderNo == orderNo && a.OrderStatusCd == OrderStatusCd);
         }
-        public async Task<IEnumerable<TlCustOrder>> GetBreakOrdersByOrderNo(string orderNo)
+        public async Task<IEnumerable<TlCustOrder>> GetBreakOrdersByOrderNo(string orderNo, int locNo)
         {
-            return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(a => a.OrderNo == orderNo && (a.OrderStatusCd == "NEW" || a.OrderStatusCd == "HOLD" || a.OrderStatusCd == "RELEASED"));
+            return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(a => a.OrderNo == orderNo && (a.OrderStatusCd == "NEW"  || a.OrderStatusCd == "RELEASED") && a.LocNo ==locNo);
         }
 
         //Get order list by Part No.
@@ -254,10 +254,10 @@ namespace Lkq.Data.PGWTruckload
                         (a => a.InvoiceDt >= Convert.ToDateTime(startInvoiceDt) && a.InvoiceDt <= Convert.ToDateTime(endInvoiceDt) && (a.OrderStatusCd == "SHIPPED" || a.OrderStatusCd == "INVOICED")) :
                         (a => a.InvoiceDt >= Convert.ToDateTime(startInvoiceDt) && a.InvoiceDt <= Convert.ToDateTime(endInvoiceDt) && a.OrderStatusCd == orderStatusCd));
         }
-        public async Task<IEnumerable<TlCustOrder>> GetOrderByOrderedDate(string startDt, string endDt)
+        public async Task<IEnumerable<TlCustOrder>> GetOrderByOrderedDate(string startDt, string endDt, int locNo)
         {
             return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(a => a.OrderDt.Value.Date >= Convert.ToDateTime(startDt).Date
-            && a.OrderDt.Value.Date <= Convert.ToDateTime(endDt).Date && (a.OrderStatusCd == "NEW" || a.OrderStatusCd == "HOLD" || a.OrderStatusCd == "RELEASED"));
+            && a.OrderDt.Value.Date <= Convert.ToDateTime(endDt).Date && (a.OrderStatusCd == "NEW" || a.OrderStatusCd == "RELEASED") && a.LocNo == locNo);
         }
         public async Task<IEnumerable<TlCustOrderHist>> GetClosedOrdersByInvoiceNo(long invoiceNo, string orderStatusCd)
         {
@@ -621,9 +621,9 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.Repository<NoCombineOrderShipto>().FindAllAsync(x => x.ShipToNo == shipNo);
         }
-        public async Task<IEnumerable<TLInvt>> GetPartInventoryByPartUidNo(int partUidNo)
+        public async Task<IEnumerable<TLInvt>> GetPartInventoryByPartUidNo(int partUidNo, int? locNo = 329)
         {
-            return await _unitOfWork.Repository<TLInvt>().FindAllAsync(x => x.PartUidNo == partUidNo);
+            return await _unitOfWork.Repository<TLInvt>().FindAllAsync(x => x.PartUidNo == partUidNo && x.LocNo == locNo);
         }
         public async Task<IEnumerable<TLInvt>> GetAllPartInventory(List<int> partUidNo)
         {
@@ -991,7 +991,7 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.ExecuteStoredProcedure("begin TRUCKLOAD.p_tl_billing_only_order(:in_order_no,:in_ship_dt,:in_user_id); end;", input);
         }
-        public async Task<(string, string)> RestoreOrder(string orderNo, string userId, string invtUpdateInd, string connectionString)
+        public async Task<(string, string)> RestoreOrder(string orderNo, string userId, string invtUpdateInd, string connectionString, int locNo)
         {
             using (OracleConnection conn = new OracleConnection(connectionString))
             {
@@ -1004,6 +1004,7 @@ namespace Lkq.Data.PGWTruckload
                         in_order_no = orderNo,
                         in_user_id = userId,
                         in_invt_update_ind = invtUpdateInd,
+                        in_loc_no = locNo,
                         out_status_cd = ">>",
                         out_status_text = ">>"
                     };

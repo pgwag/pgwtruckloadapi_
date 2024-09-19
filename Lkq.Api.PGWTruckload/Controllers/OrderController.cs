@@ -708,6 +708,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                altHeaderViewModel.LocNo = locNo;
                 var order = await _orderEngine.SaveOrderDetails(altHeaderViewModel);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -938,7 +941,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                var result = await _orderEngine.DeleteOrderLine(deleteOrderLine);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var result = await _orderEngine.DeleteOrderLine(deleteOrderLine, locNo);
                 if (result.ret == true && !result.aimbocsRunning)
                     return this.Ok(_apiResponse.CreateAPI200Response());
                 else if (!result.ret && result.aimbocsRunning)//If aimbocs running selected order then then won't alow to update
@@ -1105,7 +1110,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                var order = await _orderEngine.GetOrderListByOrderNo(searchBy, searchValue, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.GetOrderListByOrderNo(locNo, searchBy, searchValue, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -1265,7 +1272,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                var order = await _orderEngine.BreakOrderSearch(breakOrdersViewModel, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.BreakOrderSearch(locNo, breakOrdersViewModel, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -1975,6 +1984,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                altHeaderViewModel.LocNo = locNo;
                 var order = await _orderEngine.SaveCreditMemo(altHeaderViewModel);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -2108,7 +2120,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                var result = await _orderEngine.ValidateOrders(orderNo);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var result = await _orderEngine.ValidateOrders(orderNo, locNo);
                 if (string.IsNullOrEmpty(result))
                     return this.Ok(_apiResponse.CreateAPI200Response());
                 else
@@ -2133,7 +2147,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                var result = await _orderEngine.BuilLoadPreview(orders, loadNo, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var result = await _orderEngine.BuilLoadPreview(locNo, orders, loadNo, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (result.buildLoad != null && string.IsNullOrEmpty(result.errorMsg))
                     return this.Ok(_apiResponse.CreateAPI200Response(result.buildLoad));
                 else if (result.buildLoad == null && !string.IsNullOrEmpty(result.errorMsg))
@@ -2208,7 +2224,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                var reasons = await _orderEngine.GetPartQtyInfo(partNo);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var reasons = await _orderEngine.GetPartQtyInfo(partNo, locNo);
                 if (reasons != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(reasons));
                 else
@@ -2240,6 +2258,8 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
                 var order = await _orderEngine.GetClosedOrderPartCreditMemo(shipToNo, orderNo, partNo, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -2297,7 +2317,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                var result = await _orderEngine.RestoreDeletedOrder(orderNo, invtUpdateInd);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var result = await _orderEngine.RestoreDeletedOrder(orderNo, invtUpdateInd, locNo);
                 if (result.Item1 == true)
                     return this.Ok(_apiResponse.CreateAPI200Response(result.Item2));
                 else if (result.Item1 == false)

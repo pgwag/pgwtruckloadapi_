@@ -30,15 +30,17 @@ namespace Lkq.Api.PGWTruckload.Controllers
         private readonly ICSREngine _csrEngine;
         private readonly ILogger<CustomerController> _logger;
         private readonly IUserEngine _userEngine;
+        private readonly IHttpContextAccessor _httpContextAccessor;
         /// <summary>
         /// 
         /// </summary>
-        public CSRController(IPgwTruckloadApiResponse apiResponse, ICSREngine csrEngine, ILogger<CustomerController> logger, IUserEngine userEngine)
+        public CSRController(IPgwTruckloadApiResponse apiResponse, ICSREngine csrEngine, ILogger<CustomerController> logger, IUserEngine userEngine, IHttpContextAccessor httpContextAccessor)
         {
             this._apiResponse = apiResponse;
             this._csrEngine = csrEngine;
             this._logger = logger;
             this._userEngine = userEngine;
+            this._httpContextAccessor = httpContextAccessor;
         }
         /// <summary>
         /// 
@@ -61,7 +63,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
                 {
                     if (file != null)
                     {
-                        var result = await _csrEngine.CreateOrder(file, permissionList?.Email);
+                        var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                        int locNo = Convert.ToInt32(routeValue);
+                        var result = await _csrEngine.CreateOrder(file, permissionList?.Email, locNo);
                         int orderNo;
                         bool isReturnorderId = int.TryParse(result, out orderNo);
                         if (isReturnorderId)

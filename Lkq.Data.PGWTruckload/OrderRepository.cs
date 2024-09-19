@@ -963,7 +963,7 @@ namespace Lkq.Data.PGWTruckload
         }
         public async Task<bool> BuildLoadUpdate(OracleParameter[] input)
         {
-            return await _unitOfWork.ExecuteStoredProcedure("begin TRUCKLOAD.p_tl_update_buildload(:in_user_id); end;", input);
+            return await _unitOfWork.ExecuteStoredProcedure("begin TRUCKLOAD.p_tl_update_buildload(:in_user_id, :in_loc_no); end;", input);
         }
         public async Task<IEnumerable<VwUsCanPartsXref>> GetUsCanPartsXref(int partUidNo)
         {

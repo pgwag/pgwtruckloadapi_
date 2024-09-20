@@ -42,7 +42,7 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         public Task<IEnumerable<RoutingViewModel>> GetRoutingList();
         public Task<IEnumerable<AddOnViewModel>> GetAddOnList();
         public Task<CustOrderProfileViewModel> GetCustOrderProfile(string orderNo, string orderType);
-        public Task<IEnumerable<PartMasterResultSetViewModel>> GetPartsInfoFromPartMaster(string partNo);
+        public Task<IEnumerable<PartMasterResultSetViewModel>> GetPartsInfoFromPartMaster(string partNo, int locNo);
         public Task<(bool insertOrderLine, bool duplicateOrderLine, string connditionCheck, bool conditionCheckValue, string errorMsg)> SaveOrderLine(CreateOrderLineViewModel orderLine);
         public Task<(bool ret, bool statusUpdateEror, bool aimBocsRunning, string errorMsg)> UpdateOrderDetail(OrderDetailViewModel orderDetails);
         public Task<(bool ret, bool noInvtOrderQty, bool aimbocsRunning, string errorMsg)> UpdateOrderLine(OrderLineViewModel orderLines);

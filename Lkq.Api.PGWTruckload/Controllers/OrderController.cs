@@ -968,8 +968,10 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
                 partNo = partNo.Replace("$2F", "/");
-                var order = await _orderEngine.GetPartsInfoFromPartMaster(partNo);
+                var order = await _orderEngine.GetPartsInfoFromPartMaster(partNo, locNo);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else

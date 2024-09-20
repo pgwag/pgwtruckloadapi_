@@ -6349,7 +6349,7 @@ namespace Lkq.Data.PGWTruckload
             });
             modelBuilder.Entity<TLInvt>(entity =>
             {
-                entity.HasKey(e => e.PartUidNo);
+                entity.HasKey(e => new { e.LocNo, e.PartUidNo });
 
                 entity.ToTable("TL_INVT");
 

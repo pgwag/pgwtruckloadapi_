@@ -2146,7 +2146,7 @@ namespace Lkq.Core.PGWTruckload
             }
             return null;
         }
-        public async Task<IEnumerable<PartMasterResultSetViewModel>> GetPartsInfoFromPartMaster(string partNo)
+        public async Task<IEnumerable<PartMasterResultSetViewModel>> GetPartsInfoFromPartMaster(string partNo, int locNo)
         {
             if (partNo != null)
             {
@@ -2161,8 +2161,8 @@ namespace Lkq.Core.PGWTruckload
                         {
                             ArgPartNo = x.ArgPartNo,
                             PartDesc = x.PartDesc,
-                            OnhandQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty,
-                            AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty - lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.AssignedQty,
+                            OnhandQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.OnHandQty,
+                            AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.OnHandQty - lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo ==locNo).FirstOrDefault()?.AssignedQty,
                             OemParts = lstHeavyParts.Where(y => y.PartUidNo == x.PartUidNo).Select(a=>a.OemPartNo).ToList()
 
                         }).OrderBy(x => x.ArgPartNo);

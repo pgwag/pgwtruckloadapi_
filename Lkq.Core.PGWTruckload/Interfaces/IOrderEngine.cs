@@ -96,7 +96,7 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         Task<string> ValidateOrders(List<string> lstOrderNo, int locNo);
         Task<(BuildLoadSummary buildLoad, string errorMsg)> BuilLoadPreview(int locNo, List<BuildLoadPrevInputViewModel> orders, int loadNo, BuildLoadSorting filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         Task<PartQtyViewModel> GetPartQtyInfo(string partNo, int locNo);
-        Task<ClosedOrderPartsSummary> GetClosedOrderPartCreditMemo(long custNo, int orderNo, string partNo, ClosedOrderPartsCreditMemo filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        Task<ClosedOrderPartsSummary> GetClosedOrderPartCreditMemo(int locNo, long custNo, int orderNo, string partNo, ClosedOrderPartsCreditMemo filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
 
         Task<bool> ComparePartsPallets(string orderNo);
         Task<OrderSummary> SearchByCustPo(int locNo, string keyword, OrderFilterViewModel filters, Status status, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);

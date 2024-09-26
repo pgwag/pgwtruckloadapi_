@@ -2262,7 +2262,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
             {
                 var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
                 int locNo = Convert.ToInt32(routeValue);
-                var order = await _orderEngine.GetClosedOrderPartCreditMemo(shipToNo, orderNo, partNo, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var order = await _orderEngine.GetClosedOrderPartCreditMemo(locNo, shipToNo, orderNo, partNo, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else

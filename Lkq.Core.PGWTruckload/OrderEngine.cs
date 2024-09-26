@@ -3050,6 +3050,11 @@ namespace Lkq.Core.PGWTruckload
                 if (strError != string.Empty)
                     return (false, false, strError);
 
+                //Stop the Optimization process if the aimbocs incompleet flag is set Y
+                strError = await CheckAimbocsIncompleteFlag(orderlst);
+                if (strError != string.Empty)
+                    return (false, false, strError);
+
                 var result = _orderRepository.GetOrdersListAsync();
                 foreach (OptimizedOrderScheduleDataViewModel editOptimizeOrder in optimizeOrder)
                 {
@@ -6644,7 +6649,7 @@ namespace Lkq.Core.PGWTruckload
             return null;
         }
 
-        public async Task<ClosedOrderPartsSummary> GetClosedOrderPartCreditMemo(long custNo, int orderNo, string partNo, ClosedOrderPartsCreditMemo filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
+        public async Task<ClosedOrderPartsSummary> GetClosedOrderPartCreditMemo(int locNo, long custNo, int orderNo, string partNo, ClosedOrderPartsCreditMemo filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
         {
             IEnumerable<TlCustOrderHist> closedOrder;
             IEnumerable<TlCustOrderPartHist> allClosedOrderPart = new List<TlCustOrderPartHist>();
@@ -6657,6 +6662,7 @@ namespace Lkq.Core.PGWTruckload
             if (openOrder != null && openOrder.OrigOrderNo != null && openOrder.OrigOrderNo != 0)
             {
                 closedOrder = await _orderRepository.GetClosedOrderByOrderNumber(openOrder.OrigOrderNo.ToString());
+                closedOrder = closedOrder.Where(x=>x.LocNo==locNo);
                 var closedPart = await _orderRepository.GetClosedOrderLinesInfo(openOrder.OrigOrderNo.ToString());
                 allClosedOrderPart = closedPart.Where(x => x.PartNo == partNo && x.OrderQty != 0);
                 if (!closedOrder.Any() || !allClosedOrderPart.Any())
@@ -6664,12 +6670,12 @@ namespace Lkq.Core.PGWTruckload
             }
             else
             {
-                allClosedOrderPart = await _orderRepository.GetClosedOrderPartForCreditMemoByPartNo(partNo);
+                allClosedOrderPart = await _orderRepository.GetClosedOrderPartForCreditMemoByPartNo(partNo);               
                 if (!allClosedOrderPart.Any())
                     return null;
                 lstOrderNo = allClosedOrderPart.Select(x => x.OrderNo).Distinct().ToList();
-                closedOrder = await _orderRepository.GetClosedOrderByOrderNo(lstOrderNo, "ALLSTATUS");
-                closedOrder = closedOrder.Where(x => x.ShipToNo == custNo && x.CreditMemoCd == memoCd);
+                closedOrder = await _orderRepository.GetClosedOrderByOrderNo(lstOrderNo, "ALLSTATUS");                
+                closedOrder = closedOrder.Where(x => x.LocNo == locNo && x.ShipToNo == custNo && x.CreditMemoCd == memoCd);
             }
             if (closedOrder.Any())
             {
@@ -6972,6 +6978,22 @@ namespace Lkq.Core.PGWTruckload
                 }
             }
             return null;
+        }
+
+        private async Task<string> CheckAimbocsIncompleteFlag(List<string> lstOrderNos)
+        {
+            string result = string.Empty;
+            if (lstOrderNos.Any())
+            {
+                var orderList = await _orderRepository.GetOpenOrderByOrderNo(lstOrderNos);
+                if (orderList.Any())
+                {
+                    var ordersIncompleteBocs = orderList.Where(x => x.AimIncompleteFlag == "Y").Select(y => y.OrderNo).ToList();
+                    if (ordersIncompleteBocs.Any())
+                        result = "AIMBOCS data is incomplete for Orders " + string.Join(",", ordersIncompleteBocs.ToArray());
+                }
+            }
+            return result;
         }
 
     }

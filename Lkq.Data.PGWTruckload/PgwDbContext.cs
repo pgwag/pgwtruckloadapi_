@@ -4746,7 +4746,7 @@ namespace Lkq.Data.PGWTruckload
                     .HasColumnName("ITEM_DEST_CD");
 
                 entity.Property(e => e.ItemPoNo)
-                    .HasMaxLength(18)
+                    .HasMaxLength(30)
                     .IsUnicode(false)
                     .HasColumnName("ITEM_PO_NO");
 
@@ -5082,7 +5082,7 @@ namespace Lkq.Data.PGWTruckload
                     .HasColumnName("ITEM_DEST_CD");
 
                 entity.Property(e => e.ItemPoNo)
-                    .HasMaxLength(18)
+                    .HasMaxLength(30)
                     .IsUnicode(false)
                     .HasColumnName("ITEM_PO_NO");
 
@@ -6672,7 +6672,7 @@ namespace Lkq.Data.PGWTruckload
                     .HasColumnName("ITEM_DEST_CD");
 
                 entity.Property(e => e.ItemPoNo)
-                    .HasMaxLength(18)
+                    .HasMaxLength(30)
                     .IsUnicode(false)
                     .HasColumnName("ITEM_PO_NO");
 

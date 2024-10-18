@@ -23,12 +23,12 @@ namespace Lkq.Models.PGWTruckload
         public string PartNoFlag { get; set; }
         public string CustPartNo { get; set; }
         public string ItemPoNo { get; set; }
-        public short? OrderQty { get; set; }
+        public int? OrderQty { get; set; }
         public int? OrigOrderQty { get; set; }
         public int? ReleaseQty { get; set; }
-        public short? ShipQty { get; set; }
+        public int? ShipQty { get; set; }
         public string MissShipCd { get; set; }
-        public short? CreditQty { get; set; }
+        public int? CreditQty { get; set; }
         public string LineCreditInd { get; set; }
         public string CreditMemoReasonCd { get; set; }
         public string PrismInvtCd { get; set; }
@@ -38,7 +38,7 @@ namespace Lkq.Models.PGWTruckload
         public string PkgTypeCd { get; set; }
         public string OriginCountryCd { get; set; }
         public string ShipCaseIdNo { get; set; }
-        public short? TotShipQty { get; set; }
+        public int? TotShipQty { get; set; }
         public decimal? PrismPrice { get; set; }
         public decimal? SellingPrice { get; set; }
         public decimal? RejObsUnitAmt { get; set; }

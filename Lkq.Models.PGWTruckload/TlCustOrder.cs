@@ -187,6 +187,7 @@ namespace Lkq.Models.PGWTruckload
         public string OrderPriorityInd { get; set; }
         public string ExactQtyInd { get; set; }
 
+        public string WmsOrderStatusCd { get; set; }
         //public decimal? Estimated_packers { get; set; }
         public virtual TlCustomer CustNoNavigation { get; set; }
         public virtual ICollection<TlCustOrderCmnt> TlCustOrderCmnts { get; set; }

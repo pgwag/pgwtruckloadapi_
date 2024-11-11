@@ -1178,6 +1178,11 @@ namespace Lkq.Data.PGWTruckload
                     .IsUnicode(false)
                     .HasColumnName("EXACT_QTY_IND");
 
+                entity.Property(e => e.WmsOrderStatusCd)
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnName("WMS_ORDER_STATUS_CD");
+
 
                 entity.HasOne(d => d.CustNoNavigation)
                     .WithMany(p => p.TlCustOrders)

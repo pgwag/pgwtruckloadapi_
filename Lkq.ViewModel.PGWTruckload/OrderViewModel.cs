@@ -37,6 +37,8 @@ namespace Lkq.ViewModel.PGWTruckload
         private string _aimIncompleteFlag;
 
         public int? PartUidNo { get; set; }
+        public string WmsOrderStatusCd { get { return _wmsOrderStatusCd?.ToUpper(); } set { _wmsOrderStatusCd = value?.ToUpper(); } }
+        private string _wmsOrderStatusCd;
 
 
     }

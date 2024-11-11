@@ -1188,6 +1188,7 @@ namespace Lkq.Core.PGWTruckload
                 objOrderHeaderInfoViewModel.CustName = orderDetail.ShipToNo == null ? "0" : (orderDetail.ShipToNo + " / " + orderDetail.OldShipToNo);
                 objOrderHeaderInfoViewModel.CreditMemoInd = orderDetail.CreditMemoReasonCd == null ? false : true;
                 objOrderHeaderInfoViewModel.ShipDt = orderDetail.ShipDt;
+                objOrderHeaderInfoViewModel.WmsOrderStatusCd = orderDetail.WmsOrderStatusCd;
 
                 var OpenpartDetails = await _orderRepository.GetCustOrderPartInfo(orderNo);
                 var totalPrice = new OrderHeaderInfoViewModel { TOTALPRICE = OpenpartDetails.Sum(a => a.TlPrice * a.OrderQty) };

@@ -19,6 +19,8 @@ namespace Lkq.ViewModel.PGWTruckload
         private string _custName;
         public DateTime? ShipDt { get; set; }
         public bool CreditMemoInd { get; set; }
-      
+        public string WmsOrderStatusCd { get { return _wmsOrderStatusCd?.ToUpper(); } set { _wmsOrderStatusCd = value?.ToUpper(); } }
+        private string _wmsOrderStatusCd;
+
     }
 }

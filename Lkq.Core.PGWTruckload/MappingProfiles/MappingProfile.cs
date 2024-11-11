@@ -59,8 +59,9 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
 
             CreateMap<TlCustomerShipto, CustomerProfileViewModel>();
             CreateMap<TlCustOrder, OrderViewModel>()
-             .ForMember(dest => dest.ShowReport, opt => opt.MapFrom(src => !string.IsNullOrEmpty(src.CreditMemoReasonCd) || src.OrderSubNo ==1 ? false : true ))
+             .ForMember(dest => dest.ShowReport, opt => opt.MapFrom(src => !string.IsNullOrEmpty(src.CreditMemoReasonCd) || src.OrderSubNo == 1 ? false : true))
              .ForMember(dest => dest.CreditMemo, opt => opt.MapFrom(src => !string.IsNullOrEmpty(src.CreditMemoReasonCd) ? true : false));
+            // .ForMember(dest => dest.WmsOrderStatusCd, opt => opt.MapFrom(src =>src.WmsOrderStatusCd));
             CreateMap<TlCustomer, CustOrderProfileViewModel>();
             CreateMap<TlCustOrderProfileHist, CustOrderProfileViewModel>();
             CreateMap<CustOrderProfileViewModel,TlCustOrderProfileHist >();

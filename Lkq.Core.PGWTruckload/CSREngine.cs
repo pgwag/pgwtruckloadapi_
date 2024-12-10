@@ -80,6 +80,7 @@ namespace Lkq.Core.PGWTruckload
                         if (string.IsNullOrEmpty(objReader.Result.ToString()))
                             continue;
                         var customerId = objReader.Result.ToString().Split(',')[0];
+                        locNo = objReader.Result.ToString().Split(',').Count() > 2 ? Convert.ToInt32(objReader.Result.ToString().Split(',')[2]) : locNo;
                         long custId;
                         var validInt = long.TryParse(customerId, out custId);
                         if (!validInt)

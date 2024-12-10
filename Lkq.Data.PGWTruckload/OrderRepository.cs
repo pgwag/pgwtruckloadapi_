@@ -621,7 +621,7 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.Repository<NoCombineOrderShipto>().FindAllAsync(x => x.ShipToNo == shipNo);
         }
-        public async Task<IEnumerable<TLInvt>> GetPartInventoryByPartUidNo(int partUidNo, int? locNo = 329)
+        public async Task<IEnumerable<TLInvt>> GetPartInventoryByPartUidNo(int partUidNo, int? locNo)
         {
             return await _unitOfWork.Repository<TLInvt>().FindAllAsync(x => x.PartUidNo == partUidNo && x.LocNo == locNo);
         }

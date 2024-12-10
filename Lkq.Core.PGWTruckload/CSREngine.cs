@@ -108,7 +108,7 @@ namespace Lkq.Core.PGWTruckload
                             order.ShipToStateCd = shipTO.StateCd;
                             order.BillToNo = Convert.ToInt32(shipTO.BillToNo);
                             order.OldBillToNo = shipTO.CustomerType;
-                            order.LocNo = Constants.LocNo;
+                            order.LocNo = locNo;
                             order.OrderTypeCd = shipTO.OrderTypeCd;
                             order.LeadTimeDays = (byte)shipTO.LeadTmCd;
                             order.OrderSourceCd = Constants.CSR_ORDER_SOURCE;

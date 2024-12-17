@@ -2290,10 +2290,10 @@ namespace Lkq.Core.PGWTruckload
 
                     //Deactivated Part              
 
-                    if (!partMasterResultSet.Where(x => x.PartStatusCd != "D").Any())
-                    {
-                        return (retInsertValue, false, Constants.VALIDATEDELETEDPART, true, string.Empty);
-                    }
+                    //if (!partMasterResultSet.Where(x => x.PartStatusCd != "D").Any())
+                    //{
+                    //    return (retInsertValue, false, Constants.VALIDATEDELETEDPART, true, string.Empty);
+                    //}
                     //CHECK IF THE PART IS ON HOLD
                     if (partMasterResultSet.FirstOrDefault().OnHoldInd == "Y")
                     {

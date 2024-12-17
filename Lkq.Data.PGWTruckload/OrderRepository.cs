@@ -285,7 +285,7 @@ namespace Lkq.Data.PGWTruckload
         }
         public async Task<IEnumerable<ArgPartMaster>> GetActivePartNo(string partNo)
         {
-            return await _unitOfWork.Repository<ArgPartMaster>().FindAllAsync(x => x.ArgPartNo.StartsWith(partNo.ToUpper()) && x.PartStatusCd.Trim() != "D");
+            return await _unitOfWork.Repository<ArgPartMaster>().FindAllAsync(x => x.ArgPartNo.StartsWith(partNo.ToUpper()));
         }
         //public async Task<IEnumerable<TlCustOrderPartHist>> GetPartNo(string partNo)
         //{

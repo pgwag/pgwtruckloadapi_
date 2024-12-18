@@ -71,3 +71,4 @@ testem.log
 .DS_Store
 Thumbs.db
 /Lkq.Api.PGWTruckload/Properties/PublishProfiles
+/Lkq.Api.PGWTruckload/log*.txt

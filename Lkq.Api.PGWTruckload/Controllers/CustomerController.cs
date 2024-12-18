@@ -1,4 +1,5 @@
-﻿using Lkq.Api.PGWTruckload.Model;
+﻿using Asp.Versioning;
+using Lkq.Api.PGWTruckload.Model;
 using Lkq.Core.PGWTruckload.Enum;
 using Lkq.Core.PGWTruckload.Interfaces;
 using Lkq.Utilities.PGWTruckload.Paging;
@@ -16,7 +17,8 @@ namespace Lkq.Api.PGWTruckload.Controllers
     /// </summary>
     [ApiController]
     [ApiVersion("1")]
-    [Route("/v1/[controller]")]
+    // [Route("/v1/[controller]")]
+    [Route("/v1/{LocNo}/[controller]")]
     [Produces("application/json")]
     [Consumes("application/json")]
     [ProducesResponseType(typeof(PgwTruckloadApiResponse), 401)]
@@ -205,6 +207,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
+                //NILA - WMS TL CHANGE
                 _logger.LogInformation("Customer Spares API Called");
                 var spareDetail = await _customerEngine.GetSpares(customerId);
                 if (spareDetail != null)
@@ -233,6 +236,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
+                //NILA - WMS TL CHANGE
                 _logger.LogInformation("CustomerProfile API Called");
                 var customerProfile = await _customerEngine.ViewCustomerProfile(customerId);
                 if (customerProfile != null)
@@ -584,6 +588,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
+                //NILA - WINS-TL CHANGES
                 _logger.LogInformation("ShiptoCustomerPsot API Called");
                 var result = await _customerEngine.SaveShiptoCustomerDetails(shiptoDetails);
                 if (string.IsNullOrEmpty(result))
@@ -635,6 +640,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
+                //NILA - WMS TL CHANGE
                 _logger.LogInformation("Customer Shipto PUT API Called");
                 var result = await _customerEngine.UpdateCustomerShipToDetails(customerDetails);
                 if (result == true)
@@ -1586,8 +1592,57 @@ namespace Lkq.Api.PGWTruckload.Controllers
             }
 
         }
+        /// <summary>
+        /// Get valid parm values 
+        /// </summary>
+        /// <param name="keyword"></param>
+        /// <param name="search"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("ValidParmValues")]
+        public async Task<IActionResult> GetValidParmValues(string keyword, string search)
+        {
+                var Value = await _customerEngine.GetValidParmValues(keyword,search);
+                if (Value != null)
+                    return this.Ok(_apiResponse.CreateAPI200Response(Value));
+                else
+                    return this.Ok(_apiResponse.CreateAPI200Response());            
+        }
 
+        /// <summary>
+        /// Get Customer Comments for a Shipto Customer
+        /// </summary>
+        /// <param name="shipToNo"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("CustomerComments")]
+        public async Task<IActionResult> GetCustomerComments(long shipToNo)
+        {
+            var result = await _customerEngine.GetCustomerComments(shipToNo);
+            if (result != null)
+                return this.Ok(_apiResponse.CreateAPI200Response(result));
+            else
+                return this.Ok(_apiResponse.CreateAPI200Response());
+        }
+        /// <summary>
+        /// Insert / Update customer comments for Customers
+        /// </summary>
+        /// <param name="param"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("CustomerComments")]
+        [ClaimAuthorise(ResourceName.Customers, ResourceAtrribute.Null, ResourceType.Create)]
+        public async Task<IActionResult> SaveCustomerComments([FromBody] CustomerComments param)
+        {
+            if (param == null)
+                return this.BadRequest("Empty Parameter");
 
+            var result = await _customerEngine.SaveCustomerComments(param);
+            if (result)
+                return this.Ok(_apiResponse.CreateAPI200Response(result));
+            else
+                return this.BadRequest(_apiResponse.CreateAPI400Response("Something went wrong"));
+        }
     }
 
 }

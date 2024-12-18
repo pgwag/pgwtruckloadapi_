@@ -35,6 +35,8 @@ namespace Lkq.ViewModel.PGWTruckload
         public string ORDERTYPECD { get { return _orderTypeCd?.ToUpper(); } set { _orderTypeCd = value?.ToUpper(); } }
         public int? SHIPTONO { get; set; }
         public int? ORDERPALLETQTY { get; set; }
+        private string _wmsOrderStatusCd;
+        public string WmsOrderStatusCd { get { return _wmsOrderStatusCd?.ToUpper(); } set { _wmsOrderStatusCd = value?.ToUpper(); } }
         public PagedList<CustOrderPartViewModel> orderList { get; set; }
         public PagingMetadata pagingMetaData { get; set; }
 

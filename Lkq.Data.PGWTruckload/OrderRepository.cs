@@ -1,8 +1,10 @@
 ﻿using Lkq.Data.PGWTruckload.Interfaces;
 using Lkq.Models.PGWTruckload;
+using Microsoft.Extensions.Configuration;
 using Oracle.ManagedDataAccess.Client;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Threading.Tasks;
 
 namespace Lkq.Data.PGWTruckload
@@ -42,7 +44,7 @@ namespace Lkq.Data.PGWTruckload
                 return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync();
             }
             else
-                return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(a=>a.OrderStatusCd == OrderStatusCd);
+                return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(a => a.OrderStatusCd == OrderStatusCd);
         }
         //Get order list by Order No.
         public async Task<IEnumerable<TlCustOrder>> GetOrdersByOrderNo(string orderNo, string OrderStatusCd)
@@ -54,15 +56,15 @@ namespace Lkq.Data.PGWTruckload
             else
                 return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(a => a.OrderNo == orderNo && a.OrderStatusCd == OrderStatusCd);
         }
-        public async Task<IEnumerable<TlCustOrder>> GetBreakOrdersByOrderNo(string orderNo)
+        public async Task<IEnumerable<TlCustOrder>> GetBreakOrdersByOrderNo(string orderNo, int locNo)
         {
-            return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(a => a.OrderNo == orderNo && (a.OrderStatusCd == "NEW" || a.OrderStatusCd == "HOLD" || a.OrderStatusCd == "RELEASED"));
+            return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(a => a.OrderNo == orderNo && (a.OrderStatusCd == "NEW"  || a.OrderStatusCd == "RELEASED") && a.LocNo ==locNo);
         }
-        
+
         //Get order list by Part No.
         public async Task<IEnumerable<TlCustOrderPart>> GetOrdersByPartNo(string partNo)
         {
-            return await _unitOfWork.Repository<TlCustOrderPart>().FindAllAsync(a => a.PartNo.Contains(partNo.ToUpper()));
+            return await _unitOfWork.Repository<TlCustOrderPart>().FindAllAsync(a => a.PartNo == partNo.ToUpper());
         }
 
         //Get all list of orders
@@ -75,8 +77,8 @@ namespace Lkq.Data.PGWTruckload
         public async Task<IEnumerable<TlCustOrderHist>> GetClosedOrderInfo(string orderNo)
         {
             return await _unitOfWork.Repository<TlCustOrderHist>().FindAllAsync(a => a.OrderNo == orderNo);
-        }        
-       
+        }
+
         //Get Alt Header by Order No. from TlCustomerShipto
         public async Task<IEnumerable<TlCustomerShipto>> GetAltHeaderInfo(long? shipToNo)
         {
@@ -188,7 +190,7 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.Repository<TlCustOrderHist>().
             FindAllAsync(orderStatusCd == "ALLSTATUS" ?
-            (a => a.OrderNo == orderNo && (a.OrderStatusCd == "SHIPPED" || a.OrderStatusCd == "INVOICED") )
+            (a => a.OrderNo == orderNo && (a.OrderStatusCd == "SHIPPED" || a.OrderStatusCd == "INVOICED"))
             : a => a.OrderNo == orderNo && a.OrderStatusCd == orderStatusCd);
         }
         public async Task<IEnumerable<TlCustOrderHist>> GetClosedOrdersByCustNo(long custNo, string orderStatusCd)
@@ -212,7 +214,7 @@ namespace Lkq.Data.PGWTruckload
         public async Task<IEnumerable<TlCustOrderHist>> GetClosedReInvoiceOrdersByKeyword(string keyword, string orderStatusCd)
         {
             return await _unitOfWork.Repository<TlCustOrderHist>().FindAllAsync(orderStatusCd == "ALLSTATUS" ?
-                        (a => a.OldShipToNo.StartsWith(keyword.ToUpper()) && (a.OrderStatusCd == "SHIPPED" || a.OrderStatusCd == "INVOICED") ) :
+                        (a => a.OldShipToNo.StartsWith(keyword.ToUpper()) && (a.OrderStatusCd == "SHIPPED" || a.OrderStatusCd == "INVOICED")) :
                         (a => a.OldShipToNo.StartsWith(keyword.ToUpper()) && a.OrderStatusCd == orderStatusCd));
         }
         public async Task<IEnumerable<TlCustOrderPartHist>> GetClosedOrdersByPartNo(string partNo)
@@ -252,10 +254,10 @@ namespace Lkq.Data.PGWTruckload
                         (a => a.InvoiceDt >= Convert.ToDateTime(startInvoiceDt) && a.InvoiceDt <= Convert.ToDateTime(endInvoiceDt) && (a.OrderStatusCd == "SHIPPED" || a.OrderStatusCd == "INVOICED")) :
                         (a => a.InvoiceDt >= Convert.ToDateTime(startInvoiceDt) && a.InvoiceDt <= Convert.ToDateTime(endInvoiceDt) && a.OrderStatusCd == orderStatusCd));
         }
-        public async Task<IEnumerable<TlCustOrder>> GetOrderByOrderedDate(string startDt, string endDt)
+        public async Task<IEnumerable<TlCustOrder>> GetOrderByOrderedDate(string startDt, string endDt, int locNo)
         {
             return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(a => a.OrderDt.Value.Date >= Convert.ToDateTime(startDt).Date
-            && a.OrderDt.Value.Date <= Convert.ToDateTime(endDt).Date && (a.OrderStatusCd == "NEW" || a.OrderStatusCd == "HOLD" || a.OrderStatusCd == "RELEASED"));
+            && a.OrderDt.Value.Date <= Convert.ToDateTime(endDt).Date && (a.OrderStatusCd == "NEW" || a.OrderStatusCd == "RELEASED") && a.LocNo == locNo);
         }
         public async Task<IEnumerable<TlCustOrderHist>> GetClosedOrdersByInvoiceNo(long invoiceNo, string orderStatusCd)
         {
@@ -283,7 +285,7 @@ namespace Lkq.Data.PGWTruckload
         }
         public async Task<IEnumerable<ArgPartMaster>> GetActivePartNo(string partNo)
         {
-            return await _unitOfWork.Repository<ArgPartMaster>().FindAllAsync(x => x.ArgPartNo.StartsWith(partNo.ToUpper()) && x.PartStatusCd.Trim() != "D");
+            return await _unitOfWork.Repository<ArgPartMaster>().FindAllAsync(x => x.ArgPartNo.StartsWith(partNo.ToUpper()));
         }
         //public async Task<IEnumerable<TlCustOrderPartHist>> GetPartNo(string partNo)
         //{
@@ -299,7 +301,7 @@ namespace Lkq.Data.PGWTruckload
             string maxCustId = await _unitOfWork.Repository<TlCustOrderCancel>().GetMaxValue(x => x.OrderNo == x.OrderNo, x => x.OrderNo);
             return maxCustId;
         }
-        
+
         public async Task<TlLoad> GetLoadDetailsByLoadNo(int? loadNo)
         {
             return await _unitOfWork.Repository<TlLoad>().GetByLoadIdAsync((int)loadNo);
@@ -327,7 +329,7 @@ namespace Lkq.Data.PGWTruckload
             _unitOfWork.Complete();
             return true;
         }
-        
+
         public async Task<bool> SaveCustOrderDetails(TlCustOrderProfile model)
         {
             await _unitOfWork.Repository<TlCustOrderProfile>().AddAsync(model);
@@ -619,9 +621,9 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.Repository<NoCombineOrderShipto>().FindAllAsync(x => x.ShipToNo == shipNo);
         }
-        public async Task<IEnumerable<TLInvt>> GetPartInventoryByPartUidNo(int partUidNo)
+        public async Task<IEnumerable<TLInvt>> GetPartInventoryByPartUidNo(int partUidNo, int? locNo)
         {
-            return await _unitOfWork.Repository<TLInvt>().FindAllAsync(x => x.PartUidNo == partUidNo);
+            return await _unitOfWork.Repository<TLInvt>().FindAllAsync(x => x.PartUidNo == partUidNo && x.LocNo == locNo);
         }
         public async Task<IEnumerable<TLInvt>> GetAllPartInventory(List<int> partUidNo)
         {
@@ -888,9 +890,9 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.ExecuteStoredProcedure("begin TRUCKLOAD.P_tl_get_apsprice(:in_order_no); end;", input);
         }
-        public async Task<int> GetMaxLineNoInCustOrderCmntInCancel(string orderNo,int lineNo)
+        public async Task<int> GetMaxLineNoInCustOrderCmntInCancel(string orderNo, int lineNo)
         {
-           return await _unitOfWork.Repository<TlCustOrderCmntCancel>().GetMaxValue(x => x.OrderNo == orderNo && x.LineNo == lineNo, x => x.ExtraLineNo);            
+            return await _unitOfWork.Repository<TlCustOrderCmntCancel>().GetMaxValue(x => x.OrderNo == orderNo && x.LineNo == lineNo, x => x.ExtraLineNo);
         }
         public async Task<IEnumerable<CustStockoutView>> ValidateCustforStockout(long shiptoNo)
         {
@@ -901,7 +903,7 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.Repository<TlSpaPrice>().FindAllAsync(x => x.Price_No == priceNo && x.PartUidNo == partUidNo);
         }
-        public async  Task<IEnumerable<TlCustOrderHist>> GetClosedOrdersByShipToNos(List<long> shipToNos)
+        public async Task<IEnumerable<TlCustOrderHist>> GetClosedOrdersByShipToNos(List<long> shipToNos)
         {
             return await _unitOfWork.Repository<TlCustOrderHist>().FindAllAsync(x => shipToNos.Contains(x.ShipToNo.GetValueOrDefault()));
         }
@@ -919,7 +921,7 @@ namespace Lkq.Data.PGWTruckload
         }
         public async Task<IEnumerable<VwCreditMemoParts>> GetCreditMemoParts(string CreditMemoCd, string partNo)
         {
-            return await _unitOfWork.Repository<VwCreditMemoParts>().FindAllAsync(x => x.MemoCd == CreditMemoCd &&  x.ArgPartNo.ToUpper().StartsWith(partNo.ToUpper()));
+            return await _unitOfWork.Repository<VwCreditMemoParts>().FindAllAsync(x => x.MemoCd == CreditMemoCd && x.ArgPartNo.ToUpper().StartsWith(partNo.ToUpper()));
         }
         public async Task<IEnumerable<TlCustOrder>> GetOrdersByLoadNo(int loadNo)
         {
@@ -929,15 +931,15 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(x => x.OrigOrderNo == orderNo);
         }
-        
+
         public async Task<IEnumerable<TlCustOrder>> GetOpenOrderByOrderNo(List<string> lstOrderNos)
         {
             return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(a => lstOrderNos.Contains(a.OrderNo));
-                       
+
         }
         public async Task<IEnumerable<TlCustOrder>> GetOrdersByLoadNoLst(List<int> lstLoadNo)
         {
-            return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(x =>  lstLoadNo.Contains((int)x.LoadNo));
+            return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(x => lstLoadNo.Contains((int)x.LoadNo));
         }
         public async Task<IEnumerable<VwCreditMemoParts>> GetCreditMemoPartbyPartNo(string partNo)
         {
@@ -945,7 +947,7 @@ namespace Lkq.Data.PGWTruckload
         }
         public async Task<IEnumerable<TlInterchg>> GetInterchgbyPartNo(string partNo)
         {
-            return await _unitOfWork.Repository<TlInterchg>().FindAllAsync(x=> x.ArgPartNo.Replace(" " ,"")== partNo.Replace(" ", ""));
+            return await _unitOfWork.Repository<TlInterchg>().FindAllAsync(x => x.ArgPartNo.Replace(" ", "") == partNo.Replace(" ", ""));
         }
         public async Task<bool> SaveIlInvt(TLInvt tlInvt)
         {
@@ -961,7 +963,7 @@ namespace Lkq.Data.PGWTruckload
         }
         public async Task<bool> BuildLoadUpdate(OracleParameter[] input)
         {
-            return await _unitOfWork.ExecuteStoredProcedure("begin TRUCKLOAD.p_tl_update_buildload(:in_user_id); end;", input);
+            return await _unitOfWork.ExecuteStoredProcedure("begin TRUCKLOAD.p_tl_update_buildload(:in_user_id, :in_loc_no); end;", input);
         }
         public async Task<IEnumerable<VwUsCanPartsXref>> GetUsCanPartsXref(int partUidNo)
         {
@@ -989,5 +991,60 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.ExecuteStoredProcedure("begin TRUCKLOAD.p_tl_billing_only_order(:in_order_no,:in_ship_dt,:in_user_id); end;", input);
         }
+        public async Task<(string, string)> RestoreOrder(string orderNo, string userId, string invtUpdateInd, string connectionString, int locNo)
+        {
+            using (OracleConnection conn = new OracleConnection(connectionString))
+            {
+                await conn.OpenAsync().ConfigureAwait(false);
+
+                using (OracleCommand cmd = new OracleCommand("Truckload.p_tl_restore_order", conn))
+                {
+                    var k = new
+                    {
+                        in_order_no = orderNo,
+                        in_user_id = userId,
+                        in_invt_update_ind = invtUpdateInd,
+                        in_loc_no = locNo,
+                        out_status_cd = ">>",
+                        out_status_text = ">>"
+                    };
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddObject(k);
+                    cmd.ExecuteNonQuery();
+                    var StatusCd = cmd.Parameters["out_status_cd"].Value.ToString() + string.Empty;
+                    var StatusText = cmd.Parameters["out_status_text"].Value.ToString() + string.Empty;
+                    return (StatusCd, StatusText);
+                }
+            }
+        }
+        public async Task<IEnumerable<VwOemParts>> GetOemParts(string partNo)
+        {
+            return await _unitOfWork.Repository<VwOemParts>().FindAllAsync(x => x.OemPartNumber.ToUpper().Replace(" ", "").StartsWith(partNo.ToUpper().Replace(" ", "")));
+        }
+        public async Task<IEnumerable<TlCustOrderPart>> GetOrdersbyPartUid(int partUidNo)
+        {
+            return await _unitOfWork.Repository<TlCustOrderPart>().FindAllAsync(a => a.PartUidNo == partUidNo);
+        }
+        public async Task<IEnumerable<TlCustOrderPartHist>> GetClosedOrdersbyPartUid(int partUidNo)
+        {
+            return await _unitOfWork.Repository<TlCustOrderPartHist>().FindAllAsync(a => a.PartUidNo == partUidNo && a.OrderQty > 0);
+        }
+        public async Task<IEnumerable<TlHeavytruckPartXref>> GetOemPartsbyPartUid(List<int> partUidNo)
+        {
+            return await _unitOfWork.Repository<TlHeavytruckPartXref>().FindAllAsync(x => partUidNo.Contains(x.PartUidNo));
+        }
+        public async Task<IEnumerable<TlHeavytruckPartXref>> GetHeavyTruckParts(string partNo)
+        {
+            return await _unitOfWork.Repository<TlHeavytruckPartXref>().FindAllAsync(x => x.OemPartNo.Replace(" ", "").StartsWith(partNo.Replace(" ", "").ToUpper()));
+        }
+        public async Task<IEnumerable<TlCustOrder>> GetOrdersbyLocNo(int locNo)
+        {
+            return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(a => a.LocNo == locNo);
+        }
+        public async Task<IEnumerable<TlCustOrderHist>> GetClosedOrdersbyLocNo(int locNo)
+        {
+            return await _unitOfWork.Repository<TlCustOrderHist>().FindAllAsync(a => a.LocNo == locNo);
+        }
+
     }
 }

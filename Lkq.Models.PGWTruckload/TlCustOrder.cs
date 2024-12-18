@@ -64,8 +64,8 @@ namespace Lkq.Models.PGWTruckload
         public string ContainerText5 { get; set; }
         public string RetPalletCd { get; set; }
         public string ContainerTypeCd { get; set; }
-        public byte? LeadTimeDays { get; set; }
-        public byte? OrderPalletQty { get; set; }
+        public int? LeadTimeDays { get; set; }
+        public int? OrderPalletQty { get; set; }
         public string RoutingDesc { get; set; }
         public decimal? FreightAmt { get; set; }
         public string FreightTypeCd { get; set; }
@@ -179,6 +179,15 @@ namespace Lkq.Models.PGWTruckload
         /// Record updated date
         /// </summary>
         public DateTime? UpdateDate { get; set; }
+        public string CarrierServiceLevel { get; set; }
+        public string ProNumber { get; set; }
+        public string CarrierCode { get; set; }
+        public string CarrierScac { get; set; }
+        public string SealNumber { get; set; }
+        public string OrderPriorityInd { get; set; }
+        public string ExactQtyInd { get; set; }
+
+        public string WmsOrderStatusCd { get; set; }
         //public decimal? Estimated_packers { get; set; }
         public virtual TlCustomer CustNoNavigation { get; set; }
         public virtual ICollection<TlCustOrderCmnt> TlCustOrderCmnts { get; set; }

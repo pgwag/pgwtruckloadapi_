@@ -1,4 +1,5 @@
 ﻿
+using Asp.Versioning;
 using Lkq.Api.PGWTruckload.Model;
 using Lkq.Core.PGWTruckload.Common;
 using Lkq.Core.PGWTruckload.Enum;
@@ -16,7 +17,8 @@ namespace Lkq.Api.PGWTruckload.Controllers
     /// </summary>
     [ApiController]
     [ApiVersion("1")]
-    [Route("/v1/[controller]")]
+    // [Route("/v1/[controller]")]
+    [Route("/v1/{LocNo}/[controller]")]
     [Produces("application/json")]
 
     [ProducesResponseType(typeof(PgwTruckloadApiResponse), 401)]
@@ -28,15 +30,17 @@ namespace Lkq.Api.PGWTruckload.Controllers
         private readonly ICSREngine _csrEngine;
         private readonly ILogger<CustomerController> _logger;
         private readonly IUserEngine _userEngine;
+        private readonly IHttpContextAccessor _httpContextAccessor;
         /// <summary>
         /// 
         /// </summary>
-        public CSRController(IPgwTruckloadApiResponse apiResponse, ICSREngine csrEngine, ILogger<CustomerController> logger, IUserEngine userEngine)
+        public CSRController(IPgwTruckloadApiResponse apiResponse, ICSREngine csrEngine, ILogger<CustomerController> logger, IUserEngine userEngine, IHttpContextAccessor httpContextAccessor)
         {
             this._apiResponse = apiResponse;
             this._csrEngine = csrEngine;
             this._logger = logger;
             this._userEngine = userEngine;
+            this._httpContextAccessor = httpContextAccessor;
         }
         /// <summary>
         /// 
@@ -59,7 +63,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
                 {
                     if (file != null)
                     {
-                        var result = await _csrEngine.CreateOrder(file, permissionList?.Email);
+                        var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                        int locNo = Convert.ToInt32(routeValue);
+                        var result = await _csrEngine.CreateOrder(file, permissionList?.Email, locNo);
                         int orderNo;
                         bool isReturnorderId = int.TryParse(result, out orderNo);
                         if (isReturnorderId)
@@ -102,7 +108,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
                 {
                     if (file != null)
                     {
-                        var resultValue = await _csrEngine.CreateBuildLoadData(file);
+                        var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                        int locNo = Convert.ToInt32(routeValue);
+                        var resultValue = await _csrEngine.CreateBuildLoadData(file, locNo);
                         if (resultValue.result)
                             return this.Ok(_apiResponse.CreateAPI200Response(resultValue.resultMsg));
                         else

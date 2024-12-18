@@ -7,7 +7,7 @@ namespace Lkq.ViewModel.PGWTruckload
     {
         public string PARTNO { get { return _partno?.ToUpper(); } set { _partno = value?.ToUpper(); } }
         private string _partno;
-        public short? ORDERQTY { get; set; }
+        public int? ORDERQTY { get; set; }
         public int? ORIGORDERQTY { get; set; }
         public int? ORDERPALLETQTY { get; set; }
         public int? BACKORDERQTY { get; set; }
@@ -32,7 +32,7 @@ namespace Lkq.ViewModel.PGWTruckload
         public virtual IEnumerable<string> CMNTTEXT { get; set; }
         public bool ShowClosedOrderPopup { get; set; }
         public bool SelectClosedOrder { get; set; }
-        public short? SHIPQTY { get; set; }
+        public int? SHIPQTY { get; set; }
 
     }
 }

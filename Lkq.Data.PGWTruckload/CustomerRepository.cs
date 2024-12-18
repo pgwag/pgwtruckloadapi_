@@ -1,5 +1,6 @@
 ﻿using Lkq.Data.PGWTruckload.Interfaces;
 using Lkq.Models.PGWTruckload;
+using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -657,8 +658,47 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(x => shipToNos.Contains(x.ShipToNo.GetValueOrDefault()));
         }
+        public async Task<IEnumerable<ValidParm>> GetValidParmValues(string keyword, string searchParameter)
+        {
+            if (keyword == "PARM_CD")
+                return await _unitOfWork.Repository<ValidParm>().FindAllAsync(x => x.ParmCd == searchParameter && x.ActiveInd == "Y");
+            else if (keyword == "PARM_NM")
+                return await _unitOfWork.Repository<ValidParm>().FindAllAsync(x => x.ParmNm == searchParameter && x.ActiveInd == "Y");
+            else
+                return null;
+        }
 
-        
-       
+        public async Task<IEnumerable<TlCustomerComments>> GetCustomerComments(long shipToNo)
+        {
+            return await _unitOfWork.Repository<TlCustomerComments>().FindAllAsync(x => x.ShipToNo == shipToNo && x.ActiveInd == "Y");
+        }
+        public async Task<bool> SaveCustomerComments(TlCustomerComments comments)
+        {
+            try
+            {
+                await _unitOfWork.Repository<TlCustomerComments>().AddAsync(comments);
+                _unitOfWork.Complete();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public async Task<bool> UpdateCustomerComments(TlCustomerComments comments)
+        {
+            try
+            {
+                await _unitOfWork.Repository<TlCustomerComments>().UpdateAsync(comments);
+                _unitOfWork.Complete();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
     }
 }

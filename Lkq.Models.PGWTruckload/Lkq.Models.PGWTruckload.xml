@@ -9,7 +9,31 @@
             ArgPartMaster
             </summary>
         </member>
-        <!-- Badly formed XML comment ignored for member "M:Lkq.Models.PGWTruckload.ArgPartMaster.#ctor" -->
+        <member name="M:Lkq.Models.PGWTruckload.ArgPartMaster.#ctor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.AuditEntry">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.CustOpenToBuyView">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.CustStockoutView">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Lkq.Models.PGWTruckload.TLMappingTableObject">
+            <summary>
+            
+            </summary>
+        </member>
         <member name="T:Lkq.Models.PGWTruckload.NoCombineOrderShipto">
             <summary>
             
@@ -1234,6 +1258,11 @@
         <member name="P:Lkq.Models.PGWTruckload.TlUsers.UpdateDate">
             <summary>
             Record updated date
+            </summary>
+        </member>
+        <member name="P:Lkq.Models.PGWTruckload.TlUsers.DefaultLocNo">
+            <summary>
+            Default Loc No
             </summary>
         </member>
         <member name="T:Lkq.Models.PGWTruckload.ValidParm">

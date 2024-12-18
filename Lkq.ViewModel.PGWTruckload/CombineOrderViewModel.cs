@@ -19,7 +19,7 @@ namespace Lkq.ViewModel.PGWTruckload
         public DateTime? OrderdDt { get; set; }
         private string _custPoNo;
         public string CustPONo { get { return _custPoNo?.ToUpper(); } set { _custPoNo = value?.ToUpper(); } }
-        public byte? OrderPalletQty { get; set; }
+        public int? OrderPalletQty { get; set; }
         public int? OrderWeight { get; set; }
         private string _orderStatusCd;
         public string OrderStatusCd { get { return _orderStatusCd?.ToUpper(); } set { _orderStatusCd = value?.ToUpper(); } }

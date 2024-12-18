@@ -98,6 +98,10 @@ namespace Lkq.Models.PGWTruckload
         public string OrderTypeCd { get; set; }
         public string BillToOnlyInd { get; set; }
         public string TopsCode { get; set; }
+        public string CustomerCategory { get; set; }
+        public string SentToWMSInd { get; set; }
+        public int PrimaryLocNo { get; set; }
+        public string LastTransactionCd { get; set; }
         public virtual TlCustomer BillToNoNavigation { get; set; }
         public virtual TlCustomer CustNoNavigation { get; set; }
 

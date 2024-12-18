@@ -55,12 +55,13 @@ namespace Lkq.Core.PGWTruckload
                 user.RoleName = user.roleViewModel.RoleName;
             }
 
-            if (filters.UserName != null || filters.Email != null || filters.PhoneNumber != null || filters.RoleName != null)
+            if (filters.UserName != null || filters.Email != null || filters.PhoneNumber != null || filters.RoleName != null || filters.DefaultLocNo != null)
             {
                 userList = userList.Where(x => filters.UserName != null && (x.FirstName != null || x.LastName != null) && (x.FirstName.ToUpper().Contains(filters.UserName.ToUpper()) || x.LastName.ToUpper().Contains(filters.UserName.ToUpper())) || filters.UserName == null)
                    .Where(x => filters.Email != null && x.Email != null && x.Email.ToUpper().Contains(filters.Email.ToUpper()) || filters.Email == null)
                    .Where(x => filters.RoleName != null && x.RoleName != null && x.RoleName.ToUpper().Contains(filters.RoleName.ToUpper()) || filters.RoleName == null)
                    .Where(x => filters.PhoneNumber != null && x.PhoneNumber != null && x.PhoneNumber.ToUpper().Contains(filters.PhoneNumber.ToUpper()) || filters.PhoneNumber == null)
+                   .Where(x => filters.DefaultLocNo != null && x.DefaultLocNo != null && x.DefaultLocNo == filters.DefaultLocNo || filters.DefaultLocNo == null)
                    .ToList();
             }
 

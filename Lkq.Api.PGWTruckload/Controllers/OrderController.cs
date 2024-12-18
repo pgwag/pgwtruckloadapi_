@@ -1,7 +1,9 @@
-﻿using Lkq.Api.PGWTruckload.Model;
+﻿using Asp.Versioning;
+using Lkq.Api.PGWTruckload.Model;
 using Lkq.Core.PGWTruckload.Common;
 using Lkq.Core.PGWTruckload.Enum;
 using Lkq.Core.PGWTruckload.Interfaces;
+using Lkq.Models.PGWTruckload;
 using Lkq.Utilities.PGWTruckload.Paging;
 using Lkq.ViewModel.PGWTruckload;
 using Microsoft.AspNetCore.Http;
@@ -18,7 +20,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
     /// OrderController
     [ApiController]
     [ApiVersion("1")]
-    [Route("/v1/[controller]")]
+    [Route("/v1/{LocNo}/[controller]")]
     [Produces("application/json")]
     [Consumes("application/json")]
     [ProducesResponseType(typeof(PgwTruckloadApiResponse), 401)]
@@ -31,19 +33,29 @@ namespace Lkq.Api.PGWTruckload.Controllers
         private readonly ILogger<OrderController> _logger;
         private readonly IOrderEngine _orderEngine;
         private readonly IUserEngine _userEngine;
+        private readonly IHttpContextAccessor _httpContextAccessor;
         /// <summary>
         /// Get the data for Orders Info Tab 
         /// </summary>
         /// <param name="orderEngine"></param>
         /// <param name="apiResponse"></param>
         /// <param name="logger"></param>
-        public OrderController(IOrderEngine orderEngine, IPgwTruckloadApiResponse apiResponse, ILogger<OrderController> logger, IUserEngine userEngine)
+        public OrderController(IOrderEngine orderEngine, IPgwTruckloadApiResponse apiResponse, ILogger<OrderController> logger, IUserEngine userEngine, IHttpContextAccessor httpContextAccessor)
         {
             this._orderEngine = orderEngine;
             this._apiResponse = apiResponse;
             this._logger = logger;
             this._userEngine = userEngine;
+            this._httpContextAccessor = httpContextAccessor;
 
+        }
+        [HttpGet]
+        [Route("OrderTest")]
+       
+        public async Task<IActionResult> TestEndpoint()
+        {
+            var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+            return this.Ok(_apiResponse.CreateAPI200Response(routeValue));
         }
         /// <summary>
         /// Get the Orders list
@@ -56,7 +68,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API For List of Orders");
                 var customerOrderList = await _orderEngine.GetOrdersListAsync(pageSize, pageNumber, sortOrder, sortColumn);
                 if (customerOrderList != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(customerOrderList));
@@ -81,8 +92,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API Searched By Order Number Called");
-                var order = await _orderEngine.SearchByOrderNo(orderno, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.SearchByOrderNo(locNo, orderno, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -107,7 +119,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API To Get Order Details By Order Number");
                 var order = await _orderEngine.GetOrderInfoByOrderNo(orderno, orderType);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -132,7 +143,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API To Get Order Alternate Header Details By Order Number");
                 var order = await _orderEngine.GetAltHeaderInfo(orderno, orderType);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -157,7 +167,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API To Get Order Logistic Details By Order Number");
                 var order = await _orderEngine.GetLogisticsInfo(orderno, orderType);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -182,7 +191,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API To Get Customer Order Profile By Order Number");
                 var order = await _orderEngine.GetCustOrderProfile(orderno, orderType);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -207,8 +215,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API Searched By Customer Number Called ");
-                var order = await _orderEngine.SearchByCustNo(custno, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.SearchByCustNo(locNo, custno, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -232,10 +241,11 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API Searched By Keyword Called ");
                 if (keyword.Length >= 3)
                 {
-                    var order = await _orderEngine.SearchByKeyword(keyword, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
+                    var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                    int locNo = Convert.ToInt32(routeValue);
+                    var order = await _orderEngine.SearchByKeyword(locNo, keyword, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
                     if (order != null)
                         return this.Ok(_apiResponse.CreateAPI200Response(order));
                     else
@@ -268,10 +278,11 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("API called for Get orders by order status ");
                 if (!string.IsNullOrEmpty(status.ToString()))
                 {
-                    var order = await _orderEngine.GetOrdersByStatus(status, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                    var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                    int locNo = Convert.ToInt32(routeValue);
+                    var order = await _orderEngine.GetOrdersByStatus(locNo, status, filters, pageSize, pageNumber, sortOrder, sortColumn);
                     if (order != null)
                         return this.Ok(_apiResponse.CreateAPI200Response(order));
                     else
@@ -298,10 +309,12 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API Searched By Part Number Called ");
                 if (partno.Length >= 3)
                 {
-                    var order = await _orderEngine.SearchByPartNo(partno, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
+                    partno = partno.Replace("$2F", "/");
+                    var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                    int locNo = Convert.ToInt32(routeValue);
+                    var order = await _orderEngine.SearchByPartNo(locNo, partno, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
                     if (order != null)
                         return this.Ok(_apiResponse.CreateAPI200Response(order));
                     else
@@ -329,7 +342,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API To Get Customer Export Profile Details By Order Number");
                 var order = await _orderEngine.GetCustOrderExportProfile(orderno, orderType);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -354,7 +366,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API To Get Order Lines Details By Order Number");
                 var order = await _orderEngine.GetOrderLinesInfo(orderno, orderType, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -379,7 +390,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API To Get AIMBOCS Details By Order Number");
                 var order = await _orderEngine.GetAIMBOCSInfo(orderno, orderType);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -405,7 +415,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API To Get Order customer and shipto notes by By Order Number");
                 var order = await _orderEngine.GetCustOrderCommentsByOrderNo(orderno, orderType, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -431,7 +440,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API To Get Order customer and shipto notes by By Order Number");
                 var order = await _orderEngine.GetCustOrderLineCommentsByOrderNo(orderno, lineNo, orderType, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -456,7 +464,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API To Get Order Header Info Details By Order Number");
                 var order = await _orderEngine.GetOrderHeaderInfoByOrderNo(orderno, orderType);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -481,7 +488,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Closed Order API Searched By Order No Called ");
                 var order = await _orderEngine.GetClosedOrdersByOrderNo(orderNo, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -506,7 +512,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Closed Order API Searched By Customer No Called ");
                 var order = await _orderEngine.GetClosedOrdersByCustNo(custNo, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -531,7 +536,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Closed Order API Searched By Keyword Called ");
                 var order = await _orderEngine.GetClosedOrdersByKeyword(keyword, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -556,7 +560,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Closed Order API Searched By Invoice No. Called ");
                 var order = await _orderEngine.GetPartNosForClosedOrder(partNo, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -581,7 +584,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Closed Order API Searched By Part No Called ");
+                partNo = partNo.Replace("$2F", "/");
                 var order = await _orderEngine.GetClosedOrdersByPartNo(partNo, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -606,7 +609,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Closed Order API Searched By Invoice Date Called ");
                 var order = await _orderEngine.GetClosedOrdersByInvoiceDate(startInvoiceDate, endInvoiceDate, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -631,7 +633,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Closed Order API Searched By Invoice No. Called ");
                 var order = await _orderEngine.GetClosedOrdersByInvoiceNo(invoiceNo, status, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -656,7 +657,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Closed Order API Searched By Order Status Called ");
                 var order = await _orderEngine.GetClosedOrdersByOrderStatus(orderStatus, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -682,8 +682,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API Search");
-                var order = await _orderEngine.SearchClosedOrders(searchViewModel, filters, status, pageSize, pageNumber, sortOrder, sortColumn, isReInvoice);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.SearchClosedOrders(locNo, searchViewModel, filters, status, pageSize, pageNumber, sortOrder, sortColumn, isReInvoice);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -707,7 +708,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API Search");
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                altHeaderViewModel.LocNo = locNo;
                 var order = await _orderEngine.SaveOrderDetails(altHeaderViewModel);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -733,7 +736,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Generate ReInvoice API Search");
                 var order = await _orderEngine.GenerateReInvoice(Orderno);
                 if (!string.IsNullOrEmpty(order))
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -757,7 +759,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API To Get Order Header Info Details By Order Number");
                 var order = await _orderEngine.GetOrderInfo(orderno, orderType);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -780,7 +781,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("PriceType API Called");
                 var PriceTypeList = await _orderEngine.GetPriceType();
                 if (PriceTypeList != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(PriceTypeList));
@@ -803,7 +803,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Status API Called");
                 var statusList = await _orderEngine.GetStatusList();
                 if (statusList != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(statusList));
@@ -826,7 +825,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Routing API Called");
                 var routingList = await _orderEngine.GetRoutingList();
                 if (routingList != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(routingList));
@@ -849,7 +847,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("AddOn API Called");
                 var addOnList = await _orderEngine.GetAddOnList();
                 if (addOnList != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(addOnList));
@@ -874,9 +871,8 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                //Nila
-                _logger.LogInformation("Order Details PUT API Called");
-                if ( editOrder.OrderStatusCd == Constants.ORDERSTATUSINVOICED)
+                //Nila                
+                if (editOrder.OrderStatusCd == Constants.ORDERSTATUSINVOICED)
                     return this.Ok(_apiResponse.CreateAPI400Response("Order in INVPOICED Status can not be saved"));
                 if (editOrder.OrderStatusCd == Constants.ORDERSTATUSTRANSMITTED || editOrder.OrderStatusCd == Constants.ORDERSTATUSADDON)
                 {
@@ -915,7 +911,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Order Line PUT API Called");
                 var result = await _orderEngine.UpdateOrderLine(editOrderLine);
                 if (result.ret == true && result.noInvtOrderQty == false && string.IsNullOrEmpty(result.errorMsg))
                     return this.Ok(_apiResponse.CreateAPI200Response());
@@ -946,8 +941,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Order detail Delete API Called");
-                var result = await _orderEngine.DeleteOrderLine(deleteOrderLine);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var result = await _orderEngine.DeleteOrderLine(deleteOrderLine, locNo);
                 if (result.ret == true && !result.aimbocsRunning)
                     return this.Ok(_apiResponse.CreateAPI200Response());
                 else if (!result.ret && result.aimbocsRunning)//If aimbocs running selected order then then won't alow to update
@@ -972,8 +968,10 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Parts Details fetch from Master table Called ");
-                var order = await _orderEngine.GetPartsInfoFromPartMaster(partNo);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                partNo = partNo.Replace("$2F", "/");
+                var order = await _orderEngine.GetPartsInfoFromPartMaster(partNo, locNo);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -997,7 +995,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Order Line Save API called");
                 var tokenString = Request.Headers["Authorization"].Count > 0 ? Request.Headers["Authorization"][0] : null;
                 if (string.IsNullOrWhiteSpace(tokenString))
                     return this.NotFound(_apiResponse.CreateAPI404Response(Constants.MESSAGE_USERTOKENNOTFOUND));
@@ -1062,8 +1059,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get Optimize Order Details API called");
-                var order = await _orderEngine.GetOptimizeOrder(orderno, custno, custkeyword, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.GetOptimizeOrder(locNo, orderno, custno, custkeyword, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -1087,7 +1085,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Order Line PUT API Called");
                 var result = await _orderEngine.UpdateOptimizeOrder(editOptimizeOrder);
                 if (result.updateOptimizeOrder == true && result.emptyDateFields == false)
                     return this.Ok(_apiResponse.CreateAPI200Response());
@@ -1115,8 +1112,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get Order Lsit For Combine Order Details API called");
-                var order = await _orderEngine.GetOrderListByOrderNo(searchBy, searchValue, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.GetOrderListByOrderNo(locNo, searchBy, searchValue, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -1138,7 +1136,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("CommentType API Called");
                 var list = await _orderEngine.GetCustOrderCommentTypeList();
                 if (list != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(list));
@@ -1166,7 +1163,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
             try
             {
 
-                _logger.LogInformation("CustOrder Comment POST API Called");
                 var result = await _orderEngine.SaveCustOrderCmnt(custOrderCmnt);
                 if (result.saveCustOrderCmnt == true && result.duplicateCustOrderCmnt == false)
                     return this.Ok(_apiResponse.CreateAPI200Response());
@@ -1195,7 +1191,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Cust Order Comment PUT API Called");
                 var result = await _orderEngine.UpdateCustOrderCmnt(editCustOrderCmnt);
                 if (result.updateCmnt == true && result.duplicateCmnt == false && !result.aimbocsRunning)
                     return this.Ok(_apiResponse.CreateAPI200Response());
@@ -1226,7 +1221,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Cust Order Comment Delete API Called");
                 var result = await _orderEngine.DeleteCustOrderCmnt(deleteCustOrderCmnt);
                 if (result.ret == true && !result.aimbocsRunning)
                     return this.Ok(_apiResponse.CreateAPI200Response());
@@ -1257,7 +1251,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Order Line Save API called");
                 var orderLine = await _orderEngine.SaveCombineOrder(masterOrderId, total, weight, orderList);
                 if (string.IsNullOrEmpty(orderLine))
                     return this.Ok(_apiResponse.CreateAPI200Response());
@@ -1281,8 +1274,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Break Order API Search");
-                var order = await _orderEngine.BreakOrderSearch(breakOrdersViewModel, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.BreakOrderSearch(locNo, breakOrdersViewModel, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -1305,7 +1299,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Order API To Get AIMBOCS Details By Order Number");
                 bool result = await _orderEngine.ComparePartsPallets(orderno);
                 if (result)
                 {
@@ -1335,7 +1328,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation(" Order API To Get the Sequence of Break Order");
                 var order = await _orderEngine.GetBreakOrderSequence();
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -1361,7 +1353,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Order Line PUT API Called");
                 var result = await _orderEngine.UpdateBreakOrderCriteria(orderDetails);
                 if (result == (true, orderDetails.Message))
                     return this.Ok(_apiResponse.CreateAPI200Response(orderDetails.Message));
@@ -1387,7 +1378,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Save Break Order Rearranged Sequence API");
                 var order = await _orderEngine.SaveBreakOrderSeqDetails(breakOrderRearrangedSeqViewModel);
                 if (order == true)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -1421,7 +1411,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Customer Summary API Called");
                 var customer = await _orderEngine.GetShiptoCustomerSummary(searchBy, searchValue, pageSize, pageNumber, sortOrder, sortColumn, filters);
                 if (customer != null && customer.customerList?.Count > 0)
                     return this.Ok(_apiResponse.CreateAPI200Response(customer));
@@ -1449,7 +1438,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Export transmitted file");
                 var result = await _orderEngine.ExportTransmitOrders(orderNo, isAddOn);
                 if (result)
                     return this.Ok(_apiResponse.CreateAPI200Response());
@@ -1473,7 +1461,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get Schedule CSV");
                 var result = await _orderEngine.GetScheduleCSV(orderNo);
                 if (result)
                     return this.Ok(_apiResponse.CreateAPI200Response());
@@ -1498,7 +1485,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get Optimization CSV");
                 var result = await _orderEngine.GetOptimizationCSV(orderNo);
                 if (result)
                     return this.Ok(_apiResponse.CreateAPI200Response());
@@ -1522,7 +1508,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Order API To Get the Preview of Break Order");
                 var order = await _orderEngine.GetBreakOrderPreview(orderNo, loadMaxPallet, loadMaxWeight);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -1550,7 +1535,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Edit Break Orders PUT API Called");
                 var result = await _orderEngine.UpdateBreakOrders(editOrder, loadMaxPallet, loadMaxWeight);
                 if (result.result == true)
                     return this.Ok(_apiResponse.CreateAPI200Response(result.lstOrderNosCreated));
@@ -1575,8 +1559,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get Transmit Order Details API called");
-                var order = await _orderEngine.GetTransmitOrder(key, loadno, status, scheduleDt, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.GetTransmitOrder(locNo, key, loadno, status, scheduleDt, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -1600,7 +1585,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Order Line PUT API Called");
                 var result = await _orderEngine.UpdateTransmitOrder(editTransmitOrder);
                 if (result.updateTransmitOrder == true && result.emptyInputFields == false && (result.scheduledOrders.Length > 0 || result.addOnOrders.Length > 0))
                 {
@@ -1636,7 +1620,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Send Order Details To Aimbocs");
                 var result = await _orderEngine.SendOrderDetailsToAimbocs(orderNo);
                 if (result)
                     return this.Ok(_apiResponse.CreateAPI200Response());
@@ -1697,7 +1680,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get Schedule LTL Order Details API called");
                 var order = await _orderEngine.GetScheduleLTLOrders(filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -1722,7 +1704,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Update Schedule LTL Date API Called");
                 var result = await _orderEngine.UpdateScheduleLTLDt(ScheduleLTLOrderDetails);
                 if (result == true)
                     return this.Ok(_apiResponse.CreateAPI200Response());
@@ -1748,7 +1729,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get Build Load Details API called");
                 var order = await _orderEngine.GetOrderListForBuldLoad(orderNo, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -1774,7 +1754,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get Build Load Mode Details API called");
                 var order = await _orderEngine.GetBuilLoadModes();
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -1800,7 +1779,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Update Build Load API Called");
                 var result = await _orderEngine.SaveBuildLoadDetails(buildLoadDetails, loadNo);
                 if (result.Message == "Success")
                     return this.Ok(_apiResponse.CreateAPI200Response("Load(" + result.LoadNo + ") saved successfully"));
@@ -1826,8 +1804,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get Build Load History Details API called");
-                var order = await _orderEngine.GetBuldLoadHistoryDetails(orderNo, loadNo, fromDt, toDt, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.GetBuldLoadHistoryDetails(locNo, orderNo, loadNo, fromDt, toDt, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -1851,7 +1830,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get Build Load History Details View API called");
                 var order = await _orderEngine.GetBuldLoadHistoryDetailsList(loadNo, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -1880,7 +1858,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get All Loads Based on order Number");
                 var loadLst = await _orderEngine.GetLoadByOrderNo(orderNo, pageSize, pageNumber);
                 if (loadLst != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(loadLst));
@@ -1905,7 +1882,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Delete open order API Called");
                 var result = await _orderEngine.DeleteOpenOrder(orderNo);
                 if (result == true)
                     return this.Ok(_apiResponse.CreateAPI200Response());
@@ -1936,7 +1912,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         //        //if (order != null)
         //        //    return this.Ok(_apiResponse.CreateAPI200Response(order));
         //        //else
-        //        //    return this.NotFound(_apiResponse.CreateAPI404Response());
+        //        //    return this.NotFound(_apiResponsse.CreateAPI404Response());
         //    }
         //    catch (Exception ex)
         //    {
@@ -1957,7 +1933,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Send Orders for Pricing");
                 var result = await _orderEngine.SendOrdersforPricing(orderNo);
                 if (result)
                     return this.Ok(_apiResponse.CreateAPI200Response());
@@ -1997,7 +1972,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
                 _logger.LogError(ex.Message);
                 return this.Ok(_apiResponse.CreateAPI400Response(ex.Message));
             }
-            
+
         }
         /// <summary>
         /// Create Credit/ Debit Memo
@@ -2011,7 +1986,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Create Credit / Debit Memo API Search");
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                altHeaderViewModel.LocNo = locNo;
                 var order = await _orderEngine.SaveCreditMemo(altHeaderViewModel);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
@@ -2036,7 +2013,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Order Line for Credit Memo Save API called");
                 var tokenString = Request.Headers["Authorization"].Count > 0 ? Request.Headers["Authorization"][0] : null;
                 if (string.IsNullOrWhiteSpace(tokenString))
                     return this.NotFound(_apiResponse.CreateAPI404Response(Constants.MESSAGE_USERTOKENNOTFOUND));
@@ -2065,11 +2041,10 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Update Credit / Debit Memo API Search");
                 var order = await _orderEngine.UpdateCreditMemo(altHeaderViewModel);
                 if (order.result)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
-                else if(!string.IsNullOrEmpty(order.strError))
+                else if (!string.IsNullOrEmpty(order.strError))
                     return this.Ok(_apiResponse.CreateAPI400Response(order.strError));
                 else
                     return this.NotFound(_apiResponse.CreateAPI404Response());
@@ -2092,7 +2067,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Update Order Line for Credit Memo Save API called");
                 var tokenString = Request.Headers["Authorization"].Count > 0 ? Request.Headers["Authorization"][0] : null;
                 if (string.IsNullOrWhiteSpace(tokenString))
                     return this.NotFound(_apiResponse.CreateAPI404Response(Constants.MESSAGE_USERTOKENNOTFOUND));
@@ -2121,7 +2095,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get all orders by load no");
                 var result = await _orderEngine.GetOrdersByLoadNO(loadNo);
                 if (result.orders != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(result.orders));
@@ -2149,8 +2122,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Validate the orders");
-                var result = await _orderEngine.ValidateOrders(orderNo);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var result = await _orderEngine.ValidateOrders(orderNo, locNo);
                 if (string.IsNullOrEmpty(result))
                     return this.Ok(_apiResponse.CreateAPI200Response());
                 else
@@ -2175,8 +2149,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Preview the build load");
-                var result = await _orderEngine.BuilLoadPreview(orders, loadNo, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var result = await _orderEngine.BuilLoadPreview(locNo, orders, loadNo, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (result.buildLoad != null && string.IsNullOrEmpty(result.errorMsg))
                     return this.Ok(_apiResponse.CreateAPI200Response(result.buildLoad));
                 else if (result.buildLoad == null && !string.IsNullOrEmpty(result.errorMsg))
@@ -2202,7 +2177,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get Credit Memo Reasons API Called");
                 var reasonsList = await _orderEngine.GetCreditMemoReasons();
                 if (reasonsList != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(reasonsList));
@@ -2227,7 +2201,6 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get Credit Memo Parts API Called");
                 var reasonsList = await _orderEngine.GetCreditMemoParts(creditMemoCd, partNo);
                 if (reasonsList != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(reasonsList));
@@ -2253,8 +2226,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get part qty info API Called");
-                var reasons = await _orderEngine.GetPartQtyInfo(partNo);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var reasons = await _orderEngine.GetPartQtyInfo(partNo, locNo);
                 if (reasons != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(reasons));
                 else
@@ -2286,8 +2260,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Get ClosedOrderPartCreditMemo API called");
-                var order = await _orderEngine.GetClosedOrderPartCreditMemo(shipToNo, orderNo, partNo, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var order = await _orderEngine.GetClosedOrderPartCreditMemo(locNo, shipToNo, orderNo, partNo, filters, pageSize, pageNumber, sortOrder, sortColumn);
                 if (order != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(order));
                 else
@@ -2312,10 +2287,11 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Cust Order API Searche By Cust PO Called ");
                 if (custpo.Length >= 3)
                 {
-                    var order = await _orderEngine.SearchByCustPo(custpo, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
+                    var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                    int locNo = Convert.ToInt32(routeValue);
+                    var order = await _orderEngine.SearchByCustPo(locNo, custpo, filters, status, pageSize, pageNumber, sortOrder, sortColumn);
                     if (order != null)
                         return this.Ok(_apiResponse.CreateAPI200Response(order));
                     else
@@ -2330,9 +2306,87 @@ namespace Lkq.Api.PGWTruckload.Controllers
                 return this.BadRequest();
             }
         }
-
-
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="orderNo"></param>
+        /// <param name="invtUpdateInd"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("RestoreOrder/{orderNo}/{invtUpdateInd}")]
+        [ClaimAuthorise(ResourceName.RestoreOrders, ResourceAtrribute.OrderStatusCd, ResourceType.Create)]
+        public async Task<IActionResult> RestoreOrder(string orderNo, string invtUpdateInd)
+        {
+            try
+            {
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var result = await _orderEngine.RestoreDeletedOrder(orderNo, invtUpdateInd, locNo);
+                if (result.Item1 == true)
+                    return this.Ok(_apiResponse.CreateAPI200Response(result.Item2));
+                else if (result.Item1 == false)
+                    return this.Ok(_apiResponse.CreateAPI400Response(result.Item2));
+                else
+                    return this.BadRequest(_apiResponse.CreateAPI404Response());
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex.Message);
+                return this.Ok(_apiResponse.CreateAPI400Response(ex.Message));
+            }
+        }
+        /// <summary>
+        /// Get the list of all OEM (HT / MOPAR parts)
+        /// </summary>
+        /// <param name="partNo"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("GetOemParts/{partNo}")]
+        [ProducesResponseType(typeof(OrderHistorySummary), 200)] // ok
+        [ClaimAuthorise(ResourceName.ClosedOrders, ResourceAtrribute.Null, ResourceType.View)]
+        public async Task<ActionResult<VwOemParts>> GetOemParts(string partNo)
+        {
+            try
+            {
+                partNo = partNo.Replace("$2F", "/");
+                var order = await _orderEngine.GetOemParts(partNo);
+                if (order != null)
+                    return this.Ok(_apiResponse.CreateAPI200Response(order));
+                else
+                    return this.NotFound(_apiResponse.CreateAPI404Response());
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex.Message);
+                return this.BadRequest(_apiResponse.CreateAPI400Response(ex.Message));
+            }
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="partNo"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("HeavyTruckParts/{partNo}")]
+        [ProducesResponseType(typeof(PartMasterResultSetViewModel), 200)] // ok
+        [ClaimAuthorise(ResourceName.OpenOrders, ResourceAtrribute.Null, ResourceType.View)]
+        public async Task<ActionResult<PartMasterResultSetViewModel>> GetHeavyTruckParts(string partNo)
+        {
+            try
+            {
+                partNo = partNo.Replace("$2F", "/");
+                var parts = await _orderEngine.GetHeavyTruckParts(partNo);
+                if (parts != null)
+                    return this.Ok(_apiResponse.CreateAPI200Response(parts));
+                else
+                    return this.NotFound(_apiResponse.CreateAPI404Response());
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex.Message);
+                return this.BadRequest(_apiResponse.CreateAPI400Response(ex.Message));
+            }
+        }
     }
 }
 

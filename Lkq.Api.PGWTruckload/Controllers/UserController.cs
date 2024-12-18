@@ -8,6 +8,7 @@ using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Asp.Versioning;
 
 namespace Lkq.Api.PGWTruckload.Controllers
 {
@@ -16,7 +17,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
     /// </summary>
     [ApiController]
     [ApiVersion("1")]
-    [Route("/v1/[controller]")]
+    [Route("/v1/{LocNo}/[controller]")]
     [Produces("application/json")]
     [Consumes("application/json")]
     [ProducesResponseType(typeof(PgwTruckloadApiResponse), 401)]

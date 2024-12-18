@@ -58,5 +58,9 @@ namespace Lkq.Models.PGWTruckload
         /// Record updated date
         /// </summary>
         public DateTime? UpdateDate { get; set; }
+        /// <summary>
+        /// Default Loc No
+        /// </summary>
+        public int? DefaultLocNo { get; set; }   
     }
 }

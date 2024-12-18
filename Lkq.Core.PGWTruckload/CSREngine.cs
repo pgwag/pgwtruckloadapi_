@@ -54,7 +54,7 @@ namespace Lkq.Core.PGWTruckload
             this._convertDate = convertDate;
         }
 
-        public async Task<string> CreateOrder(dynamic file, string custEmail)
+        public async Task<string> CreateOrder(dynamic file, string custEmail, int locNo)
         {
 
             lstOrderCmnt = new List<TlCustOrderCmnt>();
@@ -80,6 +80,7 @@ namespace Lkq.Core.PGWTruckload
                         if (string.IsNullOrEmpty(objReader.Result.ToString()))
                             continue;
                         var customerId = objReader.Result.ToString().Split(',')[0];
+                        locNo = objReader.Result.ToString().Split(',').Count() > 2 ? Convert.ToInt32(objReader.Result.ToString().Split(',')[2]) : locNo;
                         long custId;
                         var validInt = long.TryParse(customerId, out custId);
                         if (!validInt)
@@ -108,7 +109,7 @@ namespace Lkq.Core.PGWTruckload
                             order.ShipToStateCd = shipTO.StateCd;
                             order.BillToNo = Convert.ToInt32(shipTO.BillToNo);
                             order.OldBillToNo = shipTO.CustomerType;
-                            order.LocNo = Constants.LocNo;
+                            order.LocNo = locNo;
                             order.OrderTypeCd = shipTO.OrderTypeCd;
                             order.LeadTimeDays = (byte)shipTO.LeadTmCd;
                             order.OrderSourceCd = Constants.CSR_ORDER_SOURCE;
@@ -290,7 +291,7 @@ namespace Lkq.Core.PGWTruckload
                                 TLInvt partInventory = new TLInvt();
                                 if (!lstPartInvetory.Where(x => x.PartUidNo == _partUidNo).Any())
                                 {
-                                    partInventory = _orderRepository.GetPartInventoryByPartUidNo(_partUidNo).Result.FirstOrDefault();
+                                    partInventory = _orderRepository.GetPartInventoryByPartUidNo(_partUidNo, locNo).Result.FirstOrDefault();
                                 }
                                 else
                                 {
@@ -861,7 +862,7 @@ namespace Lkq.Core.PGWTruckload
             }
             return (Constants.MESSAGE_ERROR, false);
         }
-        public async Task<(string resultMsg, bool result)> CreateBuildLoadData(dynamic file)
+        public async Task<(string resultMsg, bool result)> CreateBuildLoadData(dynamic file, int locNo)
         {
             try
             {
@@ -908,7 +909,7 @@ namespace Lkq.Core.PGWTruckload
                     bool insertResult = await _orderRepository.SaveTlBuildLoadTemp(orderList);
                     if (insertResult)
                     {
-                        await CallBuildLoadProc(userId);
+                        await CallBuildLoadProc(userId, locNo);
                         return ("Build Load Process started. You will receive mail once Build Load is completed", true);
                     }
                     else
@@ -931,13 +932,18 @@ namespace Lkq.Core.PGWTruckload
                 return (ex.Message, false);
             }
         }
-        public async Task<bool> CallBuildLoadProc(string userID)
+        public async Task<bool> CallBuildLoadProc(string userID, int locNo)
         {
             var parameters = new[] {
                 new OracleParameter("in_user_id", OracleDbType.Varchar2)
                 {
                   Direction = ParameterDirection.Input,
                   Value = userID
+                },
+                new OracleParameter("in_loc_no", OracleDbType.Varchar2)
+                {
+                  Direction = ParameterDirection.Input,
+                  Value = locNo
                 }
             };
 

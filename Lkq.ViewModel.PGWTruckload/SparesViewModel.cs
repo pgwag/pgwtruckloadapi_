@@ -27,5 +27,8 @@ namespace Lkq.ViewModel.PGWTruckload
 
         [System.Text.Json.Serialization.JsonIgnore(Condition = JsonIgnoreCondition.Never)]
         public bool? InvoiceByPO { get; set; }
+
+        private string _customerCategory;       
+        public string CustomerCategory { get { return _customerCategory?.ToUpper(); } set { _customerCategory = value?.ToUpper(); } }
     }
 }

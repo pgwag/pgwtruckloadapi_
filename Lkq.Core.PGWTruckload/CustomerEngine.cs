@@ -8,6 +8,7 @@ using Lkq.Utilities.PGWTruckload;
 using Lkq.Utilities.PGWTruckload.Interface;
 using Lkq.Utilities.PGWTruckload.Paging;
 using Lkq.ViewModel.PGWTruckload;
+using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
 using Microsoft.Extensions.Logging;
 using Oracle.ManagedDataAccess.Client;
 using System;
@@ -303,8 +304,8 @@ namespace Lkq.Core.PGWTruckload
             var customer = await _customerRepository.GetCustomerById(customerId);
             var shiptoCustomer = await _customerRepository.GetShipToCustomer(customerId);
             if (onlyActive == true)
-            { 
-                customer =  customer?.ActiveInd == Constants.ACTIVE_IND_Y? customer : null;
+            {
+                customer = customer?.ActiveInd == Constants.ACTIVE_IND_Y ? customer : null;
                 shiptoCustomer = shiptoCustomer?.ActiveInd == Constants.ACTIVE_IND_Y ? shiptoCustomer : null;
             }
             var lstSaleResponsibilityCodes = await _customerRepository.GetParamsByParamName(Constants.VALID_PARMS_SALESRESPONSIBILITYCODE);
@@ -391,13 +392,13 @@ namespace Lkq.Core.PGWTruckload
         /// <param name="sortOrder"></param>
         /// <param name="sortColumn"></param>
         /// <returns></returns>
-        public async Task<CustomerSummary> GetCustomerSummaryByKeyword(string keyword, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn, CustomerSummaryItem filters,  bool onlyActive)
+        public async Task<CustomerSummary> GetCustomerSummaryByKeyword(string keyword, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn, CustomerSummaryItem filters, bool onlyActive)
         {
-            
+
             CustomerSummary objSummary = new CustomerSummary();
             List<CustomerSummaryItem> lstCustomerSummary = new List<CustomerSummaryItem>();
             var customers = await _customerRepository.GetCustomersByKeyword(keyword);
-            
+
             var shipToCustomers = await _customerRepository.GetCustomersShiptoListAsync(keyword);
             if (onlyActive == true)
             {
@@ -407,11 +408,11 @@ namespace Lkq.Core.PGWTruckload
             var custIds = customers.Select(x => x.CustNo);
             var shipToIds = shipToCustomers.Select(x => x.ShipToNo);
             var lstSaleResponsibilityCodes = await _customerRepository.GetParamsByParamName(Constants.VALID_PARMS_SALESRESPONSIBILITYCODE);
-            
+
             var lstOrders = await _customerRepository.GetOrdersByShipToNo(shipToIds.ToList());
-            
+
             var lstClosedOrders = await _orderRepository.GetClosedOrdersByShipToNos(shipToIds.ToList());
-            
+
             var customerSummaryItems = customers.GroupJoin(lstOrders, Cust => Cust.CustNo, Order => Order.CustNo, (Cust, Order) =>
             new
             {
@@ -463,7 +464,7 @@ namespace Lkq.Core.PGWTruckload
                                                  .Where(x => (x.SICCode != null && filters.SICCode != null && x.SICCode.ToUpper().Contains(filters.SICCode.ToUpper())) || filters.SICCode == null)
                                                  .ToList();
 
-            
+
             var orderByProperty = typeof(CustomerSummaryItem).GetProperty(sortColumn);
             var pagedData = PagedList<CustomerSummaryItem>.ToPagedList(lstCustomerSummary, pageNumber,
                 pageSize, sortOrder, x => orderByProperty.GetValue(x));
@@ -478,7 +479,7 @@ namespace Lkq.Core.PGWTruckload
                 TotalPages = pagedData.TotalPages
             };
             objSummary.customerList = pagedData;
-            objSummary.pagingMetaData = pagingMetadata;       
+            objSummary.pagingMetaData = pagingMetadata;
             return objSummary;
         }
         /// <summary>
@@ -540,6 +541,7 @@ namespace Lkq.Core.PGWTruckload
                 objCustomerViewModel.MaxPalletsQty = shipModel.MaxPalletQty;
                 objCustomerViewModel.MaxWeight = shipModel.MaxWgtQty;
                 objCustomerViewModel.LeadTmCd = shipModel.LeadTmCd;
+                objCustomerViewModel.CustomerCategory = shipModel.CustomerCategory;
                 objCustomerViewModel.InvoiceByPO = shipModel.InvoiceByPoInd == null ? null : shipModel.InvoiceByPoInd == "Y" ? true : false;
                 if (shipModel.LeadTmCd != null)
                     objCustomerViewModel.LeadTmName = leadTimes.Where(x => x.ParmCd == shipModel.LeadTmCd.ToString())?.FirstOrDefault()?.ParmDesc;
@@ -650,6 +652,7 @@ namespace Lkq.Core.PGWTruckload
             {
                 custDetails.AddressType = exportInfo?.AddressType;
                 custDetails = _mapper.Map<CustomerProfileViewModel>(exportInfo);
+                custDetails.PrimaryLocNo = shipToCustomerProfile.PrimaryLocNo;
             }
 
             if (masterCustDetails != null && masterCustDetails.ArNo != null)
@@ -718,7 +721,7 @@ namespace Lkq.Core.PGWTruckload
         {
             CustomerSummary objSummary = new CustomerSummary();
             List<CustomerSummaryItem> lstCustomerSummary = new List<CustomerSummaryItem>();
-            var shipToCustomers = await _customerRepository.GetShipToCustomer(masterCustomerId, shipTOcustomerId);            
+            var shipToCustomers = await _customerRepository.GetShipToCustomer(masterCustomerId, shipTOcustomerId);
             var generalCustomer = await _customerRepository.GetGeneralCustomerByMasterCustomerId(masterCustomerId, shipTOcustomerId);
             var shipToIds = shipToCustomers.Select(x => x.ShipToNo);
             var lstOrders = await _customerRepository.GetOrdersByShipToNo(shipToIds.ToList());
@@ -812,7 +815,7 @@ namespace Lkq.Core.PGWTruckload
             CustomerSummary objSummary = new CustomerSummary();
             List<CustomerSummaryItem> lstCustomerSummary = new List<CustomerSummaryItem>();
             var shipToCustomers = await _customerRepository.GetShipToCustomer(masterCustomerId, keyword.ToUpper());
-            var lstSaleResponsibilityCodes = await _customerRepository.GetParamsByParamName(Constants.VALID_PARMS_SALESRESPONSIBILITYCODE);            
+            var lstSaleResponsibilityCodes = await _customerRepository.GetParamsByParamName(Constants.VALID_PARMS_SALESRESPONSIBILITYCODE);
             var generalCustomer = await _customerRepository.GetGeneralCustomerByMasterCustomerId(masterCustomerId, keyword);
             var shipToIds = shipToCustomers.Select(x => x.ShipToNo);
             var lstOrders = await _customerRepository.GetOrdersByShipToNo(shipToIds.ToList());
@@ -1057,7 +1060,7 @@ namespace Lkq.Core.PGWTruckload
         {
             List<ContainerTypeViewModel> containerTypes = new List<ContainerTypeViewModel>();
             var containerTypesList = await _customerRepository.GetParamsByParamName(Constants.VALID_PARMS_TLCONTAINERTYPE);
-            var containerTypeViewModels = containerTypesList.Where(o =>  o.ParmDesc != null).Distinct();
+            var containerTypeViewModels = containerTypesList.Where(o => o.ParmDesc != null).Distinct();
             if (containerTypeViewModels != null && containerTypeViewModels.Count() > 0)
             {
                 containerTypes = containerTypeViewModels.Select(x => new ContainerTypeViewModel()
@@ -1137,11 +1140,14 @@ namespace Lkq.Core.PGWTruckload
                         if (result.SalesRespCd == Constants.SIC_CANADA_BRANCH || result.SalesRespCd == Constants.SIC_CANADA_FACTORY_BUYER || result.SalesRespCd == Constants.SIC_PPG_CANADA)//Canadian 
                         {
                             result.ProvinceCd = oCusttDetails.StateCd;
-                            result.Addr3 = result.CityNm + "/" + result.ProvinceCd + "/" + result.ZipCd;
+                            //NILA - ADDR3 ISSUE
+                            // result.Addr3 = result.CityNm + "/" + result.ProvinceCd + "/" + result.ZipCd;
+                            result.Addr3 = result.Addr3Text1 + "/" + result.Addr3Text2 + "/" + result.Addr3Text3;
                         }
                         if (result.SalesRespCd == Constants.SIC_EXPORT)//Export
                         {
-                            result.Addr3 = result.CityNm + "/" + result.CountryNm + "/" + result.ZipCd;
+                            // result.Addr3 = result.CityNm + "/" + result.CountryNm + "/" + result.ZipCd;
+                            result.Addr3 = result.Addr3Text1 + "/" + result.Addr3Text2 + "/" + result.Addr3Text3;
                         }
                         var parameters = new OracleParameter("result", OracleDbType.Decimal, null, System.Data.ParameterDirection.Output);
                         result.PriceNo = Convert.ToInt32(await _orderRepository.GetPriceNextSequenceValue(parameters));
@@ -1780,7 +1786,7 @@ namespace Lkq.Core.PGWTruckload
                 zipCode = zipCode.Substring(0, 5); // Takes the first 5 digits , if it is with US.
             }
             var zipStates = await _customerRepository.GetZipcodeByID(zipCode);
-            
+
             if (zipStates != null && zipStates.Count() > 0)
             {
                 var states = await _customerRepository.GetStates(zipStates.Select(x => x.StateCd).ToList());
@@ -1827,11 +1833,21 @@ namespace Lkq.Core.PGWTruckload
                 if (result.SalesRespCd == Constants.SIC_CANADA_BRANCH || result.SalesRespCd == Constants.SIC_CANADA_FACTORY_BUYER || result.SalesRespCd == Constants.SIC_PPG_CANADA)//Canadian 
                 {
                     result.ProvinceCd = customerDetails.StateCd;
-                    result.Addr3 = result.CityNm + "/" + result.ProvinceCd + "/" + result.ZipCd;
+                    // result.Addr3 = result.CityNm + "/" + result.ProvinceCd + "/" + result.ZipCd;
+                    result.Addr3 = result.Addr3Text1 + "/" + result.Addr3Text2 + "/" + result.Addr3Text3;
                 }
                 if (result.SalesRespCd == Constants.SIC_EXPORT)//Export
                 {
-                    result.Addr3 = result.CityNm + "/" + result.CountryNm + "/" + result.ZipCd;
+                    result.Addr3 = result.Addr3Text1 + "/" + result.Addr3Text2 + "/" + result.Addr3Text3;
+                    //if (customerDetails.CountryCd == "US")
+                    //{
+                    //    //NILA -- ADDR3 ISSUE
+                    //    // result.Addr3 = result.CityNm + "/" + result.CountryCd + "/" + result.ZipCd;
+
+                    //}
+                    //else
+                    //    result.Addr3 = result.CityNm + "/" + result.CountryNm + "/" + result.ZipCd;
+
                 }
                 result.ArNo = customerDetails.customerProfile.ArNo;
                 result.CsrInits = customerDetails.customerProfile.CsrInits;
@@ -1896,7 +1912,7 @@ namespace Lkq.Core.PGWTruckload
                 bool Isvalidated = await ValidateShiptoCustomer(oCusttDetails);
                 if (Isvalidated)
                 {
-                    if ((oCusttDetails.SalesPersonCd != 7 && oCusttDetails.SalesPersonCd != 2) ||              //  7	EXPORT,  2- CANADA BRANCH
+                    if ((oCusttDetails.salesRespCd != 7 && oCusttDetails.salesRespCd != 2) ||              //  7	EXPORT,  2- CANADA BRANCH
                         (oCusttDetails.Addr3Text1 != null && oCusttDetails.Addr3Text2 != null && oCusttDetails.Addr3Text3 != null))
                     {
                         var result = _mapper.Map<TlCustomerShipto>(oCusttDetails);
@@ -1906,6 +1922,11 @@ namespace Lkq.Core.PGWTruckload
                         result.FaxPhoneNo = oCusttDetails.FaxPhoneNo;
                         result.UserId = _userId;
                         result.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                        //NILA - TL-WMS CUSTOMER CHANGES - 18 JUN 2024
+                        result.CustomerCategory = oCusttDetails.CustomerCategory;
+                        result.PrimaryLocNo = oCusttDetails.PrimaryLocNo;
+                        result.SentToWMSInd = Constants.COMMON_NO;
+                        result.LastTransactionCd = Constants.WMS_ADD_TRANSACTION_CD;
                         if (result.salesRespCd == Constants.SIC_CANADA_BRANCH || result.salesRespCd == Constants.SIC_CANADA_FACTORY_BUYER || result.salesRespCd == Constants.SIC_PPG_CANADA)//Canadian 
                         {
                             result.ProvinceCd = oCusttDetails.StateCd;
@@ -1984,6 +2005,14 @@ namespace Lkq.Core.PGWTruckload
                 var result = await _customerRepository.GetShipToCustomersById(oCusttDetails.ShipToNo);
                 oCusttDetails.CustNo = result.CustNo;
                 oCusttDetails.SentToOracleInd = result.SentToOracleInd;
+                oCusttDetails.LastTransactionCd = result.LastTransactionCd;
+                oCusttDetails.SentToWMSInd = result.SentToWMSInd;
+                // check LAST_TRANSASACTION_CD VALUE HERE BEFORE MAPPING - NILA - TL- WMS CHANGES 18 JUN 2024
+                if (oCusttDetails.LastTransactionCd == Constants.WMS_ADD_TRANSACTION_CD && oCusttDetails.SentToWMSInd == Constants.COMMON_NO)
+                    oCusttDetails.LastTransactionCd = Constants.WMS_ADD_TRANSACTION_CD;
+                else
+                    oCusttDetails.LastTransactionCd = Constants.WMS_UPDATE_TRANSACTION_CD;
+
                 _mapper.Map(oCusttDetails, result);
                 result.FaxPhoneNo = oCusttDetails.FaxPhoneNo;
                 result.ArgGeoArea = oCusttDetails.customerProfile.ArgGeoArea;
@@ -2010,15 +2039,15 @@ namespace Lkq.Core.PGWTruckload
                 result.UpdateUserIdNo = _userId;
                 result.UpdateDt = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
                 //check if state_cd is always 2 chars, UI is sending the wrong state_Cd at times
-               /* if(oCusttDetails.StateCd.Length > 2)
-                {
-                      var stateDetails = await _customerRepository.GetStateCdByName(oCusttDetails.StateCd);
-                    if (stateDetails.Any())
-                        oCusttDetails.StateCd = stateDetails.FirstOrDefault().StateCode;
-                    else
-                        oCusttDetails.StateCd = "XX";
-                    
-                }*/
+                /* if(oCusttDetails.StateCd.Length > 2)
+                 {
+                       var stateDetails = await _customerRepository.GetStateCdByName(oCusttDetails.StateCd);
+                     if (stateDetails.Any())
+                         oCusttDetails.StateCd = stateDetails.FirstOrDefault().StateCode;
+                     else
+                         oCusttDetails.StateCd = "XX";
+
+                 }*/
                 if (result.salesRespCd == Constants.SIC_CANADA_BRANCH || result.salesRespCd == Constants.SIC_CANADA_FACTORY_BUYER || result.salesRespCd == Constants.SIC_PPG_CANADA)//Canadian 
                 {
                     result.ProvinceCd = oCusttDetails.StateCd;
@@ -2028,8 +2057,11 @@ namespace Lkq.Core.PGWTruckload
                 {
                     result.Addr3 = result.CityNm + "/" + result.CountryNm + "/" + result.ZipCd;
                 }
-                
+
                 result.DiscountPer = oCusttDetails.DiscountPer;
+                //NILA - TL -WMS CUSTOMER CHANGES - 18 JUN 2024
+                result.SentToWMSInd = Constants.COMMON_NO;
+                result.CustomerCategory = oCusttDetails.CustomerCategory;
 
                 var response = await _customerRepository.UpdateShipToCustomer(result);
                 if (response)
@@ -2304,6 +2336,102 @@ namespace Lkq.Core.PGWTruckload
                 return ret;
             }
             return null;
+        }
+        public async Task<List<ValidParm>> GetValidParmValues(string keyword, string searchParameter)
+        {
+            var valiParmLst = await _customerRepository.GetValidParmValues(keyword, searchParameter);
+            return valiParmLst == null ? null : valiParmLst.ToList();
+        }
+        public async Task<CustomerComments> GetCustomerComments(long shipToNo)
+        {
+            var customerComments = await _customerRepository.GetCustomerComments(shipToNo);
+            TlCustomerComments comments = customerComments?.FirstOrDefault();
+            CustomerComments result = new CustomerComments();
+            return _mapper.Map(comments, result);
+        }
+        public async Task<bool> SaveCustomerComments(CustomerComments custComments)
+        {
+            TlCustomerComments tlComments = new TlCustomerComments();
+            DateTime easterDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+
+            Func<string?, string> IsNull = d => d == null ? "" : d;
+            if (custComments != null)
+            {
+
+                CustomerComments existingComments = await GetCustomerComments(custComments.ShipToNo);
+                if (existingComments == null)
+                {
+                    _mapper.Map(custComments, tlComments);
+                    tlComments.ActiveInd = Constants.ACTIVE_IND_Y;
+                    tlComments.InsertDt = easterDate;
+                    tlComments.UserID = _userId;
+                    tlComments.SentToWMSInd = Constants.COMMON_NO;
+                    tlComments.LastTransactionCd = Constants.WMS_ADD_TRANSACTION_CD;
+                    if (!string.IsNullOrEmpty(tlComments.ShipInstr))
+                    {
+                        tlComments.LastShipInstrDt = easterDate;
+                        tlComments.LastShipUser = _userId;
+                    }
+                    if (!string.IsNullOrEmpty(tlComments.CarrierInstr))
+                    {
+                        tlComments.LastCarrierInstrDt = easterDate;
+                        tlComments.LastCarrierUser = _userId;
+                    }
+                    if (!string.IsNullOrEmpty(tlComments.LoadInstr))
+                    {
+                        tlComments.LastLoadInstrDt = easterDate;
+                        tlComments.LastLoadUser = _userId;
+                    }
+                    if (!string.IsNullOrEmpty(tlComments.PackInstr))
+                    {
+                        tlComments.LastPackInstrDt = easterDate;
+                        tlComments.LastPackUser = _userId;
+                    }
+                    return await _customerRepository.SaveCustomerComments(tlComments);
+
+                }
+                else
+                {
+                    _mapper.Map(existingComments, tlComments);
+                    tlComments.LastUpdateDt = easterDate;
+                    tlComments.LastUpdateUserId = _userId;
+                    tlComments.SentToWMSInd = Constants.COMMON_NO;
+                    tlComments.ActiveInd = Constants.ACTIVE_IND_Y;
+                    tlComments.ShipInstr = custComments.ShipInstr;
+                    tlComments.CarrierInstr = custComments.CarrierInstr;
+                    tlComments.PackInstr = custComments.PackInstr;
+                    tlComments.LoadInstr = custComments.LoadInstr;
+
+                    if (existingComments.SentToWMSInd == Constants.COMMON_NO && existingComments.LastTransactionCd == Constants.WMS_ADD_TRANSACTION_CD)
+                        tlComments.LastTransactionCd = Constants.WMS_ADD_TRANSACTION_CD;
+                    else
+                        tlComments.LastTransactionCd = Constants.WMS_UPDATE_TRANSACTION_CD;
+
+                    if (IsNull(existingComments.ShipInstr) != IsNull(custComments.ShipInstr))
+                    {
+                        tlComments.LastShipInstrDt = easterDate;
+                        tlComments.LastShipUser = _userId;
+                    }
+                    if (IsNull(existingComments.CarrierInstr) != IsNull(custComments.CarrierInstr))
+                    {
+                        tlComments.LastCarrierInstrDt = easterDate;
+                        tlComments.LastCarrierUser = _userId;
+                    }
+                    if (IsNull(existingComments.LoadInstr) != IsNull(custComments.LoadInstr))
+                    {
+                        tlComments.LastLoadInstrDt = easterDate;
+                        tlComments.LastLoadUser = _userId;
+                    }
+                    if (IsNull(existingComments.PackInstr) != IsNull(custComments.PackInstr))
+                    {
+                        tlComments.LastPackInstrDt = easterDate;
+                        tlComments.LastPackUser = _userId;
+                    }
+                    return await _customerRepository.UpdateCustomerComments(tlComments);
+                }
+            }
+            return false;
+
         }
     }
 }

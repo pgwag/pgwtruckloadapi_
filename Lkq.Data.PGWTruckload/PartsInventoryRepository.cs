@@ -1,7 +1,9 @@
 ﻿using Lkq.Data.PGWTruckload.Interfaces;
 using Lkq.Models.PGWTruckload;
+using Oracle.ManagedDataAccess.Client;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -27,9 +29,9 @@ namespace Lkq.Data.PGWTruckload
             return await _unitOfWork.Repository<TlCustOrderPart>().FindAllAsync( x=>  partUIDs.Contains(x.PartUidNo.GetValueOrDefault()) );
         }
 
-        public async Task<IEnumerable<TlInvtAudit>> GetInventoryLedger(int partID, DateTime startDate, DateTime endDate)
+        public async Task<IEnumerable<TlInvtAudit>> GetInventoryLedger(string locNo,int partID, DateTime startDate, DateTime endDate)
         {
-            return await _unitOfWork.Repository<TlInvtAudit>().FindAllAsync(x => x.PartUid == partID && x.InsertDt >= startDate.AddHours(24) && x.InsertDt <= endDate.AddHours(24));
+            return await _unitOfWork.Repository<TlInvtAudit>().FindAllAsync(x => x.PartUid == partID && Convert.ToString(x.LocNo) == locNo && x.InsertDt >= startDate.AddHours(24) && x.InsertDt <= endDate.AddHours(24));
         }
 
         public async Task<IEnumerable<TLInvt>> GetOnHandDataTable(List<int> partUIDs)
@@ -51,9 +53,14 @@ namespace Lkq.Data.PGWTruckload
         {
             return await _unitOfWork.Repository<TlPrice>().FindAllAsync(x => partUIDs.Contains(x.PartUidNo));
         }
-        public async Task<IEnumerable<VwPartInventory>> GetPartInventorySummary(string PartNumberkeyword)
+        public async Task<IEnumerable<VwPartInventory>> GetPartInventorySummary(string PartNumberkeyword, string locNo)
         {
-            return await _unitOfWork.Repository<VwPartInventory>().FindAllAsync(x => x.PartNumber.Replace(" ", "").ToUpper().Trim().Contains(PartNumberkeyword.Replace(" ", "").ToUpper().Trim()));
+            return await _unitOfWork.Repository<VwPartInventory>().FindAllAsync(x => x.PartNumber.Replace(" ", "").ToUpper().Trim().Contains(PartNumberkeyword.Replace(" ", "").ToUpper().Trim()) && x.LocNo == locNo);
         }
+        public async Task<IEnumerable<VwOemPartInventory>> GetOemPartInventory(string PartNumberkeyword, string locNo)
+        {
+            return await _unitOfWork.Repository<VwOemPartInventory>().FindAllAsync(x => x.OemPartNumber.Replace(" ", "").ToUpper().Trim().Contains(PartNumberkeyword.Replace(" ", "").ToUpper().Trim()) && x.LocNo==locNo);
+        }
+
     }
 }

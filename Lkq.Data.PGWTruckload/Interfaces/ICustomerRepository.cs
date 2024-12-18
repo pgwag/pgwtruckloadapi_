@@ -113,6 +113,7 @@ namespace Lkq.Data.PGWTruckload.Interfaces
 
         Task<IEnumerable<TlSundryPart>> GetSundryParts(string SundryPart, string Vendor, string DOTNumber);
         Task<IEnumerable<TlVendorPart>> GetVendorParts(string VendorCd);
+        public Task<IEnumerable<ValidParm>> GetValidParmValues(string keyword, string searchParameter);
         Task<IEnumerable<VwTlActiveBranches>> GetActiveBranches();
         Task<IEnumerable<VwTlAreaRegion>> GetAreaRegion();
         Task<IEnumerable<VwTlArea>> GetArea();
@@ -126,6 +127,9 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         Task<IEnumerable<TlCustomerAversion>> GetCustomerAversionDetails(List<long> AversionIds);
         Task <TlAcre>GetARNo(long arNo);
         Task<IEnumerable<TlState>> GetStates(List<string> states);
-      //  Task<IEnumerable<TlState>> GetStateByCode(string stateCd);
+        //  Task<IEnumerable<TlState>> GetStateByCode(string stateCd);
+        Task<IEnumerable<TlCustomerComments>> GetCustomerComments(long shipToNo);
+        Task<bool> SaveCustomerComments(TlCustomerComments comments);
+        Task<bool> UpdateCustomerComments(TlCustomerComments comments);
     }
 }

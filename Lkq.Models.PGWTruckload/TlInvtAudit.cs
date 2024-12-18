@@ -18,5 +18,6 @@ namespace Lkq.Models.PGWTruckload
         public string AdjReason { get; set; }
         public string InsertUid { get; set; }
         public DateTime? InsertDt { get; set; }
+        public int? LocNo { get; set; }
     }
 }

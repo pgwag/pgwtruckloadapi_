@@ -1,12 +1,15 @@
 ﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Server.IIS;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
+using SendGrid.Helpers.Errors.Model;
 using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
 using System.Security.Claims;
+using System.ServiceModel.Channels;
 using System.Threading.Tasks;
 
 namespace Lkq.Api.PGWTruckload.Middleware
@@ -59,6 +62,11 @@ namespace Lkq.Api.PGWTruckload.Middleware
             var identity = await _options.IdentityResolver(username, password, context);
             if (identity == null)
                 throw new Exception("Invalid username or password.");
+            //{
+            //    var res = new { message = "Invalid username or password" };
+            //    context.Items.Add("token", res);
+            //}
+            // 
             //context.Items.Add("token", new { envelope = "Invalid username or password." });
             else
             {

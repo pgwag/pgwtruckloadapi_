@@ -9,5 +9,6 @@ namespace Lkq.ViewModel.PGWTruckload
         public string ProductivityFactor { get { return _productivityFactor?.ToUpper(); } set { _productivityFactor = value?.ToUpper(); } }
         private string _productivityFactor;
         public DateTime? RevisedFactor { get; set; }
+        public int? LocNo { get; set; } 
     }
 }

@@ -8,6 +8,8 @@ namespace Lkq.Models.PGWTruckload
     public partial class ArgPartMaster
     {
         /// <summary>
+        /// 
+        /// </summary>
         public ArgPartMaster()
         {
             //TlPalletQties = new HashSet<TlPalletQty>();

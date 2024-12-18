@@ -40,5 +40,6 @@
         /// </summary>
         public string IsActive { get { return _isActive?.ToUpper(); } set { _isActive = value?.ToUpper(); } }
         private string _isActive;
+        public int? DefaultLocNo { get;set; }
     }
 }

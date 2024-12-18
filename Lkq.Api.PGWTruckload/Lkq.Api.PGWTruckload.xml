@@ -9,7 +9,7 @@
             
             </summary>
         </member>
-        <member name="M:Lkq.Api.PGWTruckload.Controllers.CSRController.#ctor(Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Lkq.Core.PGWTruckload.Interfaces.ICSREngine,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.CustomerController},Lkq.Core.PGWTruckload.Interfaces.IUserEngine)">
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CSRController.#ctor(Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Lkq.Core.PGWTruckload.Interfaces.ICSREngine,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.CustomerController},Lkq.Core.PGWTruckload.Interfaces.IUserEngine,Microsoft.AspNetCore.Http.IHttpContextAccessor)">
             <summary>
             
             </summary>
@@ -379,6 +379,28 @@
             </summary>
             <returns></returns>
         </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.GetValidParmValues(System.String,System.String)">
+            <summary>
+            Get valid parm values 
+            </summary>
+            <param name="keyword"></param>
+            <param name="search"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.GetCustomerComments(System.Int64)">
+            <summary>
+            Get Customer Comments for a Shipto Customer
+            </summary>
+            <param name="shipToNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.CustomerController.SaveCustomerComments(Lkq.ViewModel.PGWTruckload.CustomerComments)">
+            <summary>
+            Insert / Update customer comments for Customers
+            </summary>
+            <param name="param"></param>
+            <returns></returns>
+        </member>
         <member name="T:Lkq.Api.PGWTruckload.Controllers.ExportController">
             <summary>
             BatchProcessOrder
@@ -413,7 +435,7 @@
             <returns></returns>
         </member>
         <!-- Badly formed XML comment ignored for member "T:Lkq.Api.PGWTruckload.Controllers.OrderController" -->
-        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IOrderEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.OrderController},Lkq.Core.PGWTruckload.Interfaces.IUserEngine)">
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IOrderEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.OrderController},Lkq.Core.PGWTruckload.Interfaces.IUserEngine,Microsoft.AspNetCore.Http.IHttpContextAccessor)">
             <summary>
             Get the data for Orders Info Tab 
             </summary>
@@ -955,6 +977,28 @@
             </summary>
             <returns></returns>
         </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.RestoreOrder(System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="orderNo"></param>
+            <param name="invtUpdateInd"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetOemParts(System.String)">
+            <summary>
+            Get the list of all OEM (HT / MOPAR parts)
+            </summary>
+            <param name="partNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.OrderController.GetHeavyTruckParts(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="partNo"></param>
+            <returns></returns>
+        </member>
         <member name="T:Lkq.Api.PGWTruckload.Controllers.OrderIntegrationController">
             <summary>
             BatchProcessOrder
@@ -982,7 +1026,7 @@
             <param name=""></param>
             <returns></returns>
         </member>
-        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IPackersEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.PackersController})">
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IPackersEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.PackersController},Microsoft.AspNetCore.Http.IHttpContextAccessor)">
             <summary>
             Get the data for Packers Settings
             </summary>
@@ -1004,14 +1048,14 @@
         </member>
         <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.SavePackersProductivitySetting(System.Collections.Generic.IEnumerable{Lkq.ViewModel.PGWTruckload.PackersSettingViewModel})">
             <summary>
-            Save the PackersProductivity info
-            </summary>
+            
+            </summary>       
             <param name="packersProductivityInfo"></param>
             <returns></returns>
         </member>
         <member name="M:Lkq.Api.PGWTruckload.Controllers.PackersController.UpdatePackersProjection(System.Collections.Generic.IEnumerable{Lkq.ViewModel.PGWTruckload.PackersProjectionViewModel})">
             <summary>
-            Update the Packers Projection info
+            
             </summary>
             <param name="packersprojectionInfo"></param>
             <returns></returns>
@@ -1021,7 +1065,7 @@
             Inventory Operations
             </summary>
         </member>
-        <member name="M:Lkq.Api.PGWTruckload.Controllers.PartsInventoryController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IPartsInventoryEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.PartsInventoryController})">
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PartsInventoryController.#ctor(Lkq.Core.PGWTruckload.Interfaces.IPartsInventoryEngine,Lkq.Api.PGWTruckload.Model.IPgwTruckloadApiResponse,Microsoft.Extensions.Logging.ILogger{Lkq.Api.PGWTruckload.Controllers.PartsInventoryController},Microsoft.AspNetCore.Http.IHttpContextAccessor)">
             <summary>
             Get the data for PartInventory Info Tab for a PartN
             </summary>
@@ -1029,10 +1073,11 @@
             <param name="apiResponse"></param>
             <param name="logger"></param>
         </member>
-        <member name="M:Lkq.Api.PGWTruckload.Controllers.PartsInventoryController.PartsInventorySummary(System.String,Lkq.ViewModel.PGWTruckload.PartsInventoryViewDetails,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
+        <member name="M:Lkq.Api.PGWTruckload.Controllers.PartsInventoryController.PartsInventorySummary(System.String,System.String,Lkq.ViewModel.PGWTruckload.PartsInventoryViewDetails,System.Int32,System.Int32,Lkq.Utilities.PGWTruckload.Paging.SortingOrderEnum,System.String)">
             <summary>
             Gets the List of Parts Inventory details based on the parts
             </summary>
+            <param name="partType"></param>
             <param name="partName"></param>
             <param name="filters"></param>
             <param name="pageSize"></param>

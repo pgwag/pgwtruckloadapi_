@@ -163,6 +163,13 @@ namespace Lkq.ViewModel.PGWTruckload
         public string? OrderTypeCd { get { return _orderTypeCd?.ToUpper(); } set { _orderTypeCd = value?.ToUpper(); } }
         public bool BillToOnlyInd { get; set; }
 
+        private string _customerCategory;        
+        public string CustomerCategory { get { return _customerCategory?.ToUpper(); } set { _customerCategory = value?.ToUpper(); } }
+
+        public int PrimaryLocNo { get; set; }
+        public string SentToWMSInd { get; set; }
+        public string LastTransactionCd { get; set; }
+
         public CustomerProfileViewModel customerProfile { get; set; }
 
         //public virtual TlCustomer CustNoNavigation { get; set; }

@@ -15,9 +15,9 @@ namespace Lkq.Data.PGWTruckload
             _unitOfWork = unitOfWork; ;
         }
 
-        public async Task<IEnumerable<TlPackersProdsetting>> GetProcutivitySettings()
+        public async Task<IEnumerable<TlPackersProdsetting>> GetProcutivitySettings(int LocNo)
         {
-            return await _unitOfWork.Repository<TlPackersProdsetting>().GetAllAsync();
+            return await _unitOfWork.Repository<TlPackersProdsetting>().FindAllAsync(x=>x.LocNo == LocNo);
         }
 
         public async Task<bool> UpdatePackersSetting(IEnumerable<TlPackersProdsetting> packersSettings)
@@ -65,14 +65,14 @@ namespace Lkq.Data.PGWTruckload
             }
         }
 
-        public async Task<IEnumerable<TlPackersProjection>> GetPackersProjection(DateTime fromscheduleDate, DateTime toscheduleDate)
+        public async Task<IEnumerable<TlPackersProjection>> GetPackersProjection(int locNo,DateTime fromscheduleDate, DateTime toscheduleDate)
         {
-            return await _unitOfWork.Repository<TlPackersProjection>().FindAllAsync(x => x.ProjectionDate >= fromscheduleDate && x.ProjectionDate <= toscheduleDate);
+            return await _unitOfWork.Repository<TlPackersProjection>().FindAllAsync(x => x.ProjectionDate >= fromscheduleDate && x.ProjectionDate <= toscheduleDate && x.LocNo ==locNo);
         }
 
-        public async Task<IEnumerable<TlCustOrder>> GetAssignedPackers(DateTime fromscheduleDate, DateTime toscheduleDate)
+        public async Task<IEnumerable<TlCustOrder>> GetAssignedPackers(int locNo,DateTime fromscheduleDate, DateTime toscheduleDate)
         {
-            return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(x => x.ScheduleDt >= fromscheduleDate && x.ScheduleDt <= toscheduleDate);
+            return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(x => x.ScheduleDt >= fromscheduleDate && x.ScheduleDt <= toscheduleDate && x.LocNo == locNo);
         }
 
         public async Task<bool> UpdatePackersProjection(IEnumerable<TlPackersProjection> updatePackersProjection)

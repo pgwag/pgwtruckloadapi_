@@ -25,6 +25,9 @@
         public decimal? PrismPrice { get; set; }
         public string ClosedOrderNo { get; set; }
         public int? ClosedLineNo { get; set; }
+        public string CustPartNo { get { return _custPartNo?.ToUpper(); } set { _custPartNo = value?.ToUpper(); } }
+        private string _custPartNo;
+        
 
     }
 }

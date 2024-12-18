@@ -7,7 +7,7 @@ namespace Lkq.Data.PGWTruckload.Interfaces
 {
     public interface IPackersRepository
     {
-        Task<IEnumerable<TlPackersProdsetting>> GetProcutivitySettings();
+        Task<IEnumerable<TlPackersProdsetting>> GetProcutivitySettings(int LocNo);
 
         Task<bool> UpdatePackersSetting(IEnumerable<TlPackersProdsetting> updatepPackersSettings);
 
@@ -15,10 +15,10 @@ namespace Lkq.Data.PGWTruckload.Interfaces
 
         Task<bool> AddPackersSettings(IEnumerable<TlPackersProdsetting> addpackersSettings);
 
-        Task<IEnumerable<TlPackersProjection>> GetPackersProjection(DateTime fromscheduleDate, DateTime toscheduleDate);
+        Task<IEnumerable<TlPackersProjection>> GetPackersProjection(int locNo,DateTime fromscheduleDate, DateTime toscheduleDate);
 
         Task<bool> UpdatePackersProjection(IEnumerable<TlPackersProjection> updatePackersProjection);
 
-        Task<IEnumerable<TlCustOrder>> GetAssignedPackers(DateTime fromscheduleDate, DateTime toscheduleDate);
+        Task<IEnumerable<TlCustOrder>> GetAssignedPackers(int locNo,DateTime fromscheduleDate, DateTime toscheduleDate);
     }
 }

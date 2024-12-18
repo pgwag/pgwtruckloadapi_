@@ -13,5 +13,7 @@
         private string _phoneNumber;
         public string RoleName { get { return _roleName?.ToUpper(); } set { _roleName = value?.ToUpper(); } }
         private string _roleName;
+
+        public int? DefaultLocNo { get; set; }
     }
 }

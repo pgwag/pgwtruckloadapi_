@@ -15,7 +15,7 @@ namespace Lkq.ViewModel.PGWTruckload
         public string CustPoNo { get; set; }
         public string UomCd { get; set; }
         public string PartNo { get; set; }
-        public short? OrderQty { get; set; }
+        public int? OrderQty { get; set; }
         public decimal? TlPrice { get; set; }
         public short LineNo { get; set; }
     }

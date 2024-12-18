@@ -198,5 +198,13 @@ namespace Lkq.ViewModel.PGWTruckload
         public string Addr3Text3 { get { return _addr3Text3?.ToUpper(); } set { _addr3Text3 = value?.ToUpper(); } }
         public long? MasterCustNo { get; set; }
 
+        private string _customerCategory;
+        [JsonPropertyName("customerCategory")]
+        public string CustomerCategory { get { return _customerCategory?.ToUpper(); } set { _customerCategory = value?.ToUpper(); } }
+
+        public int? PrimaryLocNo { get; set; }
+        public string SentToWMSInd { get; set; }
+        public string LastTransactionCd { get; set; }
+
     }
 }

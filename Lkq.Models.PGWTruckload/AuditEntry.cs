@@ -4,6 +4,9 @@ using System.Collections.Generic;
 
 namespace Lkq.Models.PGWTruckload
 {
+    /// <summary>
+    /// 
+    /// </summary>
     public class AuditEntry
     {
         public string UserId { get; set; }

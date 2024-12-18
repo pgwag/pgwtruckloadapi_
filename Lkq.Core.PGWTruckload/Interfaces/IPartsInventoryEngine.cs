@@ -7,8 +7,8 @@ namespace Lkq.Core.PGWTruckload.Interfaces
 {
     public interface IPartsInventoryEngine
     {
-        Task<PartsInventorySummary> GetInventorySummaryByParts(string partNameKeyword, PartsInventoryViewDetails filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        Task<PartsInventorySummary> GetInventorySummaryByParts(string locNo, string partType,string partNameKeyword, PartsInventoryViewDetails filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
 
-        Task<PartsInventoryLedgerSummary> GetInventorySummaryLedger(int partID, DateTime startDate, DateTime endDate, int pageSize, int pageNumber);
+        Task<PartsInventoryLedgerSummary> GetInventorySummaryLedger(string locNo, int partID, DateTime startDate, DateTime endDate, int pageSize, int pageNumber);
     }
 }

@@ -1,7 +1,9 @@
-﻿using Lkq.Api.PGWTruckload.Model;
+﻿using Asp.Versioning;
+using Lkq.Api.PGWTruckload.Model;
 using Lkq.Core.PGWTruckload.Interfaces;
 using Lkq.Utilities.PGWTruckload.Paging;
 using Lkq.ViewModel.PGWTruckload;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using System;
@@ -14,7 +16,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
     /// </summary>
     [ApiController]
     [ApiVersion("1")]
-    [Route("/v1/[controller]")]
+    [Route("/v1/{LocNo}/[controller]")]
     [Produces("application/json")]
     [Consumes("application/json")]
     [ProducesResponseType(typeof(PgwTruckloadApiResponse), 401)]
@@ -25,6 +27,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         private IPgwTruckloadApiResponse _apiResponse = null;
         private readonly ILogger<PartsInventoryController> _logger;
         private readonly IPartsInventoryEngine _partsinventoryEngine;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
         /// <summary>
         /// Get the data for PartInventory Info Tab for a PartN
@@ -32,16 +35,18 @@ namespace Lkq.Api.PGWTruckload.Controllers
         /// <param name="partsinventoryrEngine"></param>
         /// <param name="apiResponse"></param>
         /// <param name="logger"></param>
-        public PartsInventoryController(IPartsInventoryEngine partsinventoryrEngine, IPgwTruckloadApiResponse apiResponse, ILogger<PartsInventoryController> logger)
+        public PartsInventoryController(IPartsInventoryEngine partsinventoryrEngine, IPgwTruckloadApiResponse apiResponse, ILogger<PartsInventoryController> logger, IHttpContextAccessor httpContextAccessor)
         {
             this._partsinventoryEngine = partsinventoryrEngine;
             this._apiResponse = apiResponse;
             this._logger = logger;
+            this._httpContextAccessor = httpContextAccessor;
         }
 
         /// <summary>
         /// Gets the List of Parts Inventory details based on the parts
         /// </summary>
+        /// <param name="partType"></param>
         /// <param name="partName"></param>
         /// <param name="filters"></param>
         /// <param name="pageSize"></param>
@@ -50,15 +55,17 @@ namespace Lkq.Api.PGWTruckload.Controllers
         /// <param name="sortColumn"></param>
         /// <returns></returns>
         [HttpGet]
-        [Route("SearchByParts/{partName}")]
-        
+        [Route("SearchByParts/{partType}/{partName}")]
+
         [ProducesResponseType(typeof(PartsInventorySummary), 200)] // ok
-        public async Task<ActionResult<PartsInventorySummary>> PartsInventorySummary(string partName, [FromQuery] PartsInventoryViewDetails filters, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "PartNumber")
+        public async Task<ActionResult<PartsInventorySummary>> PartsInventorySummary(string partType, string partName, [FromQuery] PartsInventoryViewDetails filters, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "PartNumber")
         {
             try
             {
-                _logger.LogInformation("Parts Inventory SearchByParts API Called");
-                var partsinventoryInfo = await _partsinventoryEngine.GetInventorySummaryByParts(partName, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                string locNo = Convert.ToString(routeValue);
+                partName = partName.Replace("$2F", "/");
+                var partsinventoryInfo = await _partsinventoryEngine.GetInventorySummaryByParts(locNo, partType, partName, filters, pageSize, pageNumber, sortOrder, sortColumn);
 
                 if (partsinventoryInfo != null && partsinventoryInfo.partsinventoryList.Count > 0)
                     return this.Ok(_apiResponse.CreateAPI200Response(partsinventoryInfo));
@@ -88,8 +95,9 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                _logger.LogInformation("Parts InventoryLedger API Called");
-                var partsinventoryInfo = await _partsinventoryEngine.GetInventorySummaryLedger(partID, startDate, endDate, pageSize, pageNumber);
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                string locNo = Convert.ToString(routeValue);
+                var partsinventoryInfo = await _partsinventoryEngine.GetInventorySummaryLedger(locNo, partID, startDate, endDate, pageSize, pageNumber);
                 if (partsinventoryInfo != null && partsinventoryInfo.partsinventoryLedgerList.Count > 0)
                     return this.Ok(_apiResponse.CreateAPI200Response(partsinventoryInfo));
                 else

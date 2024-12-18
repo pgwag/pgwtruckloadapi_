@@ -12,5 +12,6 @@ namespace Lkq.ViewModel.PGWTruckload
         private string _servicibility;
         public decimal? AvailablePackers { get; set; }
         public decimal? EstimatedPackers { get; set; }
+        public int? LocNo { get; set; }
     }
 }

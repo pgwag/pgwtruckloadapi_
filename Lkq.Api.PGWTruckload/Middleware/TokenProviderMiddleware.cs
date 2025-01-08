@@ -61,7 +61,18 @@ namespace Lkq.Api.PGWTruckload.Middleware
 
             var identity = await _options.IdentityResolver(username, password, context);
             if (identity == null)
-                throw new Exception("Invalid username or password.");
+            {
+                #region Handling the invalid credentials issue instead of throwing an exception By Raj On Jan 08, 2025
+                // Log the invalid credentials error message
+                _logger.LogWarning("Failed to generate token: Invalid credentials.");
+
+                // Return a response with a custom error message
+                context.Response.StatusCode = StatusCodes.Status400BadRequest;
+                await context.Response.WriteAsync("Invalid username or password");
+                return;
+                #endregion
+            }
+            // throw new Exception("Invalid username or password.");
             //{
             //    var res = new { message = "Invalid username or password" };
             //    context.Items.Add("token", res);

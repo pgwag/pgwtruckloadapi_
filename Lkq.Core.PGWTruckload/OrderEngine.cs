@@ -2691,6 +2691,10 @@ namespace Lkq.Core.PGWTruckload
                         invtData.FirstOrDefault().PrevAssignedQty = invtData.FirstOrDefault().AssignedQty;
                         invtData.FirstOrDefault().AssignedQty = (int)(invtData.FirstOrDefault().AssignedQty + (orderLines.OrderQty - orderLineEditData.OrderQty));
                     }
+
+                    if (orderLines.OrderQty <= orderLines.OrigOrderQty)
+                        orderLineEditData.OrigOrderQty = orderLines.OrigOrderQty;
+
                     invtData.FirstOrDefault().UpdateUserId = await _userService.GetLoggedOnUserId();
                     invtData.FirstOrDefault().UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
                     //Order Line

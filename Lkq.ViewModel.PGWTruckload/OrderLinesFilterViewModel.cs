@@ -14,6 +14,7 @@ namespace Lkq.ViewModel.PGWTruckload
         public string uom { get { return _uom?.ToUpper(); } set { _uom = value?.ToUpper(); } }
         private string _uom;
         public decimal? price { get; set; }
+        public decimal? selling_price { get; set; }
         public string tradeMark { get { return _trademark?.ToUpper(); } set { _trademark = value?.ToUpper(); } }
         private string _trademark;
         [JsonPropertyName("Notes")]

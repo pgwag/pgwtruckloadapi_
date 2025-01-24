@@ -835,6 +835,7 @@ namespace Lkq.Core.PGWTruckload
                            UOMCD = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.UomCd,
                            PRISMPRICE = m.TblCustOrderPart == null ? 0 : m.TblCustOrderPart.PrismPrice,
                            TLPRICE = m.TblCustOrderPart == null ? 0 : m.TblCustOrderPart.TlPrice,
+                           SELLINGPRICE = m.TblCustOrderPart == null ? 0 : m.TblCustOrderPart.SellingPrice,
                            TRADEMARKCD = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.TrademarkCd,
                            PROGRAMORDERID = ClosedOrderDetail.ProgramOrderId == null ? string.Empty : ClosedOrderDetail.ProgramOrderId,
                            ITEMPONO = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.ItemPoNo,
@@ -856,6 +857,7 @@ namespace Lkq.Core.PGWTruckload
                        .Where(x => filters.back_Order_Qty != null && x.BACKORDERQTY == filters.back_Order_Qty || filters.back_Order_Qty == null)
                        .Where(x => filters.uom != null && x.UOMCD != null && x.UOMCD.Contains(filters.uom.ToUpper()) || filters.uom == null)
                        .Where(x => filters.price != null && x.PRISMPRICE != null && x.PRISMPRICE == filters.price || filters.price == null)
+                       .Where(x => filters.selling_price != null && x.SELLINGPRICE != null && x.SELLINGPRICE == filters.selling_price || filters.selling_price == null)
                        .Where(x => filters.program_Order_Id != null && x.PROGRAMORDERID != null && x.PROGRAMORDERID.Contains(filters.program_Order_Id.ToUpper()) || filters.program_Order_Id == null)
                        .Where(x => filters.item_PO_NO != null && x.ITEMPONO != null && x.ITEMPONO.Contains(filters.item_PO_NO.ToUpper()) || filters.item_PO_NO == null)
                        .Where(x => filters.tradeMark != null && x.TRADEMARKCD != null && x.TRADEMARKCD.Contains(filters.tradeMark.ToUpper()) || filters.tradeMark == null)
@@ -908,6 +910,7 @@ namespace Lkq.Core.PGWTruckload
                            UOMCD = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.UomCd,
                            PRISMPRICE = m.TblCustOrderPart == null ? 0 : m.TblCustOrderPart.PrismPrice,
                            TLPRICE = m.TblCustOrderPart == null ? 0 : m.TblCustOrderPart.TlPrice,
+                           SELLINGPRICE = m.TblCustOrderPart == null ? 0 : m.TblCustOrderPart.SellingPrice,
                            TRADEMARKCD = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.TrademarkCd,
                            PROGRAMORDERID = m.TblCustOrderPart.ItemProgramOrderId == null ? string.Empty : m.TblCustOrderPart.ItemProgramOrderId,
                            ITEMPONO = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.ItemPoNo,
@@ -934,6 +937,7 @@ namespace Lkq.Core.PGWTruckload
                        .Where(x => filters.back_Order_Qty != null && x.BACKORDERQTY == filters.back_Order_Qty || filters.back_Order_Qty == null)
                        .Where(x => filters.uom != null && x.UOMCD != null && x.UOMCD.Contains(filters.uom.ToUpper()) || filters.uom == null)
                        .Where(x => filters.price != null && x.PRISMPRICE != null && x.PRISMPRICE == filters.price || filters.price == null)
+                       .Where(x => filters.selling_price != null && x.SELLINGPRICE != null && x.SELLINGPRICE == filters.selling_price || filters.selling_price == null)
                        .Where(x => filters.program_Order_Id != null && x.PROGRAMORDERID != null && x.PROGRAMORDERID.Contains(filters.program_Order_Id.ToUpper()) || filters.program_Order_Id == null)
                        .Where(x => filters.item_PO_NO != null && x.ITEMPONO != null && x.ITEMPONO.Contains(filters.item_PO_NO.ToUpper()) || filters.item_PO_NO == null)
                        .Where(x => filters.tradeMark != null && x.TRADEMARKCD != null && x.TRADEMARKCD.Contains(filters.tradeMark.ToUpper()) || filters.tradeMark == null)

@@ -7,7 +7,7 @@
         private string _partNo;
         public string PartDesc { get { return _partDesc?.ToUpper(); } set { _partDesc = value?.ToUpper(); } }
         private string _partDesc;
-        public short? OrderQty { get; set; }
+        public int? OrderQty { get; set; }
         public string UomCd { get { return _uomCd?.ToUpper(); } set { _uomCd = value?.ToUpper(); } }
         private string _uomCd;
         public string ItemProgramOrderId { get { return _itemProgramOrderId?.ToUpper(); } set { _itemProgramOrderId = value?.ToUpper(); } }

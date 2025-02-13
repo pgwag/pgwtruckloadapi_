@@ -8,7 +8,7 @@ namespace Lkq.ViewModel.PGWTruckload
         //[MinLength(3)]
         public string part_No { get { return _partNo?.ToUpper(); } set { _partNo = value?.ToUpper(); } }
         private string _partNo;
-        public short? order_Qty { get; set; }
+        public int? order_Qty { get; set; }
         public int? orig_Order_Qty { get; set; }
         public int? back_Order_Qty { get; set; }
         public string uom { get { return _uom?.ToUpper(); } set { _uom = value?.ToUpper(); } }

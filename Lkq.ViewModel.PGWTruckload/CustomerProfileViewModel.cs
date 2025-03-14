@@ -44,6 +44,9 @@
         private string _inforBpNo;
         public string InforBpNo { get { return _inforBpNo?.ToUpper(); } set { _inforBpNo = value?.ToUpper(); } }  // This refers to Phone no in the UI
 
+        private string _inforAddrNo;
+        public string InforAddrNo { get { return _inforAddrNo?.ToUpper(); } set { _inforAddrNo = value?.ToUpper(); } }
+
         public long? FaxPhoneNo { get; set; }
 
         public long? IntlPhoneNo { get; set; }

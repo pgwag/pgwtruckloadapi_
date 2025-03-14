@@ -628,7 +628,11 @@ namespace Lkq.Core.PGWTruckload
             custDetails.AddtionalIntlFax = customerProfile.AltIntlFax; // New Column to be created
             custDetails.AddtionalPhoneNo = customerProfile.AltPhoneNo; // New Column to be created
             custDetails.AddtionalEmailAddr = customerProfile.AltEmailAddr; // New Column to be created
-            custDetails.AddtionalIntlPhoneNo = customerProfile.AltIntlPhone; // New Column to be created          
+            custDetails.AddtionalIntlPhoneNo = customerProfile.AltIntlPhone; // New Column to be created
+            if (!string.IsNullOrEmpty(customerProfile.InforBpNo))
+                custDetails.InforBpNo = customerProfile.InforBpNo; // New Column to be created
+            if (!string.IsNullOrEmpty(customerProfile.InforAddrNo))
+                custDetails.InforAddrNo = customerProfile.InforAddrNo; // New Column to be created
 
             return custDetails;
         }
@@ -705,6 +709,11 @@ namespace Lkq.Core.PGWTruckload
             custDetails.AddtionalPhoneNo = shipToCustomerProfile.AltPhoneNo; // New Column to be created
             custDetails.AddtionalIntlPhoneNo = shipToCustomerProfile.AltIntlPhone; // New Column to be created
             custDetails.AddtionalEmailAddr = shipToCustomerProfile.AltEmailAddr; // New Column to be created
+            if (!string.IsNullOrEmpty(shipToCustomerProfile.InforBpNo))
+                custDetails.InforBpNo = shipToCustomerProfile.InforBpNo;
+            if (!string.IsNullOrEmpty(shipToCustomerProfile.InforAddrNo))
+                custDetails.InforAddrNo = shipToCustomerProfile.InforAddrNo;
+
             return custDetails;
         }
         /// <summary>
@@ -1812,7 +1821,7 @@ namespace Lkq.Core.PGWTruckload
             {
                 var result = await _customerRepository.GetCustomerById(customerDetails.CustNo);
                 //Before mapping add the default value.
-                customerDetails.InforAddrNo = result.InforAddrNo;
+                //customerDetails.InforAddrNo = result.InforAddrNo;
                 customerDetails.BillToOnlyInd = result.BillToOnlyInd;
                 customerDetails.CurrencyCd = result.CurrencyCd;
                 customerDetails.RejObsInd = result.RejObsInd;
@@ -1871,6 +1880,10 @@ namespace Lkq.Core.PGWTruckload
                 result.CreditMgrNm = customerDetails.customerProfile.CreditMgrNm;
                 result.TopsCode = customerDetails.customerProfile.TopsCodes;
                 result.MasterCustNo = customerDetails.MasterCustNo;
+                if(!string.IsNullOrEmpty(customerDetails.InforBpNo))
+                    result.InforBpNo = customerDetails.InforBpNo;
+                if (!string.IsNullOrEmpty(customerDetails.InforAddrNo))
+                    result.InforAddrNo = customerDetails.InforAddrNo;
                 result.CustNm = _validate.ReplaceSpecialChar(customerDetails.CustNm);
                 result.Addr1 = _validate.ReplaceSpecialChar(customerDetails.Addr1);
                 result.Addr2 = _validate.ReplaceSpecialChar(customerDetails.Addr2);
@@ -2033,6 +2046,10 @@ namespace Lkq.Core.PGWTruckload
                 result.AltPhoneNo = oCusttDetails.customerProfile.AddtionalPhoneNo;
                 result.AltEmailAddr = oCusttDetails.customerProfile.AddtionalEmailAddr;
                 result.CreditRating = oCusttDetails.customerProfile.CreditRatingCd;
+                if (!string.IsNullOrEmpty(oCusttDetails.InforBpNo))
+                    result.InforBpNo = oCusttDetails.InforBpNo;
+                if (!string.IsNullOrEmpty(oCusttDetails.InforAddrNo))
+                    result.InforAddrNo = oCusttDetails.InforAddrNo;
                 result.CustNm = _validate.ReplaceSpecialChar(oCusttDetails.CustNm);
                 result.Addr1 = _validate.ReplaceSpecialChar(oCusttDetails.Addr1);
                 result.Addr2 = _validate.ReplaceSpecialChar(oCusttDetails.Addr2);

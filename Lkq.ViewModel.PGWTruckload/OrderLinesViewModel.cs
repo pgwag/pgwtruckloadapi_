@@ -34,6 +34,8 @@ namespace Lkq.ViewModel.PGWTruckload
         public bool ShowClosedOrderPopup { get; set; }
         public bool SelectClosedOrder { get; set; }
         public int? SHIPQTY { get; set; }
-
+        private string _oemPartNo;
+        public string OEMPARTNO { get { return _oemPartNo?.ToUpper(); } set { _oemPartNo = value?.ToUpper(); } }
+        
     }
 }

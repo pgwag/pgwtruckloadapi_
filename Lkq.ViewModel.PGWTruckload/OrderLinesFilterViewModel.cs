@@ -27,5 +27,7 @@ namespace Lkq.ViewModel.PGWTruckload
         public string item_PO_NO { get { return _itemPoNo?.ToUpper(); } set { _itemPoNo = value?.ToUpper(); } }
         private string _itemPoNo;
         public short? ship_qty { get; set; }
+        public string oem_Part_No { get { return _oem_Part_No?.ToUpper(); } set { _oem_Part_No = value?.ToUpper(); } }
+        private string _oem_Part_No;
     }
 }

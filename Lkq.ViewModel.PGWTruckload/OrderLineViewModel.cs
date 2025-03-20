@@ -23,5 +23,7 @@
         public decimal? PrismPrice { get; set; }
         public string CancelUserIdNo { get { return _cancelUserIdNo?.ToUpper(); } set { _cancelUserIdNo = value?.ToUpper(); } }
         private string _cancelUserIdNo;
+        public string OEMPartNo { get { return _oemPartNo?.ToUpper(); } set { _oemPartNo = value?.ToUpper(); } }
+        private string _oemPartNo;
     }
 }

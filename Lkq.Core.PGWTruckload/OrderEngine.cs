@@ -845,7 +845,8 @@ namespace Lkq.Core.PGWTruckload
                            BACKORDERQTY = m.TblCustOrderPart == null ? 0 :
                           (m.TblCustOrderPart.OrigOrderQty == null ? 0 : m.TblCustOrderPart.OrigOrderQty) -
                            (m.TblCustOrderPart.OrderQty == null ? 0 : m.TblCustOrderPart.OrderQty),
-                           PartFailedDueto = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.PartFailedDueto
+                           PartFailedDueto = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.PartFailedDueto,
+                           OEMPARTNO = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.CustPartNo
                        }).ToList();
                 var TOTALPRICE = partDetails.Sum(a => a.TlPrice * a.ShipQty);
                 objOrderLinesSummary.TOTALPRICE = TOTALPRICE;
@@ -863,6 +864,7 @@ namespace Lkq.Core.PGWTruckload
                        .Where(x => filters.tradeMark != null && x.TRADEMARKCD != null && x.TRADEMARKCD.Contains(filters.tradeMark.ToUpper()) || filters.tradeMark == null)
                        .Where(x => filters.notes != null && x.CMNTTEXT != null && x.CMNTTEXT.Any(x => x.ToUpper().Contains(filters.notes.ToUpper())) || filters.notes == null)
                        .Where(x => filters.ship_qty != null && x.SHIPQTY != null && x.SHIPQTY == filters.ship_qty || filters.ship_qty == null)
+                       .Where(x => filters.oem_Part_No != null && x.OEMPARTNO != null && x.OEMPARTNO.Contains(filters.oem_Part_No.ToUpper()) || filters.oem_Part_No == null)
                        .ToList();
                 }
                 PagedList<OrderLinesViewModel> pagedData = new PagedList<OrderLinesViewModel>(result, result.Count, pageNumber, pageSize);
@@ -924,8 +926,8 @@ namespace Lkq.Core.PGWTruckload
                                                   ? false : true,
                            SelectClosedOrder = partDetails.Count() >= 1 && orderDetail.CreditMemoReasonCd != null && orderDetail.CreditMemoReasonCd != "Y" &&
                                                   orderDetail.OrigOrderNo != 0 ? true : false,
-                           SHIPQTY = ((orderDetail?.OrderStatusCd == "SHIPPED" || orderDetail?.OrderStatusCd == "INVOICED") & m.TblCustOrderPart != null) ? m.TblCustOrderPart.ShipQty : 0
-
+                           SHIPQTY = ((orderDetail?.OrderStatusCd == "SHIPPED" || orderDetail?.OrderStatusCd == "INVOICED") & m.TblCustOrderPart != null) ? m.TblCustOrderPart.ShipQty : 0,
+                           OEMPARTNO = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.CustPartNo,
                        }).ToList();
                 var TOTALPRICE = partDetails.Sum(a => a.TlPrice * a.OrderQty);
                 objOrderLinesSummary.TOTALPRICE = TOTALPRICE;
@@ -943,6 +945,7 @@ namespace Lkq.Core.PGWTruckload
                        .Where(x => filters.tradeMark != null && x.TRADEMARKCD != null && x.TRADEMARKCD.Contains(filters.tradeMark.ToUpper()) || filters.tradeMark == null)
                        .Where(x => filters.notes != null && x.CMNTTEXT != null && x.CMNTTEXT.Any(x => x.ToUpper().Contains(filters.notes.ToUpper())) || filters.notes == null)
                        .Where(x => filters.ship_qty != null && x.SHIPQTY != null && x.SHIPQTY == filters.ship_qty || filters.ship_qty == null)
+                       .Where(x => filters.oem_Part_No != null && x.OEMPARTNO != null && x.OEMPARTNO.Contains(filters.oem_Part_No.ToUpper()) || filters.oem_Part_No == null)
                        .ToList();
                 }
 
@@ -950,7 +953,6 @@ namespace Lkq.Core.PGWTruckload
                 var orderByProperty = typeof(OrderLinesViewModel).GetProperty(sortColumn.ToUpper());
                 if (orderByProperty.PropertyType.Name != nameof(String) && orderByProperty.PropertyType.GetInterface(nameof(IEnumerable<TlCustOrderCmnt>)) != null)
                 {
-
                     pagedData = PagedList<OrderLinesViewModel>.ToPagedList(result, pageNumber,
                        pageSize, sortOrder, x => ((IEnumerable<string>)orderByProperty.GetValue(x)).FirstOrDefault());
                 }
@@ -2709,6 +2711,7 @@ namespace Lkq.Core.PGWTruckload
                     orderLineEditData.ReleaseQty = orderLines.OrderQty;
                     orderLineEditData.UpdateUserId = await _userService.GetLoggedOnUserId();
                     orderLineEditData.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                    orderLineEditData.CustPartNo = orderLines.OEMPartNo;
                     updateOrderLineResult = await _orderRepository.UpdateOrderLine(orderLineEditData);
 
                     await _orderRepository.UpdatePartInventoryQuantity(invtData.ToList());
@@ -6421,6 +6424,7 @@ namespace Lkq.Core.PGWTruckload
                 orderLineEditData.ReleaseQty = orderLines.OrderQty;
                 orderLineEditData.UpdateUserId = await _userService.GetLoggedOnUserId();
                 orderLineEditData.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                orderLineEditData.CustPartNo = orderLines.OEMPartNo;
                 updateOrderLineResult = await _orderRepository.UpdateOrderLine(orderLineEditData);
 
 

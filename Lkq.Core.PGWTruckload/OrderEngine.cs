@@ -4878,7 +4878,6 @@ namespace Lkq.Core.PGWTruckload
             // TlLoad objLoad = new TlLoad();
             List<TlLoad> obNewLoad = new List<TlLoad>();
             string strOrders;
-            int locNo = 329; // Hardcoded for an unused method call.
             var arryOrders = orderList.Select(x => x.OrderNo).ToArray();
             strOrders = string.Join(",", arryOrders);
             try
@@ -4919,8 +4918,8 @@ namespace Lkq.Core.PGWTruckload
 
                     foreach (var item in dateRanges)
                     {
-                        var getPackerAvailable = await _orderRepository.GetAvailablePackersByDate(item.Key, locNo);
-                        var todayorderList = await _orderRepository.GetEstimatedSum(item.Key, locNo);
+                        var getPackerAvailable = await _orderRepository.GetAvailablePackersByDate(item.Key);
+                        var todayorderList = await _orderRepository.GetEstimatedSum(item.Key);
                         var dateRange = todayorderList.GroupBy(x => x.ScheduleDt?.ToString("dd-MMM-yy"))
                             .Select(x => new
                             {
@@ -6005,7 +6004,7 @@ namespace Lkq.Core.PGWTruckload
             return (null, string.Empty);
         }
 
-        public async Task<(string Message, int LoadNo)> SaveBuildLoadDetails(List<BuildLoadSorting> orderList, int loadNo, int locNo)
+        public async Task<(string Message, int LoadNo)> SaveBuildLoadDetails(List<BuildLoadSorting> orderList, int loadNo)
         {
             List<string> lstOrderNo = new List<string>();
             string userId = await _userService.GetLoggedOnUserId();
@@ -6051,8 +6050,8 @@ namespace Lkq.Core.PGWTruckload
 
                     foreach (var item in dateRanges)
                     {
-                        var getPackerAvailable = await _orderRepository.GetAvailablePackersByDate(item.Key, locNo);
-                        var todayorderList = await _orderRepository.GetEstimatedSum(item.Key, locNo);
+                        var getPackerAvailable = await _orderRepository.GetAvailablePackersByDate(item.Key);
+                        var todayorderList = await _orderRepository.GetEstimatedSum(item.Key);
                         var dateRange = todayorderList.GroupBy(x => x.ScheduleDt?.ToString("dd-MMM-yy"))
                             .Select(x => new
                             {

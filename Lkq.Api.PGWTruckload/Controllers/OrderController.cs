@@ -1779,9 +1779,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
-                int locNo = Convert.ToInt32(routeValue);
-                var result = await _orderEngine.SaveBuildLoadDetails(buildLoadDetails, loadNo, locNo);
+                var result = await _orderEngine.SaveBuildLoadDetails(buildLoadDetails, loadNo);
                 if (result.Message == "Success")
                     return this.Ok(_apiResponse.CreateAPI200Response("Load(" + result.LoadNo + ") saved successfully"));
                 else

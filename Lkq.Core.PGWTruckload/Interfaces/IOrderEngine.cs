@@ -77,7 +77,7 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         Task<List<BreakOrderSeqPreviewViewModel>> GetBreakOrderPreview(string orderNo, int loadMaxPallet, int loadMaxWeight);
         public Task<string> GenerateReInvoice(string orderNo);
 
-        Task<(string Message, int LoadNo)> SaveBuildLoadDetails(List<BuildLoadSorting> orderList, int loadNo, int locNo);
+        Task<(string Message, int LoadNo)> SaveBuildLoadDetails(List<BuildLoadSorting> orderList, int loadNo);
         Task<BuildLoadHistorySummary> GetBuldLoadHistoryDetails(int locNo, string orderNo, int? loadNo, string fromDt, string toDt, BuildLoadViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         Task<BuildLoadHistoryDetailsSummary> GetBuldLoadHistoryDetailsList(int loadNo, BuildLoadHistoryViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         Task<List<string>> GetBuilLoadModes();

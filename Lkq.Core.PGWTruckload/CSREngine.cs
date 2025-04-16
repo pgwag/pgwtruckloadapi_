@@ -696,7 +696,6 @@ namespace Lkq.Core.PGWTruckload
             TlCustOrder oCustOrder = new TlCustOrder();
             List<TlLoad> obNewLoad = new List<TlLoad>();
             string strOrders;
-            int locNo = 329;
             var arryOrders = orderList.Select(x => x.OrderNo).ToList();
             strOrders = string.Join(",", arryOrders);
             try
@@ -771,8 +770,8 @@ namespace Lkq.Core.PGWTruckload
 
                     foreach (var item in dateRanges)
                     {
-                        var getPackerAvailable = await _orderRepository.GetAvailablePackersByDate(item.Key, locNo);
-                        var todayorderList = await _orderRepository.GetEstimatedSum(item.Key, locNo);
+                        var getPackerAvailable = await _orderRepository.GetAvailablePackersByDate(item.Key);
+                        var todayorderList = await _orderRepository.GetEstimatedSum(item.Key);
                         var dateRange = todayorderList.GroupBy(x => x.ScheduleDt?.ToString("dd-MMM-yy"))
                             .Select(x => new
                             {

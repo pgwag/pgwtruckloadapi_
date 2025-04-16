@@ -144,8 +144,8 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         Task<IEnumerable<TlCustOrderPallet>> GetPartPalletsByOrderNo(string orderNo);
         Task<IEnumerable<TlBreakOrderSequence>> GetBreakOrderSequence(string orderNo);
         public Task<IEnumerable<TlCustOrderHist>> GetClosedOrderByOrderNumber(string orderNo);
-        Task<IEnumerable<TlPackersProjection>> GetAvailablePackersByDate(string shipDate, int locNo);
-        Task<IEnumerable<TlCustOrder>> GetEstimatedSum(string orderDt, int locNo);
+        Task<IEnumerable<TlPackersProjection>> GetAvailablePackersByDate(string shipDate);
+        Task<IEnumerable<TlCustOrder>> GetEstimatedSum(string orderDt);
         Task<bool> UpdateLoadDetailsForBuildLoad(List<TlLoad> model);
         Task<bool> SaveBuildLoadDetailsLoad(List<TlLoad> model);
         public Task<bool> UpdateLoadDetailsForBreakOrders(TlLoadOrder model);

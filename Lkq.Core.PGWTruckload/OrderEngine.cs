@@ -2671,38 +2671,40 @@ namespace Lkq.Core.PGWTruckload
 
                     var partDetails = await _orderRepository.GetMasterPartById(orderLines.PartNo);
                     var invtData = await _orderRepository.GetPartInventoryByPartUidNo(partDetails.FirstOrDefault().PartUidNo, orderDetail.LocNo);
-                    if (invtData.FirstOrDefault().AssignedQty == null)
-                        invtData.FirstOrDefault().AssignedQty = 0;
 
-
-                    //if (orderLineEditData.OrderQty < orderLines.OrderQty)
-                    //{
-                    //    if ((orderLines.OrderQty - orderLineEditData.OrderQty) > (invtData.FirstOrDefault().OnHandQty - invtData.FirstOrDefault().AssignedQty))
-                    //    {
-                    //        return (false, true, false, string.Empty);
-                    //    }
-                    //}
-
-                    if (orderLineEditData.OrderQty > orderLines.OrderQty)
+                    if (invtData.Any())
                     {
-                        invtData.FirstOrDefault().PrevAssignedQty = invtData.FirstOrDefault().AssignedQty;
-                        invtData.FirstOrDefault().AssignedQty = (int)(invtData.FirstOrDefault().AssignedQty - (orderLineEditData.OrderQty - orderLines.OrderQty));
-                    }
-                    else if (orderLineEditData.OrderQty < orderLines.OrderQty)
-                    {
-                        var availableQtyInInvt = invtData.FirstOrDefault().OnHandQty - (invtData.FirstOrDefault().AssignedQty - orderLineEditData.OrderQty);
-                        if (availableQtyInInvt <= 0)
-                            return (false, false, false, Constants.MESSAGE_NO_STOCK_AVAILABLE);
+                        if (invtData.FirstOrDefault().AssignedQty == null)
+                            invtData.FirstOrDefault().AssignedQty = 0;
 
-                        invtData.FirstOrDefault().PrevAssignedQty = invtData.FirstOrDefault().AssignedQty;
-                        invtData.FirstOrDefault().AssignedQty = (int)(invtData.FirstOrDefault().AssignedQty + (orderLines.OrderQty - orderLineEditData.OrderQty));
-                    }
 
+                        //if (orderLineEditData.OrderQty < orderLines.OrderQty)
+                        //{
+                        //    if ((orderLines.OrderQty - orderLineEditData.OrderQty) > (invtData.FirstOrDefault().OnHandQty - invtData.FirstOrDefault().AssignedQty))
+                        //    {
+                        //        return (false, true, false, string.Empty);
+                        //    }
+                        //}
+
+                        if (orderLineEditData.OrderQty > orderLines.OrderQty)
+                        {
+                            invtData.FirstOrDefault().PrevAssignedQty = invtData.FirstOrDefault().AssignedQty;
+                            invtData.FirstOrDefault().AssignedQty = (int)(invtData.FirstOrDefault().AssignedQty - (orderLineEditData.OrderQty - orderLines.OrderQty));
+                        }
+                        else if (orderLineEditData.OrderQty < orderLines.OrderQty)
+                        {
+                            var availableQtyInInvt = invtData.FirstOrDefault().OnHandQty - (invtData.FirstOrDefault().AssignedQty - orderLineEditData.OrderQty);
+                            if (availableQtyInInvt <= 0)
+                                return (false, false, false, Constants.MESSAGE_NO_STOCK_AVAILABLE);
+
+                            invtData.FirstOrDefault().PrevAssignedQty = invtData.FirstOrDefault().AssignedQty;
+                            invtData.FirstOrDefault().AssignedQty = (int)(invtData.FirstOrDefault().AssignedQty + (orderLines.OrderQty - orderLineEditData.OrderQty));
+                        }
+                    }
+                    
                     if (orderLines.OrderQty <= orderLines.OrigOrderQty)
                         orderLineEditData.OrigOrderQty = orderLines.OrigOrderQty;
 
-                    invtData.FirstOrDefault().UpdateUserId = await _userService.GetLoggedOnUserId();
-                    invtData.FirstOrDefault().UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
                     //Order Line
                     orderLineEditData.OrderQty = orderLines.OrderQty;
                     orderLineEditData.UomCd = orderLines.UomCd;
@@ -2714,7 +2716,13 @@ namespace Lkq.Core.PGWTruckload
                     orderLineEditData.CustPartNo = orderLines.OEMPartNo;
                     updateOrderLineResult = await _orderRepository.UpdateOrderLine(orderLineEditData);
 
-                    await _orderRepository.UpdatePartInventoryQuantity(invtData.ToList());
+                    if (invtData.Any())
+                    {
+                        invtData.FirstOrDefault().UpdateUserId = await _userService.GetLoggedOnUserId();
+                        invtData.FirstOrDefault().UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+
+                        await _orderRepository.UpdatePartInventoryQuantity(invtData.ToList());
+                    }
                 }
                 return (updateOrderLineResult, false, false, string.Empty);
             }
@@ -4878,6 +4886,7 @@ namespace Lkq.Core.PGWTruckload
             // TlLoad objLoad = new TlLoad();
             List<TlLoad> obNewLoad = new List<TlLoad>();
             string strOrders;
+            int locNo = 329; // Hardcoded for an unused method call.
             var arryOrders = orderList.Select(x => x.OrderNo).ToArray();
             strOrders = string.Join(",", arryOrders);
             try
@@ -4918,8 +4927,8 @@ namespace Lkq.Core.PGWTruckload
 
                     foreach (var item in dateRanges)
                     {
-                        var getPackerAvailable = await _orderRepository.GetAvailablePackersByDate(item.Key);
-                        var todayorderList = await _orderRepository.GetEstimatedSum(item.Key);
+                        var getPackerAvailable = await _orderRepository.GetAvailablePackersByDate(item.Key, locNo);
+                        var todayorderList = await _orderRepository.GetEstimatedSum(item.Key, locNo);
                         var dateRange = todayorderList.GroupBy(x => x.ScheduleDt?.ToString("dd-MMM-yy"))
                             .Select(x => new
                             {
@@ -6004,7 +6013,7 @@ namespace Lkq.Core.PGWTruckload
             return (null, string.Empty);
         }
 
-        public async Task<(string Message, int LoadNo)> SaveBuildLoadDetails(List<BuildLoadSorting> orderList, int loadNo)
+        public async Task<(string Message, int LoadNo)> SaveBuildLoadDetails(List<BuildLoadSorting> orderList, int loadNo, int locNo)
         {
             List<string> lstOrderNo = new List<string>();
             string userId = await _userService.GetLoggedOnUserId();
@@ -6050,8 +6059,8 @@ namespace Lkq.Core.PGWTruckload
 
                     foreach (var item in dateRanges)
                     {
-                        var getPackerAvailable = await _orderRepository.GetAvailablePackersByDate(item.Key);
-                        var todayorderList = await _orderRepository.GetEstimatedSum(item.Key);
+                        var getPackerAvailable = await _orderRepository.GetAvailablePackersByDate(item.Key, locNo);
+                        var todayorderList = await _orderRepository.GetEstimatedSum(item.Key, locNo);
                         var dateRange = todayorderList.GroupBy(x => x.ScheduleDt?.ToString("dd-MMM-yy"))
                             .Select(x => new
                             {
@@ -6059,9 +6068,22 @@ namespace Lkq.Core.PGWTruckload
                             }).ToList();
 
                         decimal? total = dateRange.Count + item.count;
+                        if (getPackerAvailable.Count() <= 0)
+                        {
+                            return ("Packers Not Available for date " + item.Key + "", 0);
+                        }
+                        else if (getPackerAvailable?.FirstOrDefault().Serviciblity == "0")
+                        {
+                            return ("Packers Service Not Available for date " + item.Key + "", 0);
+                        }
+
                         if (getPackerAvailable.Count() > 0)
                         {
-                            if (getPackerAvailable?.FirstOrDefault().AvailablePackers < total)
+                            if (getPackerAvailable?.FirstOrDefault().AvailablePackers <= 0 && getPackerAvailable?.FirstOrDefault().Serviciblity != "0")
+                            {
+                                return ("Packers Not Available for date " + item.Key + "", 0);
+                            }
+                            else if (getPackerAvailable?.FirstOrDefault().AvailablePackers < total)
                             {
                                 return ("Packers Not Available for date " + item.Key + "", 0);
                             }

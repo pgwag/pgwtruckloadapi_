@@ -837,14 +837,14 @@ namespace Lkq.Data.PGWTruckload
 
         }
 
-        public async Task<IEnumerable<TlPackersProjection>> GetAvailablePackersByDate(string shipDate)
+        public async Task<IEnumerable<TlPackersProjection>> GetAvailablePackersByDate(string shipDate, int locNo)
         {
-            return await _unitOfWork.Repository<TlPackersProjection>().FindAllAsync(x => x.ProjectionDate == Convert.ToDateTime(shipDate));
+            return await _unitOfWork.Repository<TlPackersProjection>().FindAllAsync(x => x.ProjectionDate == Convert.ToDateTime(shipDate) && x.LocNo == locNo);
         }
 
-        public async Task<IEnumerable<TlCustOrder>> GetEstimatedSum(string orderDt)
+        public async Task<IEnumerable<TlCustOrder>> GetEstimatedSum(string orderDt, int locNo)
         {
-            return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(x => x.ShipDt == Convert.ToDateTime(orderDt));
+            return await _unitOfWork.Repository<TlCustOrder>().FindAllAsync(x => x.ShipDt == Convert.ToDateTime(orderDt) && x.LocNo == locNo);
         }
         public async Task<bool> SaveOrderNotesRBC(IEnumerable<TlCustOrderCmnt> model)
         {

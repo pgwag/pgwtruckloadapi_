@@ -32,6 +32,6 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         Task<string> GetEmailbyUniqueUserID(string uniqueUserID);
         public  Task<ValidUser> GetUserDetailsfromAgility(string uniqueUserID);
         Task<IEnumerable<TlResources>> GetAllResources();
-        Task<(List<TlUsers>, List<TlRoles>, List<TlPermission>, List<TlResources>)> GetUsersRolePermissions(string email, string connectionString);
+        Task<(List<TlUsers>, List<TlRoles>, List<TlPermission>, List<TlResources>, string validUserId)> GetUsersRolePermissions(string email, string connectionString);
     }
 }

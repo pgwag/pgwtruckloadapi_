@@ -342,8 +342,9 @@ namespace Lkq.Core.PGWTruckload
             userDetails.roleViewModel = _mapper.Map<RoleViewModel>(userRolePermissionDetails.Item2.FirstOrDefault());
             userDetails.RoleName = userDetails.roleViewModel.RoleName;
             //Get user Id from validUser table
-            userDetails.ValidUserId = await _userRepository.GetUserIdByEmail(userDetails.Email); //token userid --1 ARG2000. ValidUSer --Select * from arg2000.validuser;
-            
+            //userDetails.ValidUserId = await _userRepository.GetUserIdByEmail(userDetails.Email); //token userid --1 ARG2000. ValidUSer --Select * from arg2000.validuser;
+            userDetails.ValidUserId = userRolePermissionDetails.validUserId;
+
             if (userRolePermissionDetails.Item3.Count() > 0) permissions = _mapper.Map<IEnumerable<PermissionViewModel>>(userRolePermissionDetails.Item3).ToList();
             var resourceList = userRolePermissionDetails.Item4.ToList();
             foreach (var permission in permissions)

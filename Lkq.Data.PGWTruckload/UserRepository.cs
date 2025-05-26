@@ -234,7 +234,7 @@ namespace Lkq.Data.PGWTruckload
             return result;
         }
 
-        public async Task<(List<TlUsers>, List<TlRoles>, List<TlPermission>, List<TlResources>)> GetUsersRolePermissions(string email, string connectionString)
+        public async Task<(List<TlUsers>, List<TlRoles>, List<TlPermission>, List<TlResources>, string)> GetUsersRolePermissions(string email, string connectionString)
         {
             List<TlUsers> tlUser = new List<TlUsers>();
             List<TlRoles> tlRole = new List<TlRoles>();
@@ -253,7 +253,8 @@ namespace Lkq.Data.PGWTruckload
                         out_send_user_data = "[]",
                         out_send_role_data = "[]",
                         out_send_permission_data = "[]",
-                        out_send_resource_data = "[]"
+                        out_send_resource_data = "[]",
+                        out_valid_user_id = ">>"
                     };
                     cmd.CommandType = CommandType.StoredProcedure;
                     //cmd.Parameters.AddObject(k);
@@ -301,7 +302,9 @@ namespace Lkq.Data.PGWTruckload
                         ResourceATTRValue = x["RESOURCE_ATTR_VALUE"]?.ToString()
                     }).ToList();
 
-                    return (tlUser, tlRole, tlPermission, tlResources);
+                    string valideUserId = cmd.Parameters["out_valid_user_id"].Value.ToString() + string.Empty;
+
+                    return (tlUser, tlRole, tlPermission, tlResources, valideUserId);
                 }
             }
         }

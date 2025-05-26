@@ -15,6 +15,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lkq.Utilities.PGWTruckload.Interface;
 using Lkq.ViewModel.PGWTruckload;
+using Microsoft.Extensions.Logging;
 
 namespace Lkq.Core.PGWTruckload
 {
@@ -41,8 +42,9 @@ namespace Lkq.Core.PGWTruckload
         private string _partDesc = string.Empty;
         private string _partGroupCd = string.Empty;
         public IConfiguration _configuration { get; }
+        private readonly ILogger<CSREngine> _logger;
 
-        public CSREngine(ICustomerRepository customerRepository, IOrderRepository orderRepository, IValidate validate, IOrderEngine orderEngine, IMapper mapper, IConfiguration config, IUserService userService, IConvertDate convertDate)
+        public CSREngine(ICustomerRepository customerRepository, IOrderRepository orderRepository, IValidate validate, IOrderEngine orderEngine, IMapper mapper, IConfiguration config, IUserService userService, IConvertDate convertDate, ILogger<CSREngine> logger)
         {
             _customerRepository = customerRepository;
             _orderRepository = orderRepository;
@@ -52,6 +54,7 @@ namespace Lkq.Core.PGWTruckload
             _configuration = config;
             this._userService = userService;
             this._convertDate = convertDate;
+            this._logger = logger;
         }
 
         public async Task<string> CreateOrder(dynamic file, string custEmail, int locNo)

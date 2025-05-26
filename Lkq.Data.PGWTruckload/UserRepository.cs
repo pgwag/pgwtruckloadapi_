@@ -1,7 +1,9 @@
 ﻿using Lkq.Data.PGWTruckload.Interfaces;
 using Lkq.Models.PGWTruckload;
+using Oracle.ManagedDataAccess.Client;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -226,5 +228,82 @@ namespace Lkq.Data.PGWTruckload
             return result.FirstOrDefault();
         }
 
+        public async Task<IEnumerable<TlResources>> GetAllResources()
+        {
+            var result = await _unitOfWork.Repository<TlResources>().FindAllAsync();
+            return result;
+        }
+
+        public async Task<(List<TlUsers>, List<TlRoles>, List<TlPermission>, List<TlResources>)> GetUsersRolePermissions(string email, string connectionString)
+        {
+            List<TlUsers> tlUser = new List<TlUsers>();
+            List<TlRoles> tlRole = new List<TlRoles>();
+            List<TlPermission> tlPermission = new List<TlPermission>();
+            List<TlResources> tlResources = new List<TlResources>();
+
+            using (OracleConnection conn = new OracleConnection(connectionString))
+            {
+                await conn.OpenAsync().ConfigureAwait(false);
+
+                using (OracleCommand cmd = new OracleCommand("TRUCKLOAD.P_USER_ROLE_PERMISSION_DTL", conn))
+                {
+                    var k = new
+                    {
+                        in_user_email_id = email,
+                        out_send_user_data = "[]",
+                        out_send_role_data = "[]",
+                        out_send_permission_data = "[]",
+                        out_send_resource_data = "[]"
+                    };
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    //cmd.Parameters.AddObject(k);
+                    var ds = cmd.ExecuteDataSet(k);
+
+                    Func<string?, int> I = d => d?.Length > 0 ? int.Parse(d) : 0;
+                    Func<string?, float> F = d => d?.Length > 0 ? float.Parse(d) : 0;
+                    tlUser = ds.Tables.Count == 0 ? new List<TlUsers>() : ds.Tables[0].AsEnumerable().Select(x => new TlUsers()
+                    {
+                        UserId = I(x["USER_ID"]?.ToString()),
+                        FirstName = x["FIRST_NAME"]?.ToString() + string.Empty,
+                        LastName = x["LAST_NAME"]?.ToString() + string.Empty,
+                        Email = x["EMAIL"]?.ToString() + string.Empty,
+                        PhoneNumber = x["PHONE_NUMBER"]?.ToString() + string.Empty,
+                        IsActive = x["ISACTIVE"]?.ToString() + string.Empty,
+                        CSR_Inits = x["CSR_INITS"]?.ToString() + string.Empty,
+                        DefaultLocNo = I(x["DEFAULT_LOC_NO"]?.ToString())
+                    }).ToList();
+
+                    tlRole = ds.Tables.Count == 0 ? new List<TlRoles>() : ds.Tables[1].AsEnumerable().Select(x => new TlRoles()
+                    {
+                        RoleId = I(x["ROLE_ID"]?.ToString()),
+                        RoleName = x["ROLE_NAME"]?.ToString() + string.Empty,
+                        Description = x["DESCRIPTION"]?.ToString() + string.Empty,
+                        Active = x["ACTIVE"]?.ToString() + string.Empty,
+                        UserId = x["USER_ID_NO"]?.ToString() + string.Empty
+                    }).ToList();
+
+                    tlPermission = ds.Tables.Count == 0 ? new List<TlPermission>() : ds.Tables[2].AsEnumerable().Select(x => new TlPermission()
+                    {
+                        PermissionId = I(x["PERMISSION_ID"]?.ToString()),
+                        RoleId = I(x["ROLE_ID"]?.ToString()),
+                        ResourceId = I(x["RESOURCE_ID"]?.ToString()),
+                        ViewPermission = x["VIEW_PERMISSION"]?.ToString() + string.Empty,
+                        EditPermission = x["EDIT_PERMISSION"]?.ToString() + string.Empty,
+                        DeletePermission = x["DELETE_PERMISSION"]?.ToString() + string.Empty,
+                        CreatePermission = x["CREATE_PERMISSION"]?.ToString() + string.Empty
+                    }).ToList();
+
+                    tlResources = ds.Tables.Count == 0 ? new List<TlResources>() : ds.Tables[3].AsEnumerable().Select(x => new TlResources()
+                    {
+                        ResourceID = I(x["RESOURCE_ID"]?.ToString()),
+                        ResourceName = x["RESOURCE_NAME"]?.ToString() + string.Empty,
+                        ResourceATTR = x["RESOURCE_ATTR"]?.ToString() + string.Empty,
+                        ResourceATTRValue = x["RESOURCE_ATTR_VALUE"]?.ToString()
+                    }).ToList();
+
+                    return (tlUser, tlRole, tlPermission, tlResources);
+                }
+            }
+        }
     }
 }

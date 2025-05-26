@@ -26,6 +26,7 @@ using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.OpenApi.Models;
 using Serilog;
+using Microsoft.Extensions.Options;
 
 namespace Lkq.Api.PGWTruckload
 {
@@ -74,7 +75,8 @@ namespace Lkq.Api.PGWTruckload
             if (CurrentEnvironment.EnvironmentName != "TEST")
             {
                 // TODO: add your own custom database and repositories
-                services.AddDbContext<PgwDbContext>(options => options.UseOracle(Configuration.GetConnectionString("OracleDBConnection")).UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
+                services.AddDbContext<PgwDbContext>(options => options.UseOracle(Configuration.GetConnectionString("OracleDBConnection")).UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
+                .EnableSensitiveDataLogging());
                 services.AddScoped<IUnitOfWork, UnitOfWork>();
                 services.AddScoped<ICustomerRepository, CustomerRepository>();
                 services.AddScoped<IOrderRepository, OrderRepository>();
@@ -165,9 +167,12 @@ namespace Lkq.Api.PGWTruckload
         /// <param name="env"></param>
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
+            // Add the custom middleware
+            app.UseMiddleware<UserIdLoggingMiddleware>();
             app.UseSerilogRequestLogging(options => {
-                options.MessageTemplate = "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0.0000} ms";
+                options.MessageTemplate = "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0.0000} ms UserId {UserId}";
             });
+            
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();

@@ -18,5 +18,7 @@
         /// 
         /// </summary>
         public string ResourceATTRValue { get; set; }
+
+        public virtual TlPermission NoResourceNavigation { get; set; }
     }
 }

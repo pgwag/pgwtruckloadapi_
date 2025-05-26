@@ -2267,6 +2267,11 @@ namespace Lkq.Data.PGWTruckload
                    .HasMaxLength(50)
                    .IsUnicode(false)
                    .HasColumnName("RESOURCE_ATTR_VALUE");
+
+                entity.HasOne(d => d.NoResourceNavigation)
+                    .WithMany(p => p.TlResources)
+                    .HasForeignKey(d => d.ResourceID)
+                    .HasConstraintName("PK_RESOURCE_ID_IDX");
             });
             modelBuilder.Entity<TlUserRoles>(entity =>
             {

@@ -1183,6 +1183,11 @@ namespace Lkq.Data.PGWTruckload
                     .IsUnicode(false)
                     .HasColumnName("WMS_ORDER_STATUS_CD");
 
+                entity.Property(e => e.EosSourceFileName)
+                    .HasMaxLength(500)
+                    .IsUnicode(false)
+                    .HasColumnName("EOS_SOURCE_FILE_NAME");
+
 
                 entity.HasOne(d => d.CustNoNavigation)
                     .WithMany(p => p.TlCustOrders)

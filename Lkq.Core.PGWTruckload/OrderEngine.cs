@@ -1662,7 +1662,7 @@ namespace Lkq.Core.PGWTruckload
                     }
                     else
                         orderPartDetails = await _orderRepository.GetClosedOrdersByPartNo(searchViewModel.partNo);
-                     
+
                     //Get the Order qty and Orig Order Qty
                     var partResult = orderPartDetails.GroupBy(x => x.OrderNo).Select(x => new OrderViewModel
                     { ORDERNO = x.FirstOrDefault().OrderNo, PartNo = x.FirstOrDefault().PartNo, ORDERQTY = x.Sum(c => c.OrderQty), ORIGORDERQTY = x.Sum(c => c.OrigOrderQty) }).ToList();
@@ -1951,7 +1951,7 @@ namespace Lkq.Core.PGWTruckload
                 orderDetails.ArCustNo = (int)CustDetails.CustNo;
                 orderDetails.PaymtTermsCd = CustDetails.PaymtTermsCd;
                 orderDetails.AllowBackOrders = CustDetails.AllowBackOrders;
-               // orderDetails.LocNo = 329;
+                // orderDetails.LocNo = 329;
                 // tlLoad.LoadNo = orderDetails.LoadNo;
                 tlLoad.ActiveInd = "Y";
                 if (orderDetails.InvoicedInd == "N" && orderDetails.InvoiceHoldInd == "N" && orderDetails.CreditMemoCd == "Y")
@@ -2169,8 +2169,8 @@ namespace Lkq.Core.PGWTruckload
                             ArgPartNo = x.ArgPartNo,
                             PartDesc = x.PartDesc,
                             OnhandQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.OnHandQty,
-                            AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.OnHandQty - lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo ==locNo).FirstOrDefault()?.AssignedQty,
-                            OemParts = lstHeavyParts.Where(y => y.PartUidNo == x.PartUidNo).Select(a=>a.OemPartNo).ToList()
+                            AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.OnHandQty - lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.AssignedQty,
+                            OemParts = lstHeavyParts.Where(y => y.PartUidNo == x.PartUidNo).Select(a => a.OemPartNo).ToList()
 
                         }).OrderBy(x => x.ArgPartNo);
                     return partMasterResults;
@@ -2344,7 +2344,7 @@ namespace Lkq.Core.PGWTruckload
                     if (!chkAversions)
                         return (retInsertValue, false, Constants.VALIDATECUSTOMERAVERSION, true, string.Empty);
 
-                   
+
                     //Remove duplicate order line validation as per CR
                     //if (orderLine != null && (chkDuplicate == null || chkDuplicate.Count() == 0) && chkAversions)
                     if (orderLine != null && chkAversions)
@@ -2358,7 +2358,7 @@ namespace Lkq.Core.PGWTruckload
                             orderLine.OrigPartNo = orderLine.PartNo;
                         bool invtInsert = false;
                         // LOCATION CHANGES - ADDING ORDER LINE
-                        var invtData = await _orderRepository.GetPartInventoryByPartUidNo(partDetails.FirstOrDefault().PartUidNo,orderDetail.LocNo);
+                        var invtData = await _orderRepository.GetPartInventoryByPartUidNo(partDetails.FirstOrDefault().PartUidNo, orderDetail.LocNo);
                         if (invtData == null || !invtData.Any())
                         {
                             invtInsert = await InsertTlInvtRow((int)partDetails.FirstOrDefault().PartUidNo, orderDetail.LocNo);
@@ -2701,7 +2701,7 @@ namespace Lkq.Core.PGWTruckload
                             invtData.FirstOrDefault().AssignedQty = (int)(invtData.FirstOrDefault().AssignedQty + (orderLines.OrderQty - orderLineEditData.OrderQty));
                         }
                     }
-                    
+
                     if (orderLines.OrderQty <= orderLines.OrigOrderQty)
                         orderLineEditData.OrigOrderQty = orderLines.OrigOrderQty;
 
@@ -4735,6 +4735,8 @@ namespace Lkq.Core.PGWTruckload
                         lstCmnts.Add(cmntObj);
                     }
                 }
+                //NILA - BREAK ORDER - To create Stockout order
+                var lstAllCmnts = lstCmnts;
 
                 //Need to delete parent order parts via stored procedure
                 var parameters = new[] {
@@ -4766,6 +4768,12 @@ namespace Lkq.Core.PGWTruckload
                     }
                 }
                 await _orderRepository.SaveOrderPart(lstPart);
+
+                //NILA BREAK ORDER - RETAIN ORIG_ORDER_QTY OF PARTS - 2 Jun 2025
+                //Save the order parts in a new list to check if there are any stockout parts
+                List<TlCustOrderPart> lstNewParts = new List<TlCustOrderPart>();
+                lstNewParts.AddRange(lstPart);
+
                 //SAVE ORDER LINE COMMENTS
                 if (lstCmnts.Any() && lstPart.Any())
                 {
@@ -4828,6 +4836,11 @@ namespace Lkq.Core.PGWTruckload
 
                     }
                     await _orderRepository.SaveOrderPart(lstPart);
+
+                    //NILA BREAK ORDER - RETAIN ORIG_ORDER_QTY OF PARTS - 2 Jun 2025
+                    //Save the order parts in a new list to check if there are any stockout parts
+                    lstNewParts.AddRange(lstPart);
+
                     //SAVE ORDER LINE COMMENTS
                     if (lstCmnts.Any() && lstPart.Any())
                     {
@@ -4865,6 +4878,159 @@ namespace Lkq.Core.PGWTruckload
                     loadDetails.LoadMaxWgt = loadMaxWeight;
                     await _orderRepository.UpdateLoad(loadDetails);
                 }
+                // NILA -  BREAK ORDER - CREATE NEW STOCKOUT ORDER FOR ALL THE STOCKED OUT LINES
+                // FIND IF THERE ARE ANY STOCKEOUT LINES 
+                lstNewParts = lstNewParts.GroupBy(l => new { l.PartNo, l.ItemPoNo }, (x, y) => new TlCustOrderPart
+                {
+                    PartNo = y.FirstOrDefault().PartNo,
+                    PartDesc = y.FirstOrDefault().PartDesc,
+                    OrderQty = y.Sum(a => a.OrderQty),
+                    OrigOrderQty = y.Sum(a => a.OrigOrderQty),
+                    ItemPoNo = y.FirstOrDefault().ItemPoNo,
+                    //   part.OrderNo = orderNo;
+                    OrigPartNo = y.FirstOrDefault().PartNo,
+                    ArgPartNo = y.FirstOrDefault().PartNo,
+                    ExtraLineNo = 0,
+                    CommentInd = "N",
+                    TotShipQty = 0,
+                    CreditQty = 0,
+                    LineCreditInd = y.FirstOrDefault().LineCreditInd,
+                    AddOnPartInd = "N",
+                    PartUidNo = y.FirstOrDefault().PartUidNo,
+                    ReleaseQty = y.Sum(a => a.ReleaseQty),
+                    UomCd = "EA",
+                    LineOfBusinessCd = "ARG",
+                    PriceNo = y.FirstOrDefault().PriceNo,
+                    PriceCd = y.FirstOrDefault().PriceCd,
+                    SpaPriceEffDt = y.FirstOrDefault().SpaPriceEffDt,
+                    SpaRejObsInd = y.FirstOrDefault().SpaRejObsInd,
+                    VolBreakQty = y.FirstOrDefault().VolBreakQty,
+                    ItemDestCd = y.FirstOrDefault().ItemDestCd,
+                    ItemCustDestCd = y.FirstOrDefault().ItemCustDestCd,
+                    ItemProgramId = y.FirstOrDefault().ItemProgramId,
+                    ItemProgramOrderId = y.FirstOrDefault().ItemProgramOrderId,
+                    RejObsCd = y.FirstOrDefault().RejObsCd,
+                    RejObsPct = y.FirstOrDefault().RejObsPct,
+                    RejObsUnitAmt = 0,
+                    InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result,
+                    UserId = _userService.GetLoggedOnUserId().Result,
+                    //US/CAN VERSIONS - 
+                    CanPartUidNo = y.FirstOrDefault().CanPartUidNo,
+                    CanArgPartNo = y.FirstOrDefault().CanArgPartNo
+                }).ToList();
+
+                List<TlCustOrderPart> lstStockoutParts = new List<TlCustOrderPart>();
+                // part - original order parts collecttion
+                // lstNewParts = break order parts collection --  use join 
+
+                var result = from p in part
+                             join q in lstNewParts
+                             on p.PartNo equals q.PartNo
+                             where p.ItemPoNo == q.ItemPoNo
+                             && p.OrigOrderQty != q.OrigOrderQty
+                             select new TlCustOrderPart
+                             {
+                                 PartNo = p.PartNo,
+                                 PartDesc = p.PartDesc,
+                                 OrderQty = 0,
+                                 OrigOrderQty = p.OrigOrderQty - q.OrigOrderQty,
+                                 ItemPoNo = p.ItemPoNo,
+                                 //   part.OrderNo = orderNo;
+                                 OrigPartNo = p.PartNo,
+                                 ArgPartNo = p.PartNo,
+                                 ExtraLineNo = 0,
+                                 CommentInd = "N",
+                                 TotShipQty = 0,
+                                 CreditQty = 0,
+                                 LineCreditInd = p.LineCreditInd,
+                                 AddOnPartInd = "N",
+                                 PartUidNo = p.PartUidNo,
+                                 ReleaseQty = 0,
+                                 UomCd = "EA",
+                                 LineOfBusinessCd = "ARG",
+                                 PriceNo = p.PriceNo,
+                                 PriceCd = p.PriceCd,
+                                 SpaPriceEffDt = p.SpaPriceEffDt,
+                                 SpaRejObsInd = p.SpaRejObsInd,
+                                 VolBreakQty = p.VolBreakQty,
+                                 ItemDestCd = p.ItemDestCd,
+                                 ItemCustDestCd = p.ItemCustDestCd,
+                                 ItemProgramId = p.ItemProgramId,
+                                 ItemProgramOrderId = p.ItemProgramOrderId,
+                                 RejObsCd = p.RejObsCd,
+                                 RejObsPct = p.RejObsPct,
+                                 RejObsUnitAmt = 0,
+                                 InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result,
+                                 UserId = _userService.GetLoggedOnUserId().Result,
+                                 //US/CAN VERSIONS - 
+                                 CanPartUidNo = p.CanPartUidNo,
+                                 CanArgPartNo = p.CanArgPartNo
+                             };
+                lstStockoutParts = result.ToList();
+                if (lstStockoutParts.Any())
+                {
+                    //CREATE A NEW STOCK OUT ORDER
+                    objOrderAltHeader = _mapper.Map<OrderAltHeaderViewModel>(orderDetails);
+                    objOrderAltHeader.CustomerName = orderDetails.ShipToCustNm;
+                    var retValue = SaveOrderDetails(objOrderAltHeader);
+                    var stockOutOrderNo = retValue.Result.OrderNo.ToString();
+                    lstOrderNos.Add(stockOutOrderNo);
+                    //Save Order Parts
+                    lstStockoutParts.ForEach(x =>
+                                            {
+                                                x.OrderNo = stockOutOrderNo;
+                                                x.LineNo = (short)(lstStockoutParts.IndexOf(x) + 1);
+                                                x.ExtraLineNo = 0;
+                                            });
+                    await _orderRepository.SaveOrderPart(lstStockoutParts);
+                    //Save Order line comments details
+                    lstPartCmnts.Clear();
+                    if (lstStockoutParts.Any() && lstAllCmnts.Any())
+                    {
+                        foreach (var obj in lstAllCmnts.ToList())
+                        {
+                            TlCustOrderCmnt objCmn = new TlCustOrderCmnt();
+                            var partFound = lstStockoutParts.Where(y => y.PartNo == obj.PartNo);
+                            if (partFound.Any())
+                            {
+                                obj.LineNo = lstStockoutParts.Where(x => x.PartNo == obj.PartNo).Select(y => y.LineNo).FirstOrDefault();
+                                obj.OrderNo = stockOutOrderNo;
+                                int extrline = await _orderRepository.GetMaxCustOrderCmntEtxtraLineNo(obj.OrderNo, (int)obj.LineNo);
+                                var existingLinCmnt = lstAllCmnts.Where(x => x.LineNo == obj.LineNo).Select(y => y.ExtraLineNo);
+                                if (existingLinCmnt.Any())
+                                    obj.ExtraLineNo = existingLinCmnt.Max() + 1;
+                                else
+                                    obj.ExtraLineNo = extrline + 1;
+
+                                obj.isAdded = true;
+                                objCmn = _mapper.Map<TlCustOrderCmnt>(obj);
+                                //_mapper.Map(obj, objCmn);
+                                lstPartCmnts.Add(objCmn);
+                                lstAllCmnts.Remove(obj);
+                            }
+                        }
+                        if (lstPartCmnts.Any())
+                            await _orderRepository.SaveOrderComnts(lstPartCmnts);
+
+                    }
+                    if (cmnts.Any())
+                    {
+                        var orderCmnts = cmnts.Where(x => x.LineNo == 99999).ToList();
+                        orderCmnts.ForEach(x =>
+                        {
+                            x.OrderNo = stockOutOrderNo;
+                            x.LineNo = 99999;
+                            x.ExtraLineNo = orderCmnts.IndexOf(x) + 1;
+                            x.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                            x.UserId = _userService.GetLoggedOnUserId().Result;
+
+                        });
+                        await _orderRepository.SaveOrderComnts(orderCmnts);
+
+                    }
+
+                }
+
                 await SendOrderDetailsToAimbocs(_orderNo);
                 await SendOrderDetailsToAimbocs(string.Join(",", lstOrderNos.ToArray()));
                 //Send Orders for Pricing
@@ -5678,7 +5844,7 @@ namespace Lkq.Core.PGWTruckload
                 orderDetails.ArCustNo = (int)CustDetails.CustNo;
                 orderDetails.PaymtTermsCd = CustDetails.PaymtTermsCd;
                 orderDetails.AllowBackOrders = CustDetails.AllowBackOrders;
-               // orderDetails.LocNo = 329;
+                // orderDetails.LocNo = 329;
                 orderDetails.OrderDt = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
                 //UPDATE INVOICE NO
                 var parameters = new OracleParameter("result", OracleDbType.Decimal, null, System.Data.ParameterDirection.Output);
@@ -6697,7 +6863,7 @@ namespace Lkq.Core.PGWTruckload
             if (openOrder != null && openOrder.OrigOrderNo != null && openOrder.OrigOrderNo != 0)
             {
                 closedOrder = await _orderRepository.GetClosedOrderByOrderNumber(openOrder.OrigOrderNo.ToString());
-                closedOrder = closedOrder.Where(x=>x.LocNo==locNo);
+                closedOrder = closedOrder.Where(x => x.LocNo == locNo);
                 var closedPart = await _orderRepository.GetClosedOrderLinesInfo(openOrder.OrigOrderNo.ToString());
                 allClosedOrderPart = closedPart.Where(x => x.PartNo == partNo && x.OrderQty != 0);
                 if (!closedOrder.Any() || !allClosedOrderPart.Any())
@@ -6705,11 +6871,11 @@ namespace Lkq.Core.PGWTruckload
             }
             else
             {
-                allClosedOrderPart = await _orderRepository.GetClosedOrderPartForCreditMemoByPartNo(partNo);               
+                allClosedOrderPart = await _orderRepository.GetClosedOrderPartForCreditMemoByPartNo(partNo);
                 if (!allClosedOrderPart.Any())
                     return null;
                 lstOrderNo = allClosedOrderPart.Select(x => x.OrderNo).Distinct().ToList();
-                closedOrder = await _orderRepository.GetClosedOrderByOrderNo(lstOrderNo, "ALLSTATUS");                
+                closedOrder = await _orderRepository.GetClosedOrderByOrderNo(lstOrderNo, "ALLSTATUS");
                 closedOrder = closedOrder.Where(x => x.LocNo == locNo && x.ShipToNo == custNo && x.CreditMemoCd == memoCd);
             }
             if (closedOrder.Any())

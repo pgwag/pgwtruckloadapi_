@@ -4840,6 +4840,7 @@ namespace Lkq.Core.PGWTruckload
                     //NILA BREAK ORDER - RETAIN ORIG_ORDER_QTY OF PARTS - 2 Jun 2025
                     //Save the order parts in a new list to check if there are any stockout parts
                     lstNewParts.AddRange(lstPart);
+                    lstCmnts = lstAllCmnts;
 
                     //SAVE ORDER LINE COMMENTS
                     if (lstCmnts.Any() && lstPart.Any())
@@ -5025,7 +5026,8 @@ namespace Lkq.Core.PGWTruckload
                             x.UserId = _userService.GetLoggedOnUserId().Result;
 
                         });
-                        await _orderRepository.SaveOrderComnts(orderCmnts);
+                        if (orderCmnts.Any())
+                            await _orderRepository.SaveOrderComnts(orderCmnts);
 
                     }
 

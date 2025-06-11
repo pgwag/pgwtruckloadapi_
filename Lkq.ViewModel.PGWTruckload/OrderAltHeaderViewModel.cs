@@ -119,5 +119,8 @@ namespace Lkq.ViewModel.PGWTruckload
         public string CreditMemoReasonCd { get { return _creditMemoReasonCd?.ToUpper(); } set { _creditMemoReasonCd = value?.ToUpper(); } }
         private string _creditMemoReasonCd;
 
+        public string? EosSourceFileName { get; set; }
+
+
     }
 }

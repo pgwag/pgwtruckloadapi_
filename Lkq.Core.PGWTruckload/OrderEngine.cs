@@ -4924,11 +4924,10 @@ namespace Lkq.Core.PGWTruckload
                 // part - original order parts collecttion
                 // lstNewParts = break order parts collection --  use join 
 
-                var result = from p in part
+                var result = (from p in part
                              join q in lstNewParts
-                             on p.PartNo equals q.PartNo
-                             where p.ItemPoNo == q.ItemPoNo
-                             && p.OrigOrderQty != q.OrigOrderQty
+                             on  p.PartNo equals q.PartNo
+                             where p.ItemPoNo == q.ItemPoNo                            
                              select new TlCustOrderPart
                              {
                                  PartNo = p.PartNo,
@@ -4966,8 +4965,10 @@ namespace Lkq.Core.PGWTruckload
                                  //US/CAN VERSIONS - 
                                  CanPartUidNo = p.CanPartUidNo,
                                  CanArgPartNo = p.CanArgPartNo
-                             };
-                lstStockoutParts = result.ToList();
+                             });
+                lstStockoutParts = result.Where(x=>x.OrigOrderQty !=0).ToList();
+                lstStockoutParts.AddRange(part.Where(p => p.OrderQty == 0).ToList());
+
                 if (lstStockoutParts.Any())
                 {
                     //CREATE A NEW STOCK OUT ORDER

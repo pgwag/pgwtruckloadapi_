@@ -179,6 +179,29 @@ namespace Lkq.Api.PGWTruckload
             }
 
             app.UseStaticFiles();
+            // SQL logging
+            app.Use(async (context, next) =>
+            {
+                var correlationId = Guid.NewGuid().ToString();
+                context.Items["CorrelationId"] = correlationId;
+                using (Serilog.Context.LogContext.PushProperty("CorrelationId", correlationId))
+                {
+                    await next();
+                }
+            });
+
+            app.UseSerilogRequestLogging(options =>
+            {
+                options.MessageTemplate = "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0.0000} ms by {UserName}";
+                options.EnrichDiagnosticContext = (diagnosticContext, httpContext) =>
+                {
+                    if (httpContext.Items.TryGetValue("CorrelationId", out var correlationId))
+                    {
+                        diagnosticContext.Set("CorrelationId", correlationId?.ToString());
+                    }
+                    diagnosticContext.Set("UserName", httpContext.User?.Identity?.Name);
+                };
+            });
             app.UseRouting();
             app.UseCors(x => x.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
             app.UseAuthentication();

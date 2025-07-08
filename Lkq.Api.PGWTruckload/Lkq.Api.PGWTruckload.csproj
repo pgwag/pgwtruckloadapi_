@@ -44,6 +44,7 @@
 		<PackageReference Include="Serilog.Extensions.Logging" Version="9.0.1" />
 		<PackageReference Include="Serilog.Sinks.Console" Version="4.1.0" />
 		<PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
+		<PackageReference Include="Serilog.Sinks.MSSqlServer" Version="8.2.1" />
 		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="6.2.1" />
 		<PackageReference Include="System.Configuration.ConfigurationManager" Version="7.0.0" />
 		<PackageReference Include="System.DirectoryServices.AccountManagement" Version="5.0.0" />

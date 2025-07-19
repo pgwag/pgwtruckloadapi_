@@ -1,8 +1,11 @@
 ﻿using AutoMapper;
+using DocumentFormat.OpenXml.Office2010.ExcelAc;
 using Lkq.Models.PGWTruckload;
 using Lkq.ViewModel.PGWTruckload;
 using Lkq.ViewModel.PGWTruckload.Export;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Lkq.Core.PGWTruckload.MappingProfiles
 {
@@ -209,7 +212,8 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
                  .ForMember(dest => dest.OrderNo, opt => opt.MapFrom(src => src.OrderNo.PadRight(12)))
                  .ForMember(dest => dest.PartNo, opt => opt.MapFrom(src => src.PartNo.PadRight(14)))
                 .ForMember(dest => dest.UnitsQty, opt => opt.MapFrom(src => Convert.ToString(src.OrderQty).PadLeft(9, '0')));
-            CreateMap<TlCustOrderHist, OrderHistoryViewModel>();
+            CreateMap<TlCustOrderHist, OrderHistoryViewModel>()
+                .ForMember(dest => dest.ORDERINFO, opt => opt.MapFrom(src => JoinStr(src.OrderInformation)));
             CreateMap<TlCustOrderPartHist, OrderHistoryViewModel>();
             CreateMap<TlCustOrderPart, CustOrderPartViewModel>();
             CreateMap<RedirectListViewModel, TlCustomerRedirect>();
@@ -637,6 +641,29 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
             CreateMap<TlHeavytruckPartXref, HeavytruckPartXref>();
             CreateMap<TlCustomerComments, CustomerComments>();
             CreateMap<CustomerComments, TlCustomerComments>();
+            
+            CreateMap<TlCustOrder, OptimizeOrderViewModel>()
+                .ForMember(dest => dest.ORDERINFO, opt => opt.MapFrom(src => JoinStr(src.OrderInformation)))
+                .ForMember(dest => dest.SCHEDULEDT, opt => opt.MapFrom(src => src.ScheduleDt))
+                .ForMember(dest => dest.DELIVERYDT, opt => opt.MapFrom(src => src.DeliveryDt))
+                 .ForMember(dest => dest.ORDERNO, opt => opt.MapFrom(src => src.OrderNo))
+                .ForMember(dest => dest.CUSTNM, opt => opt.MapFrom(src => src.ShipToCustNm))
+                .ForMember(dest => dest.CITYNM, opt => opt.MapFrom(src => src.ShipToCityNm))
+                 .ForMember(dest => dest.ESTIMATEDPACKERS, opt => opt.MapFrom(src => src.EstimatedPackers))
+                .ForMember(dest => dest.AimbocsProcessing, opt => opt.MapFrom(src => src.AimbocsProcessing))
+                 .ForMember(dest => dest.ORDERWGT, opt => opt.MapFrom(src => src.OrderWgt))
+                 .ForMember(dest => dest.ORDERSTATUSCD, opt => opt.MapFrom(src => src.OrderStatusCd))
+                .ForMember(dest => dest.ORDERPALLETQTY, opt => opt.MapFrom(src => src.OrderPalletQty));
+
+
+
+        }
+        private List<string> JoinStr(string input)
+        {
+            if (String.IsNullOrEmpty(input))
+                return null;
+            else
+                return input.Split(',').ToList();
         }
 
         private string ReturnYesNo(bool? value)

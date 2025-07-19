@@ -114,6 +114,7 @@ namespace Lkq.Core.PGWTruckload
                 foreach (TlCustOrder orderDetail in orderDetails)
                 {
                     objCustomerOrderViewModel = _mapper.Map<OrderViewModel>(orderDetail);
+                    objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrderDetails.Add(objCustomerOrderViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null)
@@ -140,11 +141,7 @@ namespace Lkq.Core.PGWTruckload
                     TotalCount = pagedData.TotalCount,
                     TotalPages = pagedData.TotalPages
                 };
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                    return x;
-                }).ToList();
+                
                 objCustomerOrder.orderList = pagedData;
                 objCustomerOrder.pagingMetaData = pagingMetadata;
                 //if (objCustomerOrder.orderList.Count > 0)
@@ -364,6 +361,7 @@ namespace Lkq.Core.PGWTruckload
                 foreach (TlCustOrder orderDetail in orderDetails)
                 {
                     objCustomerOrderViewModel = _mapper.Map<OrderViewModel>(orderDetail);
+                    objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrderDetails.Add(objCustomerOrderViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null)
@@ -390,11 +388,7 @@ namespace Lkq.Core.PGWTruckload
                     TotalCount = pagedData.TotalCount,
                     TotalPages = pagedData.TotalPages
                 };
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                    return x;
-                }).ToList();
+                
                 objCustomerOrder.orderList = pagedData;
                 objCustomerOrder.pagingMetaData = pagingMetadata;
                 //if (objCustomerOrder.orderList.Count > 0)
@@ -421,6 +415,7 @@ namespace Lkq.Core.PGWTruckload
                 foreach (TlCustOrder orderDetail in orderDetails)
                 {
                     objCustomerOrderViewModel = _mapper.Map<OrderViewModel>(orderDetail);
+                    objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrderDetails.Add(objCustomerOrderViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null)
@@ -447,11 +442,7 @@ namespace Lkq.Core.PGWTruckload
                     TotalCount = pagedData.TotalCount,
                     TotalPages = pagedData.TotalPages
                 };
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                    return x;
-                }).ToList();
+               
                 objCustomerOrder.orderList = pagedData;
                 objCustomerOrder.pagingMetaData = pagingMetadata;
                 //if (objCustomerOrder.orderList.Count > 0)
@@ -479,6 +470,7 @@ namespace Lkq.Core.PGWTruckload
                 foreach (TlCustOrder orderDetail in orderDetails.OrderByDescending(x => x.OrderNo))
                 {
                     objCustomerOrderViewModel = _mapper.Map<OrderViewModel>(orderDetail);
+                    objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrderDetails.Add(objCustomerOrderViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null)
@@ -505,11 +497,7 @@ namespace Lkq.Core.PGWTruckload
                     TotalCount = pagedData.TotalCount,
                     TotalPages = pagedData.TotalPages
                 };
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                    return x;
-                }).ToList();
+               
                 objCustomerOrder.orderList = pagedData;
                 objCustomerOrder.pagingMetaData = pagingMetadata;
                 //if (objCustomerOrder.orderList.Count > 0)
@@ -567,6 +555,7 @@ namespace Lkq.Core.PGWTruckload
                     var partQty = partResult.Where(x => x.ORDERNO == orderDetail.OrderNo).Select(y => y).FirstOrDefault();
                     objCustOrderPartViewModel.ORDERQTY = partQty.ORDERQTY;
                     objCustOrderPartViewModel.ORIGORDERQTY = partQty.ORIGORDERQTY;
+                    objCustOrderPartViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrders.Add(objCustOrderPartViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null || filters.orderQty != null || filters.origOrderQty != null)
@@ -595,11 +584,7 @@ namespace Lkq.Core.PGWTruckload
                     TotalCount = pagedData.TotalCount,
                     TotalPages = pagedData.TotalPages
                 };
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                    return x;
-                }).ToList();
+               
                 objCustomerOrder.orderList = pagedData;
                 objCustomerOrder.pagingMetaData = pagingMetadata;
                 //if (objCustomerOrder.orderList.Count > 0)
@@ -1560,7 +1545,7 @@ namespace Lkq.Core.PGWTruckload
                                 ordersList.OLDSHIPTONO = orderDetail.OldShipToNo;
                                 ordersList.CUSTNO = orderDetail.ShipToNo;
                                 ordersList.ORDERDT = orderDetail.OrderDt.Value.ToString("MM/dd/yyyy");
-
+                                ordersList.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                                 lstOrderViewModel.Add(ordersList);
                             }
                         }
@@ -1585,11 +1570,7 @@ namespace Lkq.Core.PGWTruckload
                 var orderByProperty = typeof(BreakOrdersViewModel).GetProperty(sort.ToUpper());
                 var pagedData = PagedList<BreakOrdersViewModel>.ToPagedList(lstOrderViewModel, pageNumber,
                 pageSize, sortOrder, x => orderByProperty.GetValue(x));
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                    return x;
-                }).ToList();
+                
 
                 PagingMetadata pagingMetadata = new PagingMetadata()
                 {
@@ -1725,12 +1706,6 @@ namespace Lkq.Core.PGWTruckload
                 }
                 var pagedData = PagedList<OrderHistoryViewModel>.ToPagedList(lstOrderHistoryViewModel, pageNumber,
                 pageSize, sortOrder, x => orderByProperty.GetValue(x));
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "CLOSED").Result.ToList();
-                    return x;
-                }).ToList();
-
                 PagingMetadata pagingMetadata = new PagingMetadata()
                 {
                     CurrentPage = pagedData.CurrentPage,
@@ -2955,69 +2930,22 @@ namespace Lkq.Core.PGWTruckload
             var optimizeOrder = new List<OptimizeOrderViewModel>();
             var objOptimizeOrderSummary = new OptimizeSummary();
             List<TlCustOrder> objCustOrderDetail = new List<TlCustOrder>();
-            var abvNames = await _orderRepository.GetCustomerAbvName();
-            if (orderNo != null)
-            {
-                var orderDetail = await _orderRepository.GetOrdersByOrderNo(orderNo, Constants.ORDERSTATUSRELEASED);
-                objCustOrderDetail = orderDetail.Where(x => x.LocNo == locNo).ToList();
-            }
-            else if (custno > 0)
-            {
-                var orderDetail = await _orderRepository.GetOrdersByCustNo(custno, Constants.ORDERSTATUSRELEASED);
-                objCustOrderDetail = orderDetail.Where(x => x.LocNo == locNo).ToList();
-            }
-            else if (custkeyword != null)
-            {
-                var orderDetail = await _orderRepository.GetOrdersByKeyword(custkeyword, Constants.ORDERSTATUSRELEASED);
-                objCustOrderDetail = orderDetail.Where(x => x.LocNo == locNo).ToList();
-            }
-            else
-            {
-                var orderDetail = await _orderRepository.GetOrdersByStatus(Constants.ORDERSTATUSRELEASED);
-                objCustOrderDetail = orderDetail.Where(x => x.LocNo == locNo).ToList();
-            }
+            string ConnString = _configuration.GetConnectionString("OracleDBConnection");
+            if (orderNo == null) 
+                orderNo = "0";            
+            if (custkeyword == null)
+                custkeyword = "0";
 
-            foreach (TlCustOrder orderDetail in objCustOrderDetail)
+            objCustOrderDetail = await _orderRepository.GetOptimzeOrder(locNo, ConnString,orderNo, custno, custkeyword);
+            if(objCustOrderDetail.Any())                
             {
-                var lstParts = await _orderRepository.GetCustOrderPartInfo(orderDetail.OrderNo);
-                //If order has no part or order qty 0 then don't show this order
-                bool validPartAvailable = lstParts.Any(x => x.OrderQty > 0);
-                if (validPartAvailable)
+                foreach (TlCustOrder item in objCustOrderDetail)
                 {
-                    if (orderDetail.LoadNo != null && orderDetail.LoadNo > 0)
-                    {
-                        var loadDetails = await _orderRepository.GetAIMBOCSFromTlLoad(orderDetail.LoadNo);
-                        var loadOrderDetails = await _orderRepository.GetAIMBOCSDetails(orderDetail.OrderNo);
-                        var ordersWithTruckLoadRoute = from a in objCustOrderDetail
-                                                       join b in loadOrderDetails on a.OrderNo equals b.OrderNo
-                                                       where a.RoutingDesc == Constants.ROUTINGDESC_TRUCKLOAD
-                                                       select a;
-                        if (loadDetails != null && loadDetails.Count() > 0 && ordersWithTruckLoadRoute != null && ordersWithTruckLoadRoute.Count() > 0)
-                        {
-                            var custShipToDetails = await _orderRepository.GetAltHeaderInfo(orderDetail.ShipToNo);
-                            var custOrderProfile = await _orderRepository.GetCustOrderProfileById(orderDetail.OrderNo);
-                            var CustNm = abvNames.Where(x => x.OrderNo == orderDetail.OrderNo).FirstOrDefault().CustAbvName;
-                            var result = (new OptimizeOrderViewModel
-                            {
-                                ORDERNO = orderDetail.OrderNo,
-                                CUSTNM = CustNm,
-                                CITYNM = custShipToDetails.FirstOrDefault().CityNm,
-                                TOPSCODE = custOrderProfile?.TopsCode ?? custShipToDetails.FirstOrDefault().TopsCode,
-                                DELIVERYDT = orderDetail.DeliveryDt == null ? null : DateTime.Parse(orderDetail.DeliveryDt?.ToString("yyyy-MM-dd")),
-                                SCHEDULEDT = orderDetail.ScheduleDt == null ? null : DateTime.Parse(orderDetail.ScheduleDt?.ToString("yyyy-MM-dd")),
-                                ORDERPALLETQTY = (short?)(loadOrderDetails.FirstOrDefault().FullPalletPallets + loadOrderDetails.FirstOrDefault().LamiRepackPallets +
-                                loadOrderDetails.FirstOrDefault().SundryRepackPallets + loadOrderDetails.FirstOrDefault().TempRepackPallets),
-                                ORDERWGT = orderDetail.OrderWgt,
-                                ESTIMATEDPACKERS = orderDetail.EstimatedPackers,
-                                ORDERSTATUSCD = orderDetail.OrderStatusCd,
-                                AimbocsProcessing = orderDetail.AimbocsProcessing,
-                                DUEDATE = orderDetail.RequestedDt == null ? null : DateTime.Parse(orderDetail.RequestedDt?.ToString("yyyy-MM-dd")),
-                            });
-                            optimizeOrder.Add(result);
-                        }
-                    }
+                    OptimizeOrderViewModel optimizeObj = _mapper.Map<OptimizeOrderViewModel>(item);
+                    optimizeOrder.Add(optimizeObj);
                 }
-            }
+            }              
+            
             optimizeOrder = optimizeOrder.Where(x => filters.Order_No != null && x.ORDERNO != null && x.ORDERNO.Contains(filters.Order_No) || filters.Order_No == null)
                     .Where(x => filters.Schedule_Dt != null && x.SCHEDULEDT != null && Convert.ToDateTime(x.SCHEDULEDT).ToShortDateString() == filters.Schedule_Dt || filters.Schedule_Dt == null)
                     .Where(x => filters.Delivery_Dt != null && x.DELIVERYDT != null && Convert.ToDateTime(x.DELIVERYDT).ToShortDateString() == filters.Delivery_Dt || filters.Delivery_Dt == null)
@@ -3044,11 +2972,7 @@ namespace Lkq.Core.PGWTruckload
                 TotalCount = pagedData.TotalCount,
                 TotalPages = pagedData.TotalPages
             };
-            pagedData.Select(x =>
-            {
-                x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                return x;
-            }).ToList();
+            
             objOptimizeOrderSummary.optimizeOrderList = pagedData;
             objOptimizeOrderSummary.pagingMetaData = pagingMetadata;
             if (objOptimizeOrderSummary.optimizeOrderList.Count > 0)
@@ -3909,7 +3833,8 @@ namespace Lkq.Core.PGWTruckload
                         OrderStatusCd = orderDetail.OrderStatusCd,
                         Pad = orderDetail.PadId,
                         EstimatedPackers = orderDetail.EstimatedPackers,
-                        AimbocsProcessing = orderDetail.AimbocsProcessing
+                        AimbocsProcessing = orderDetail.AimbocsProcessing,
+                        OrderInfo = orderDetail.OrderInformation?.Split(',').ToList()
                     });
                     transmitDetails.Add(TransmitOrderDetails);
                 }
@@ -3929,11 +3854,7 @@ namespace Lkq.Core.PGWTruckload
             var sort = ConvertTransmitSort(sortColumn);
             var orderByProperty = typeof(TransmitLoadNo).GetProperty(sort);
             var pagedData = PagedList<TransmitLoadNo>.ToSortedList(transmitDetails, sortOrder, x => orderByProperty.GetValue(x));
-            pagedData.Select(x =>
-            {
-                x.OrderInfo = GetOrderInfo(x.OrderNo, "OPEN").Result.ToList();
-                return x;
-            }).ToList();
+            
             var results = pagedData.GroupBy(
                   p => p.LoadNo, (key, g) => new TransmitOrderViewModel() { LoadNo = key, TransmitLoadNos = g.ToList() }).ToList();
 
@@ -7007,7 +6928,8 @@ namespace Lkq.Core.PGWTruckload
                         OrderStatusCd = orderDetail.OrderStatusCd,
                         Pad = orderDetail.PadId,
                         EstimatedPackers = orderDetail.EstimatedPackers,
-                        AimbocsProcessing = orderDetail.AimbocsProcessing
+                        AimbocsProcessing = orderDetail.AimbocsProcessing,
+                        OrderInfo  = orderDetail.OrderInformation?.Split(',').ToList()
                     });
                     transmitDetails.Add(TransmitOrderDetails);
                 }
@@ -7027,11 +6949,11 @@ namespace Lkq.Core.PGWTruckload
             var sort = ConvertTransmitSort(sortColumn);
             var orderByProperty = typeof(TransmitLoadNo).GetProperty(sort);
             var pagedData = PagedList<TransmitLoadNo>.ToSortedList(transmitDetails, sortOrder, x => orderByProperty.GetValue(x));
-            pagedData.Select(x =>
-            {
-                x.OrderInfo = GetOrderInfo(x.OrderNo, "OPEN").Result.ToList();
-                return x;
-            }).ToList();
+            //pagedData.Select(x =>
+            //{
+            //    x.OrderInfo = GetOrderInfo(x.OrderNo, "OPEN").Result.ToList();
+            //    return x;
+            //}).ToList();
             var results = pagedData.GroupBy(
                   p => p.LoadNo, (key, g) => new TransmitOrderViewModel() { LoadNo = key, TransmitLoadNos = g.ToList() }).ToList();
 
@@ -7075,6 +6997,7 @@ namespace Lkq.Core.PGWTruckload
                 foreach (TlCustOrder orderDetail in orderDetails)
                 {
                     objCustomerOrderViewModel = _mapper.Map<OrderViewModel>(orderDetail);
+                    objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrderDetails.Add(objCustomerOrderViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null)
@@ -7101,11 +7024,7 @@ namespace Lkq.Core.PGWTruckload
                     TotalCount = pagedData.TotalCount,
                     TotalPages = pagedData.TotalPages
                 };
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                    return x;
-                }).ToList();
+               
                 objCustomerOrder.orderList = pagedData;
                 objCustomerOrder.pagingMetaData = pagingMetadata;
                 //if (objCustomerOrder.orderList.Count > 0)

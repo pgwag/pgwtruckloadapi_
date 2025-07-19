@@ -1,10 +1,12 @@
 ﻿using Lkq.Data.PGWTruckload.Interfaces;
 using Lkq.Models.PGWTruckload;
 using Microsoft.Extensions.Configuration;
+using Microsoft.VisualBasic;
 using Oracle.ManagedDataAccess.Client;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Lkq.Data.PGWTruckload
@@ -1044,6 +1046,47 @@ namespace Lkq.Data.PGWTruckload
         public async Task<IEnumerable<TlCustOrderHist>> GetClosedOrdersbyLocNo(int locNo)
         {
             return await _unitOfWork.Repository<TlCustOrderHist>().FindAllAsync(a => a.LocNo == locNo);
+        }
+        public async Task<List<TlCustOrder>> GetOptimzeOrder(int locNo, string connString, string orderNo, long shipToNo, string custKeyword)
+        {
+
+            List<TlCustOrder> orderDtls = new List<TlCustOrder>();            
+            using (OracleConnection conn = new OracleConnection(connString))
+            {
+                await conn.OpenAsync().ConfigureAwait(false);
+                using (OracleCommand cmd = new OracleCommand("TRUCKLOAD.P_TL_GET_OPTIMIZE_ORDER", conn))
+                {
+                    var k = new
+                    {
+                        in_loc_no = locNo,
+                        in_order_no = orderNo,
+                        in_cust_no = shipToNo,
+                        in_cust_keyword = custKeyword,
+                        out_order_dtls = "[]"
+                    };
+                    var ds = cmd.ExecuteDataSet(k);
+                    Func<string, int> I = d => d.Length > 0 ? int.Parse(d) : 0;
+                    Func<string, decimal> F = d => d.Length > 0 ? decimal.Parse(d) : 0;
+                    orderDtls = ds.Tables.Count == 0 ? new List<TlCustOrder>() : ds.Tables[0].AsEnumerable().Select(x => new TlCustOrder()
+                    {
+                        OrderNo = x["order_no"]?.ToString(),
+                        ScheduleDt = x["schedule_dt"]?.ToString()==""? null : Convert.ToDateTime(x["schedule_dt"]?.ToString()),
+                        RequestedDt = x["requested_dt"]?.ToString()==""? null :  Convert.ToDateTime(x["requested_dt"]?.ToString()),
+                        DeliveryDt = x["delivery_dt"]?.ToString()==""? null : Convert.ToDateTime(x["delivery_dt"]?.ToString()),
+                        OrderWgt = I(x["order_wgt"]?.ToString()),
+                        OrderPalletQty = I(x["order_pallet"]?.ToString()),
+                        AimbocsProcessing = x["aimbocs_processing"]?.ToString(),
+                        EstimatedPackers = F(x["estimated_packers"]?.ToString()),
+                        OrderStatusCd = x["order_status_cd"]?.ToString(),
+                        ShipToCityNm = x["ship_to_city_nm"]?.ToString(),
+                        ShipToCustNm = x["cust_abv_name"]?.ToString(),
+                        OrderDt = Convert.ToDateTime(x["order_dt"]?.ToString()),
+                        OrderInformation = x["order_information"]?.ToString()
+                    }).ToList();
+                }
+            }
+            return orderDtls;
+
         }
 
     }

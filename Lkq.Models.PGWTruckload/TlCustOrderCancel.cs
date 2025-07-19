@@ -177,5 +177,6 @@ namespace Lkq.Models.PGWTruckload
         public string SealNumber { get; set; }
         public string OrderPriorityInd { get; set; }
         public string ExactQtyInd { get; set; }
+        public string OrderInformation { get; set; }
     }
 }

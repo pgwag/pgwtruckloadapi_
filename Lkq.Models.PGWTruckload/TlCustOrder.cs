@@ -189,6 +189,7 @@ namespace Lkq.Models.PGWTruckload
 
         public string WmsOrderStatusCd { get; set; }
         public string EosSourceFileName { get; set; }
+        public string OrderInformation { get; set; }
         //public decimal? Estimated_packers { get; set; }
         public virtual TlCustomer CustNoNavigation { get; set; }
         public virtual ICollection<TlCustOrderCmnt> TlCustOrderCmnts { get; set; }

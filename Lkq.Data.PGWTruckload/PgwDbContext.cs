@@ -1188,6 +1188,11 @@ namespace Lkq.Data.PGWTruckload
                     .IsUnicode(false)
                     .HasColumnName("EOS_SOURCE_FILE_NAME");
 
+                entity.Property(e => e.OrderInformation)
+                   .HasMaxLength(500)
+                   .IsUnicode(false)
+                   .HasColumnName("ORDER_INFORMATION");
+
 
                 entity.HasOne(d => d.CustNoNavigation)
                     .WithMany(p => p.TlCustOrders)
@@ -1941,6 +1946,11 @@ namespace Lkq.Data.PGWTruckload
                     .HasMaxLength(1)
                     .IsUnicode(false)
                     .HasColumnName("EXACT_QTY_IND");
+
+                entity.Property(e => e.OrderInformation)
+                  .HasMaxLength(500)
+                  .IsUnicode(false)
+                  .HasColumnName("ORDER_INFORMATION");
             });
 
             modelBuilder.Entity<TlCustOrderCmntCancel>(entity =>
@@ -4328,6 +4338,11 @@ namespace Lkq.Data.PGWTruckload
                     .HasMaxLength(1)
                     .IsUnicode(false)
                     .HasColumnName("EXACT_QTY_IND");
+
+                entity.Property(e => e.OrderInformation)
+                  .HasMaxLength(500)
+                  .IsUnicode(false)
+                  .HasColumnName("ORDER_INFORMATION");
 
 
             });

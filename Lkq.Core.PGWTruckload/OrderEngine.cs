@@ -114,7 +114,7 @@ namespace Lkq.Core.PGWTruckload
                 foreach (TlCustOrder orderDetail in orderDetails)
                 {
                     objCustomerOrderViewModel = _mapper.Map<OrderViewModel>(orderDetail);
-                    objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
+                   // objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrderDetails.Add(objCustomerOrderViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null)
@@ -361,7 +361,7 @@ namespace Lkq.Core.PGWTruckload
                 foreach (TlCustOrder orderDetail in orderDetails)
                 {
                     objCustomerOrderViewModel = _mapper.Map<OrderViewModel>(orderDetail);
-                    objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
+                    //objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrderDetails.Add(objCustomerOrderViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null)
@@ -415,7 +415,7 @@ namespace Lkq.Core.PGWTruckload
                 foreach (TlCustOrder orderDetail in orderDetails)
                 {
                     objCustomerOrderViewModel = _mapper.Map<OrderViewModel>(orderDetail);
-                    objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
+                   // objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrderDetails.Add(objCustomerOrderViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null)
@@ -470,7 +470,7 @@ namespace Lkq.Core.PGWTruckload
                 foreach (TlCustOrder orderDetail in orderDetails.OrderByDescending(x => x.OrderNo))
                 {
                     objCustomerOrderViewModel = _mapper.Map<OrderViewModel>(orderDetail);
-                    objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
+                   // objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrderDetails.Add(objCustomerOrderViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null)
@@ -555,7 +555,7 @@ namespace Lkq.Core.PGWTruckload
                     var partQty = partResult.Where(x => x.ORDERNO == orderDetail.OrderNo).Select(y => y).FirstOrDefault();
                     objCustOrderPartViewModel.ORDERQTY = partQty.ORDERQTY;
                     objCustOrderPartViewModel.ORIGORDERQTY = partQty.ORIGORDERQTY;
-                    objCustOrderPartViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
+      //              objCustOrderPartViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrders.Add(objCustOrderPartViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null || filters.orderQty != null || filters.origOrderQty != null)
@@ -1545,7 +1545,7 @@ namespace Lkq.Core.PGWTruckload
                                 ordersList.OLDSHIPTONO = orderDetail.OldShipToNo;
                                 ordersList.CUSTNO = orderDetail.ShipToNo;
                                 ordersList.ORDERDT = orderDetail.OrderDt.Value.ToString("MM/dd/yyyy");
-                                ordersList.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
+                               // ordersList.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                                 lstOrderViewModel.Add(ordersList);
                             }
                         }
@@ -3834,7 +3834,7 @@ namespace Lkq.Core.PGWTruckload
                         Pad = orderDetail.PadId,
                         EstimatedPackers = orderDetail.EstimatedPackers,
                         AimbocsProcessing = orderDetail.AimbocsProcessing,
-                        OrderInfo = orderDetail.OrderInformation?.Split(',').ToList()
+                        OrderInfo = orderDetail.OrderInformation== null? new List<string>() : orderDetail.OrderInformation?.Split(',').ToList()
                     });
                     transmitDetails.Add(TransmitOrderDetails);
                 }
@@ -6929,7 +6929,7 @@ namespace Lkq.Core.PGWTruckload
                         Pad = orderDetail.PadId,
                         EstimatedPackers = orderDetail.EstimatedPackers,
                         AimbocsProcessing = orderDetail.AimbocsProcessing,
-                        OrderInfo  = orderDetail.OrderInformation?.Split(',').ToList()
+                        OrderInfo  = orderDetail.OrderInformation == null ? new List<string>() : orderDetail.OrderInformation?.Split(',').ToList()
                     });
                     transmitDetails.Add(TransmitOrderDetails);
                 }
@@ -6997,7 +6997,7 @@ namespace Lkq.Core.PGWTruckload
                 foreach (TlCustOrder orderDetail in orderDetails)
                 {
                     objCustomerOrderViewModel = _mapper.Map<OrderViewModel>(orderDetail);
-                    objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
+                  //  objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrderDetails.Add(objCustomerOrderViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null)

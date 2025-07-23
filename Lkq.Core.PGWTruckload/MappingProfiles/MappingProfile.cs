@@ -63,13 +63,15 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
             CreateMap<TlCustomerShipto, CustomerProfileViewModel>();
             CreateMap<TlCustOrder, OrderViewModel>()
              .ForMember(dest => dest.ShowReport, opt => opt.MapFrom(src => !string.IsNullOrEmpty(src.CreditMemoReasonCd) || src.OrderSubNo == 1 ? false : true))
-             .ForMember(dest => dest.CreditMemo, opt => opt.MapFrom(src => !string.IsNullOrEmpty(src.CreditMemoReasonCd) ? true : false));
+             .ForMember(dest => dest.CreditMemo, opt => opt.MapFrom(src => !string.IsNullOrEmpty(src.CreditMemoReasonCd) ? true : false))
+             .ForMember(dest => dest.ORDERINFO, opt => opt.MapFrom(src => JoinStr(src.OrderInformation)));
             // .ForMember(dest => dest.WmsOrderStatusCd, opt => opt.MapFrom(src =>src.WmsOrderStatusCd));
             CreateMap<TlCustomer, CustOrderProfileViewModel>();
             CreateMap<TlCustOrderProfileHist, CustOrderProfileViewModel>();
             CreateMap<CustOrderProfileViewModel,TlCustOrderProfileHist >();
             CreateMap<TlCustOrder, OrderAltHeaderViewModel>();
-            CreateMap<TlCustOrder, BreakOrdersViewModel>();
+            CreateMap<TlCustOrder, BreakOrdersViewModel>()
+                .ForMember(dest => dest.ORDERINFO, opt => opt.MapFrom(src => JoinStr(src.OrderInformation)));
             CreateMap<OrderAltHeaderViewModel, TlCustOrder>()
                 .ForMember(dest => dest.OrderPrimeNo, opt => opt.MapFrom(src => src.OrderNo));
             CreateMap<TlCustOrderPart, OrderViewModel>();
@@ -660,10 +662,14 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
         }
         private List<string> JoinStr(string input)
         {
+            List<string> res = new List<string>();
             if (String.IsNullOrEmpty(input))
-                return null;
+                return res;
             else
-                return input.Split(',').ToList();
+            {
+                res = input.Split(',').ToList();
+                return res;
+            }
         }
 
         private string ReturnYesNo(bool? value)

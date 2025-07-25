@@ -655,6 +655,7 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
                 .ForMember(dest => dest.AimbocsProcessing, opt => opt.MapFrom(src => src.AimbocsProcessing))
                  .ForMember(dest => dest.ORDERWGT, opt => opt.MapFrom(src => src.OrderWgt))
                  .ForMember(dest => dest.ORDERSTATUSCD, opt => opt.MapFrom(src => src.OrderStatusCd))
+                 .ForMember(dest => dest.TOPSCODE, opt => opt.MapFrom(src => src.EosSourceFileName))
                 .ForMember(dest => dest.ORDERPALLETQTY, opt => opt.MapFrom(src => src.OrderPalletQty));
 
 

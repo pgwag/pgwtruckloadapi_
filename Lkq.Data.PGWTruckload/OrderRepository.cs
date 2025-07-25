@@ -1081,7 +1081,8 @@ namespace Lkq.Data.PGWTruckload
                         ShipToCityNm = x["ship_to_city_nm"]?.ToString(),
                         ShipToCustNm = x["cust_abv_name"]?.ToString(),
                         OrderDt = Convert.ToDateTime(x["order_dt"]?.ToString()),
-                        OrderInformation = x["order_information"]?.ToString()
+                        OrderInformation = x["order_information"]?.ToString(),
+                        EosSourceFileName = x["tops_code"]?.ToString()
                     }).ToList();
                 }
             }

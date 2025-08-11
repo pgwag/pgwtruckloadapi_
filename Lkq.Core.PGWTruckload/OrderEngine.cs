@@ -6070,8 +6070,10 @@ namespace Lkq.Core.PGWTruckload
                                 Sequence = orders.Where(x => x.OrderNo == orderDetails.OrderNo).FirstOrDefault().Sequence,
                                 AimbocsProcessing = orderDetails.AimbocsProcessing,
                                 RouteNumber = 1,
-                                CustKeyword = custShipToDetails.FirstOrDefault().OldShipToNo,
-                                CustNm = CustNm
+                                CustKeyword = orderDetails.OldShipToNo,
+                                CustNm = CustNm,
+                                OrderInformation = orderDetails.OrderInformation
+                                
                             });
                             oLoad.Add(result);
                             buildLoadListSummary.TotalPallet += Convert.ToInt32(orderDetails.OrderPalletQty);

@@ -6072,7 +6072,7 @@ namespace Lkq.Core.PGWTruckload
                                 RouteNumber = 1,
                                 CustKeyword = orderDetails.OldShipToNo,
                                 CustNm = CustNm,
-                                OrderInformation = orderDetails.OrderInformation
+                                OrderInfo = orderDetails.OrderInformation
                                 
                             });
                             oLoad.Add(result);

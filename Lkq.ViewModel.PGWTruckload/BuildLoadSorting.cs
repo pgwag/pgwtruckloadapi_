@@ -28,6 +28,6 @@ namespace Lkq.ViewModel.PGWTruckload
         public string CustNm { get { return _custNm?.ToUpper(); } set { _custNm = value?.ToUpper(); } }
         private string _custNm;
 
-        public string OrderInformation { get; set; }
+        public string OrderInfo { get; set; }
     }
 }

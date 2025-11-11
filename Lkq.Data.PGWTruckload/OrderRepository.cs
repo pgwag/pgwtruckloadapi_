@@ -1090,5 +1090,32 @@ namespace Lkq.Data.PGWTruckload
 
         }
 
+        public async Task<(string, string)> CombineOrder(string masterOrder, string userId, string lstOrderNo, string connectionString, int locNo)
+        {
+            using (OracleConnection conn = new OracleConnection(connectionString))
+            {
+                await conn.OpenAsync().ConfigureAwait(false);
+
+                using (OracleCommand cmd = new OracleCommand("Truckload.p_tl_save_combine_order", conn))
+                {
+                    var k = new
+                    {
+                        in_master_order_no = masterOrder,
+                        in_order_nos = lstOrderNo,
+                        in_user_id = userId,
+                        in_loc_no = locNo,
+                        out_status_cd = ">>",
+                        out_status_text = ">>"
+                    };
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddObject(k);
+                    cmd.ExecuteNonQuery();
+                    var StatusCd = cmd.Parameters["out_status_cd"].Value.ToString() + string.Empty;
+                    var StatusText = cmd.Parameters["out_status_txt"].Value.ToString() + string.Empty;
+                    return (StatusCd, StatusText);
+                }
+            }
+        }
+
     }
 }

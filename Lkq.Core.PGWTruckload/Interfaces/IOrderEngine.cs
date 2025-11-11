@@ -57,7 +57,7 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         public Task<(bool saveCustOrderCmnt, bool duplicateCustOrderCmnt, bool aimbocsRunning)> SaveCustOrderCmnt(CustOrderCmntViewModel custOrderCmnt);
         public Task<(bool updateCmnt, bool duplicateCmnt, bool aimbocsRunning, string errorMsg)> UpdateCustOrderCmnt(CustOrderCmntViewModel editCustOrderCmnt);
         public Task<(bool ret, bool aimbocsRunning, string errorMsg)> DeleteCustOrderCmnt(CustOrderCmntViewModel deleteCustOrderCmnt);
-        public Task<string> SaveCombineOrder(string masterOrderNo, int total, int weight, List<OrderList> orderList);
+        public Task<(bool, string)> SaveCombineOrder(string masterOrderNo, int locNo, List<OrderList> orderList);
         public Task<BreakOrderSummary> BreakOrderSearch(int locNo, SearchBreakOrdersViewModel breakOrdersViewModel, BreakOrderFiltersViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<AIMBOCSViewModel> GetAIMBOCSInfoBreakOrders(string orderNo);
         public Task<(bool ret, string res)> UpdateBreakOrderCriteria(AIMBOCSViewModel orderLines);

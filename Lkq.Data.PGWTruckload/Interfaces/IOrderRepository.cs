@@ -193,6 +193,7 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         Task<IEnumerable<TlCustOrder>> GetOrdersbyLocNo(int locNo);
         Task<IEnumerable<TlCustOrderHist>> GetClosedOrdersbyLocNo(int locNo);
         Task<List<TlCustOrder>> GetOptimzeOrder(int locNo, string connString, string orderNo, long shipToNo, string custKeyword);
+        Task<(string, string)> CombineOrder(string masterOrder, string userId, string lstOrderNo, string connectionString, int locNo);
 
     }
 }

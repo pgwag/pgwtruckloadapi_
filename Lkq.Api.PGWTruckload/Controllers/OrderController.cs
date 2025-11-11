@@ -1251,11 +1251,13 @@ namespace Lkq.Api.PGWTruckload.Controllers
         {
             try
             {
-                var orderLine = await _orderEngine.SaveCombineOrder(masterOrderId, total, weight, orderList);
-                if (string.IsNullOrEmpty(orderLine))
+                var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
+                int locNo = Convert.ToInt32(routeValue);
+                var result = await _orderEngine.SaveCombineOrder(masterOrderId, locNo, orderList);
+                if (result.Item1)
                     return this.Ok(_apiResponse.CreateAPI200Response());
                 else
-                    return this.BadRequest(_apiResponse.CreateAPI400Response(orderLine));
+                    return this.BadRequest(_apiResponse.CreateAPI400Response(result.Item2));
             }
             catch (Exception ex)
             {

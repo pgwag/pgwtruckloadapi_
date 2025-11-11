@@ -1105,7 +1105,7 @@ namespace Lkq.Data.PGWTruckload
                         in_user_id = userId,
                         in_loc_no = locNo,
                         out_status_cd = ">>",
-                        out_status_text = ">>"
+                        out_status_txt = ">>"
                     };
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddObject(k);

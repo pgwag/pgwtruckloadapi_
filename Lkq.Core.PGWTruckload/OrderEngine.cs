@@ -1,8 +1,11 @@
 ﻿using AutoMapper;
+using DocumentFormat.OpenXml.Office2016.Drawing;
 using Lkq.Core.PGWTruckload.Common;
 using Lkq.Core.PGWTruckload.Enum;
 using Lkq.Core.PGWTruckload.Interfaces;
 using Lkq.Core.PGWTruckload.Services;
+using Lkq.Core.PGWTruckload.Utilities;
+using Lkq.Data.PGWTruckload;
 using Lkq.Data.PGWTruckload.Interfaces;
 using Lkq.Models.PGWTruckload;
 using Lkq.Utilities.PGWTruckload;
@@ -10,9 +13,9 @@ using Lkq.Utilities.PGWTruckload.Interface;
 using Lkq.Utilities.PGWTruckload.Paging;
 using Lkq.ViewModel.PGWTruckload;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Microsoft.Extensions.Configuration;
 using Oracle.ManagedDataAccess.Client;
 using System;
 using System.Collections.Generic;
@@ -22,8 +25,6 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
-using Lkq.Data.PGWTruckload;
-using DocumentFormat.OpenXml.Office2016.Drawing;
 
 namespace Lkq.Core.PGWTruckload
 {
@@ -40,6 +41,7 @@ namespace Lkq.Core.PGWTruckload
         private readonly IOptions<MailSettings> _mailSettings;
         private readonly IUserEngine _userEngine;
         private readonly IConvertDate _convertDate;
+        private readonly AppSettings _appsettings;
         public IConfiguration _configuration { get; }
         /// <summary>
         /// CTOR
@@ -47,7 +49,7 @@ namespace Lkq.Core.PGWTruckload
         /// <param name="mapper"></param>
         /// <param name="customerRepository"></param>
         /// <param name="logger"></param>       
-        public OrderEngine(IMapper mapper, IOrderRepository orderRepository, ICacheService cacheService, IUserService userService, ILogger<OrderEngine> logger, ICustomerRepository customerRepository, IHttpContextAccessor httpContextAccessor, IOptions<MailSettings> mailSettings, IValidate validate, IUserEngine userEngine, IConvertDate convertDate, IConfiguration config)
+        public OrderEngine(IMapper mapper, IOrderRepository orderRepository, ICacheService cacheService, IUserService userService, ILogger<OrderEngine> logger, ICustomerRepository customerRepository, IHttpContextAccessor httpContextAccessor, IOptions<MailSettings> mailSettings, IValidate validate, IUserEngine userEngine, IConvertDate convertDate, IConfiguration config, AppSettings appSettings)
         {
             this._orderRepository = orderRepository;
             this._customerRepository = customerRepository;
@@ -61,6 +63,7 @@ namespace Lkq.Core.PGWTruckload
             _userEngine = userEngine;
             _convertDate = convertDate;
             _configuration = config;
+            _appsettings = appSettings;
 
         }
         public async Task<OrderSummary> GetOrdersListAsync(int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
@@ -2930,7 +2933,7 @@ namespace Lkq.Core.PGWTruckload
             var optimizeOrder = new List<OptimizeOrderViewModel>();
             var objOptimizeOrderSummary = new OptimizeSummary();
             List<TlCustOrder> objCustOrderDetail = new List<TlCustOrder>();
-            string ConnString = _configuration.GetConnectionString("OracleDBConnection");
+            string ConnString = _appsettings.APPTLConnStr;
             if (orderNo == null) 
                 orderNo = "0";            
             if (custkeyword == null)
@@ -3279,7 +3282,7 @@ namespace Lkq.Core.PGWTruckload
         public async Task<(bool,string)> SaveCombineOrder(string masterOrderNo, int locNo, List<OrderList> orderList)
         {
 
-            string ConnString = _configuration.GetConnectionString("OracleDBConnection");
+            string ConnString = _appsettings.APPTLConnStr;
             string UserID = await _userService.GetLoggedOnUserId();
             if (string.IsNullOrEmpty(ConnString))
             {
@@ -6841,7 +6844,7 @@ namespace Lkq.Core.PGWTruckload
         }
         public async Task<(bool, string)> RestoreDeletedOrder(string orderNo, string invtUpdateInd, int locNo)
         {
-            string ConnString = _configuration.GetConnectionString("OracleDBConnection");
+            string ConnString = _appsettings.APPTLConnStr;
             string UserID = await _userService.GetLoggedOnUserId();
             if (string.IsNullOrEmpty(ConnString))
             {

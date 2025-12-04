@@ -70,12 +70,14 @@ namespace Lkq.Api.PGWTruckload
             var settings = new AppSettings();           
             Configuration.GetSection("AppSettings").Bind(settings);
             services.AddSingleton(typeof(AppSettings), settings);
+            var target = CurrentEnvironment.EnvironmentName.ToLower().Contains("local") ? EnvironmentVariableTarget.Process : EnvironmentVariableTarget.Machine;
 
             // this allows us to omit/override certain things if we are running a unit test in a virtual server
             if (CurrentEnvironment.EnvironmentName != "TEST")
             {
+                settings.APPTLConnStr = Environment.GetEnvironmentVariable("APPTLConnStr", target) + string.Empty;
                 // TODO: add your own custom database and repositories
-                services.AddDbContext<PgwDbContext>(options => options.UseOracle(Configuration.GetConnectionString("OracleDBConnection")).UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
+                services.AddDbContext<PgwDbContext>(options => options.UseOracle(settings.APPTLConnStr).UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
                 .EnableSensitiveDataLogging());
                 services.AddScoped<IUnitOfWork, UnitOfWork>();
                 services.AddScoped<ICustomerRepository, CustomerRepository>();

@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using Lkq.Core.PGWTruckload.Interfaces;
 using Lkq.Utilities.PGWTruckload.Interface;
 using Microsoft.Extensions.Configuration;
+using Lkq.Core.PGWTruckload.Utilities;
 
 namespace Lkq.Core.PGWTruckload
 {
@@ -25,6 +26,7 @@ namespace Lkq.Core.PGWTruckload
         private readonly IMapper _mapper;
         private readonly ILogger<UserEngine> _logger;
         private readonly IConvertDate _convertDate;
+        private readonly AppSettings _appsettings;
         public IConfiguration _configuration { get; }
         /// <summary>
         /// CTOR
@@ -32,7 +34,7 @@ namespace Lkq.Core.PGWTruckload
         /// <param name="mapper"></param>
         /// <param name="customerRepository"></param>
         /// <param name="logger"></param>       
-        public UserEngine(IMapper mapper, ICacheService cacheService, IUserService userService, IUserRepository userRepository, ILogger<UserEngine> logger, IConvertDate convertDate, IConfiguration config)
+        public UserEngine(IMapper mapper, ICacheService cacheService, IUserService userService, IUserRepository userRepository, ILogger<UserEngine> logger, IConvertDate convertDate, IConfiguration config, AppSettings appSettings)
         {
             this._userRepository = userRepository;
             this._userService = userService;
@@ -41,6 +43,7 @@ namespace Lkq.Core.PGWTruckload
             this._logger = logger;
             this._convertDate = convertDate;
             _configuration = config;
+            _appsettings = appSettings;
         }
 
         public async Task<UserDetailSummary> GetUserList(string searchUser, UserFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
@@ -331,7 +334,7 @@ namespace Lkq.Core.PGWTruckload
             var permissions = new List<PermissionViewModel>();
             //var validUserId = await _userService.GetLoggedOnUserUniqueId();
             var userEmailId = _userService.GetLoggedOnUserEmailId().Result;//no need
-            string ConnString = _configuration.GetConnectionString("OracleDBConnection");
+            string ConnString = _appsettings.APPTLConnStr;
             _logger.LogInformation("TRUCKLOAD.P_USER_ROLE_PERMISSION_DTL Procedure Call started!..");
             var userRolePermissionDetails = await _userRepository.GetUsersRolePermissions(userEmailId, ConnString);
             

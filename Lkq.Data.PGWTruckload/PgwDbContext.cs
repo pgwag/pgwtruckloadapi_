@@ -1193,6 +1193,11 @@ namespace Lkq.Data.PGWTruckload
                    .IsUnicode(false)
                    .HasColumnName("ORDER_INFORMATION");
 
+                entity.Property(e => e.InvoicePdfTemplateCd)
+                  .HasMaxLength(1)
+                  .IsUnicode(false)
+                  .HasColumnName("INVOICE_PDF_TEMPLATE_CD");
+
 
                 entity.HasOne(d => d.CustNoNavigation)
                     .WithMany(p => p.TlCustOrders)
@@ -7770,6 +7775,11 @@ namespace Lkq.Data.PGWTruckload
                 entity.Property(e => e.UpdateDate)
                     .HasColumnType("DATE")
                     .HasColumnName("UPDATE_DT");
+
+                entity.Property(e => e.InvoiceSpclCmnts)
+                   .HasMaxLength(200)
+                   .IsUnicode(false)
+                   .HasColumnName("INVOICE_SPCL_CMNTS");
             });
             modelBuilder.Entity<TlCustOrderExportHist>(entity =>
             {

@@ -2008,6 +2008,9 @@ namespace Lkq.Core.PGWTruckload
                     {
                         var exportResult = exportDetails.Result.FirstOrDefault();
                         var resExportDetails = _mapper.Map<TlCustOrderExport>(exportResult);
+                        //ADDED BY NILA ON 20 JAN 2026 FOR INVOICE PDF CHANGES
+                        resExportDetails.InvoiceSpclCmnts = orderDetails.InvoiceSpclCmnts;
+                        //----
                         resExportDetails.OrderNo = orderDetails.OrderNo.ToString();
                         resExportDetails.UserId = await _userService.GetLoggedOnUserId();
                         resExportDetails.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
@@ -2827,6 +2830,7 @@ namespace Lkq.Core.PGWTruckload
                     exportResult.ShippingContainer3 = orderExportProfile.ShippingContainerMarking3 == null ? string.Empty : orderExportProfile.ShippingContainerMarking3;
                     exportResult.ShippingContainer4 = orderExportProfile.ShippingContainerMarking4 == null ? string.Empty : orderExportProfile.ShippingContainerMarking4;
                     exportResult.ShippingContainer5 = orderExportProfile.ShippingContainerMarking5 == null ? string.Empty : orderExportProfile.ShippingContainerMarking5;
+                    exportResult.InvoiceSpclCmnts = orderExportProfile.InvoiceSpclCmnts == null ? string.Empty : orderExportProfile.InvoiceSpclCmnts;
                     exportResult.UpdateUserId = await _userService.GetLoggedOnUserId();
                     exportResult.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
                     result_CustExportProfile = await _orderRepository.UpdateCustOrderExportProfile(exportResult);
@@ -2849,6 +2853,7 @@ namespace Lkq.Core.PGWTruckload
                     resExportDetails.ShippingContainer3 = orderExportProfile.ShippingContainerMarking3;
                     resExportDetails.ShippingContainer4 = orderExportProfile.ShippingContainerMarking4;
                     resExportDetails.ShippingContainer5 = orderExportProfile.ShippingContainerMarking5;
+                    resExportDetails.InvoiceSpclCmnts = orderExportProfile.InvoiceSpclCmnts;
                     resExportDetails.UserId = await _userService.GetLoggedOnUserId();
                     resExportDetails.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
                     resExport = await _orderRepository.SaveCustOrderExportDetails(resExportDetails);
@@ -5645,6 +5650,9 @@ namespace Lkq.Core.PGWTruckload
                         resExportDetails.OrderNo = orderDetails.OrderNo.ToString();
                         resExportDetails.UserId = await _userService.GetLoggedOnUserId();
                         resExportDetails.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                        //ADDED BY NILA ON 20 JAN 2026 FOR INVOICE PDF CHANGES
+                        resExportDetails.InvoiceSpclCmnts = orderDetails.InvoiceSpclCmnts;
+                        //-----------
                         resExport = await _orderRepository.SaveCustOrderExportDetails(resExportDetails);
                     }
                     else

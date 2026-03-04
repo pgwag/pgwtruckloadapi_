@@ -2540,6 +2540,21 @@ namespace Lkq.Core.PGWTruckload
                     var orderEditData = result;
                     var validStatus = ValidateUpdateOrderStatus(orderEditData.OrderStatusCd.ToUpper(), orderDetails.OrderStatusCd.ToUpper());
                     //Order Information and Alt Header
+                    //NILA INVICE PDF CHANGES ON FEB 11,2026
+                    if(result.InvoicePdfTemplateCd == "X" && orderDetails.OrderStatusCd== Constants.ORDERSTATUSSHIPPED)
+                    {
+                        var exportDetails = _orderRepository.GetCustOrderExport(orderEditData.OrderNo);
+                        var exportResult = exportDetails.Result.FirstOrDefault();
+                        if (exportResult != null)
+                        {
+                            exportResult.InvoiceSpclCmnts = orderDetails.InvoiceSpclCmnts;
+                            exportResult.UpdateUserId = await _userService.GetLoggedOnUserId();
+                            exportResult.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                            bool exportUpdate = await _orderRepository.UpdateCustOrderExportProfile(exportResult);
+                            if (exportUpdate)
+                                return (true, false, false, string.Empty);
+                        }
+                    }
                     if (validStatus)
                     {
                         orderEditData.ShipToCustNm = orderDetails.shipToCustNm;
@@ -2607,7 +2622,9 @@ namespace Lkq.Core.PGWTruckload
                             //return (await _orderRepository.UpdateOrder(orderEditData), false);
                             if (resExportProfile == true && res == true)
                             {
-                                if (orderEditData.OrderStatusCd == Constants.ORDERSTATUSSHIPPED)
+                                //NILA ON FEB 11, 2026 - INVOICE PDF CHANGES
+                              //  if (orderEditData.OrderStatusCd == Constants.ORDERSTATUSSHIPPED)
+                                 if (orderEditData.CreditMemoReasonCd!=null) 
                                     await UpdateBillingOnlyOrders(orderEditData.OrderNo, (DateTime)orderDetails.ShipDt, orderEditData.UpdateUserId);
 
                                 return (true, false, false, string.Empty);
@@ -2618,7 +2635,9 @@ namespace Lkq.Core.PGWTruckload
 
                         if (res == true && resCustProfile == true)
                         {
-                            if (orderEditData.OrderStatusCd == Constants.ORDERSTATUSSHIPPED)
+                            //NILA ON FEB 11, 2026 - INVOICE PDF CHANGES
+                            //  if (orderEditData.OrderStatusCd == Constants.ORDERSTATUSSHIPPED)
+                            if (orderEditData.CreditMemoReasonCd != null)
                                 await UpdateBillingOnlyOrders(orderEditData.OrderNo, (DateTime)orderDetails.ShipDt, orderEditData.UpdateUserId);
 
                             return (true, false, false, string.Empty);

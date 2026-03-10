@@ -70,8 +70,8 @@ namespace Lkq.Api.PGWTruckload
             var settings = new AppSettings();           
             Configuration.GetSection("AppSettings").Bind(settings);
             services.AddSingleton(typeof(AppSettings), settings);
-            var target = CurrentEnvironment.EnvironmentName.ToLower().Contains("local") ? EnvironmentVariableTarget.Process : EnvironmentVariableTarget.Machine;
-
+            //var target = CurrentEnvironment.EnvironmentName.ToLower().Contains("local") ? EnvironmentVariableTarget.Process : EnvironmentVariableTarget.Machine;
+            var target = EnvironmentVariableTarget.Process;
             // this allows us to omit/override certain things if we are running a unit test in a virtual server
             if (CurrentEnvironment.EnvironmentName != "TEST")
             {

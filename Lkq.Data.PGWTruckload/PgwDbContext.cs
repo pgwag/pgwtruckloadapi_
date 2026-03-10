@@ -5954,6 +5954,21 @@ namespace Lkq.Data.PGWTruckload
                 entity.Property(e => e.UpdateDate)
                     .HasColumnType("DATE")
                     .HasColumnName("UPDATE_DT");
+
+                entity.Property(e => e.RedirectAddr1)
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnName("REDIRECT_ADDR_1");
+
+                entity.Property(e => e.RedirectCityNm)
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnName("REDIRECT_CITY_NM");
+
+                entity.Property(e => e.RedirectZipCd)
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnName("REDIRECT_ZIP_CD");
             });
             modelBuilder.Entity<TlCustomerNotes>(entity =>
             {

@@ -1259,7 +1259,11 @@ namespace Lkq.Core.PGWTruckload
             if (oCusttList != null)
             {
                 var savedRedirect = await _customerRepository.GetReDirectListByShiptoNo(oCusttList.ShipToNo);
-                if (!savedRedirect.Any(x => x.RedirectName.Trim().ToUpper() == oCusttList.RedirectName.Trim().ToUpper()))
+                // NILA ON MARCH 5, 2026 - CHANGE REDIRECT NAME VALIDATION TO REDIRECT_ADR_1 & CITY & ZIPCD
+
+                if (!savedRedirect.Any(x => x.RedirectAddr1?.Trim().ToUpper() == oCusttList.RedirectAddr1?.Trim().ToUpper() 
+                                        && x.RedirectCityNm?.Trim().ToUpper() == oCusttList.RedirectCityNm?.Trim().ToUpper() 
+                                        && x.RedirectZipCd?.Trim().ToUpper() == oCusttList.RedirectZipCd?.Trim().ToUpper()))
                 {
                     var shiptoCustomer = await _customerRepository.GetShipToCustomer(oCusttList.ShipToNo);
                     if (shiptoCustomer?.ShipToNo != null)
@@ -1283,7 +1287,12 @@ namespace Lkq.Core.PGWTruckload
             if (reDirectDetails != null)
             {
                 var savedRedirect = await _customerRepository.GetReDirectListByShiptoNo(reDirectDetails.ShipToNo);
-                if (!savedRedirect.Any(x => x.RedirectName.Trim().ToUpper() == reDirectDetails.RedirectName.Trim().ToUpper() && x.CustRedirectId != reDirectDetails.CustRedirectId))
+                //if (!savedRedirect.Any(x => x.RedirectName.Trim().ToUpper() == reDirectDetails.RedirectName.Trim().ToUpper() && x.CustRedirectId != reDirectDetails.CustRedirectId))
+                // NILA ON MARCH 5, 2026 - CHANGE REDIRECT NAME VALIDATION TO REDIRECT_ADR_1 & CITY & ZIPCD
+
+                if (!savedRedirect.Any(x => x.RedirectAddr1?.Trim().ToUpper() == reDirectDetails.RedirectAddr1?.Trim().ToUpper()
+                                        && x.RedirectCityNm?.Trim().ToUpper() == reDirectDetails.RedirectCityNm?.Trim().ToUpper()
+                                        && x.RedirectZipCd?.Trim().ToUpper() == reDirectDetails.RedirectZipCd?.Trim().ToUpper()))
                 {
                     var result = _mapper.Map<TlCustomerRedirect>(reDirectDetails);
                     result.UpdateUserId = _userId;

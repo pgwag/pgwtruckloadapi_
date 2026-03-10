@@ -36,5 +36,8 @@ namespace Lkq.Models.PGWTruckload
         /// Record updated date
         /// </summary>
         public DateTime? UpdateDate { get; set; }
+        public string RedirectAddr1 { get; set; }
+        public string RedirectCityNm { get; set; }
+        public string RedirectZipCd { get; set; }
     }
 }

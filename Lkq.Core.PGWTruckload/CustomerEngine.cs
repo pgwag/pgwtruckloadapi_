@@ -1289,7 +1289,7 @@ namespace Lkq.Core.PGWTruckload
                 var savedRedirect = await _customerRepository.GetReDirectListByShiptoNo(reDirectDetails.ShipToNo);
                 //if (!savedRedirect.Any(x => x.RedirectName.Trim().ToUpper() == reDirectDetails.RedirectName.Trim().ToUpper() && x.CustRedirectId != reDirectDetails.CustRedirectId))
                 // NILA ON MARCH 5, 2026 - CHANGE REDIRECT NAME VALIDATION TO REDIRECT_ADR_1 & CITY & ZIPCD
-
+                savedRedirect.ToList().RemoveAll(x => x.CustRedirectId == reDirectDetails.CustRedirectId);
                 if (!savedRedirect.Any(x => x.RedirectAddr1?.Trim().ToUpper() == reDirectDetails.RedirectAddr1?.Trim().ToUpper()
                                         && x.RedirectCityNm?.Trim().ToUpper() == reDirectDetails.RedirectCityNm?.Trim().ToUpper()
                                         && x.RedirectZipCd?.Trim().ToUpper() == reDirectDetails.RedirectZipCd?.Trim().ToUpper()))

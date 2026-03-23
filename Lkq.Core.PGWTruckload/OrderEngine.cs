@@ -2023,7 +2023,8 @@ namespace Lkq.Core.PGWTruckload
                 if (CustomerDetail != null)
                 {
                     var resCustDetails = _mapper.Map<TlCustOrderProfile>(CustomerDetail);
-                    if (_validate.ReplaceSpecialChar(orderDetails.ShipToCustNm) == _validate.ReplaceSpecialChar(CustomerDetail.CustNm))
+                    if (_validate.ReplaceSpecialChar(orderDetails.ShipToAddr1) == _validate.ReplaceSpecialChar(CustomerDetail.Addr1)
+                        && orderDetails.ShipToCityNm == CustomerDetail.CityNm && orderDetails.ShipToZipCd == CustomerDetail.ZipCd)
                     {
                         resCustDetails.TopsCode = CustomerDetail.TopsCode;
 

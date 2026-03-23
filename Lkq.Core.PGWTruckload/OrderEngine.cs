@@ -1915,11 +1915,11 @@ namespace Lkq.Core.PGWTruckload
                 orderDetails.OldShipToNo = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().OldShipToNo;
                 orderDetails.ShipToCustNm = _validate.ReplaceSpecialChar(orderDetails.CustomerName);
                 //orderDetails.ShipToCustNm = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().CustNm;
-                orderDetails.ShipToAddr1 = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().Addr1;
-                orderDetails.ShipToAddr2 = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().Addr2;
-                orderDetails.ShipToAddr3 = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().Addr3;
+                orderDetails.ShipToAddr1 = string.IsNullOrEmpty(orderDetails.ShipToAddr1)? shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().Addr1 : orderDetails.ShipToAddr1;
+                orderDetails.ShipToAddr2 = string.IsNullOrEmpty(orderDetails.ShipToAddr2) ? shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().Addr2: orderDetails.ShipToAddr2;
+                orderDetails.ShipToAddr3 = string.IsNullOrEmpty(orderDetails.ShipToAddr3) ? shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().Addr3: orderDetails.ShipToAddr3;
                 orderDetails.BillToNo = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().BillToNo;
-                orderDetails.TopsCode = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().TopsCode;
+               // orderDetails.TopsCode = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().TopsCode;
                 orderDetails.ShipToCountryCd = orderDetails.ShipToCountryCd ?? shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().CountryCd;
                 orderDetails.ShipToCityNm = orderDetails.ShipToCityNm ?? shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().CityNm;
                 orderDetails.ShipToStateCd = orderDetails.ShipToStateCd ?? shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().StateCd;
@@ -2615,7 +2615,7 @@ namespace Lkq.Core.PGWTruckload
                             var redirectlistName = await _customerRepository.GetReDirectListByShiptoNo((long)orderDetails.ShipToNo);
                             if (redirectlistName.Where(x => x.RedirectAddr1 == orderDetails.ShipToAddr1 &&
                                 x.RedirectCityNm == orderDetails.ShipToCityNm &&
-                                x.RedirectAddr1 == orderDetails.ShipToZipCd).Any())
+                                x.RedirectZipCd == orderDetails.ShipToZipCd).Any())
                             {
                                 orderDetails.TopsCode = redirectlistName.Where(x => x.RedirectAddr1 == orderDetails.ShipToAddr1 &&
                                                         x.RedirectCityNm == orderDetails.ShipToCityNm &&

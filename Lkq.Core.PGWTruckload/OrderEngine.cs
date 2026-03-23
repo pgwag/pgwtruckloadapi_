@@ -2023,8 +2023,9 @@ namespace Lkq.Core.PGWTruckload
                 if (CustomerDetail != null)
                 {
                     var resCustDetails = _mapper.Map<TlCustOrderProfile>(CustomerDetail);
-                    if (_validate.ReplaceSpecialChar(orderDetails.ShipToAddr1) == _validate.ReplaceSpecialChar(CustomerDetail.Addr1)
-                        && orderDetails.ShipToCityNm == CustomerDetail.CityNm && orderDetails.ShipToZipCd == CustomerDetail.ZipCd)
+                    if (orderDetails.ShipToAddr1 == CustomerDetail.Addr1
+                        && orderDetails.ShipToCityNm == CustomerDetail.CityNm 
+                        && orderDetails.ShipToZipCd == CustomerDetail.ZipCd)
                     {
                         resCustDetails.TopsCode = CustomerDetail.TopsCode;
 
@@ -2186,7 +2187,7 @@ namespace Lkq.Core.PGWTruckload
                             orderInfo.Add(Constants.ORDER_SOURCE_CD);
                         }
 
-                        if (closedOrderDetail.ShipToCustNm != shipToCustDetail.CustNm)
+                        if (closedOrderDetail.ShipToAddr1 != shipToCustDetail.Addr1)
                         {
                             orderInfo.Add(Constants.REDIRECT_ORDER);
                         }
@@ -2221,7 +2222,7 @@ namespace Lkq.Core.PGWTruckload
                     {
                         orderInfo.Add(Constants.ORDER_SOURCE_CD);
                     }
-                    if (orderDetail.ShipToCustNm != shipToCustDetail.CustNm)
+                    if (orderProfile.TopsCode != shipToCustDetail.TopsCode)
                     {
                         orderInfo.Add(Constants.REDIRECT_ORDER);
                     }
@@ -2602,7 +2603,9 @@ namespace Lkq.Core.PGWTruckload
                         var res = await _orderRepository.UpdateOrder(orderEditData);
                         orderDetails.ShipToNo = result.ShipToNo;
                         var CustomerDetail = await _customerRepository.GetShipToCustomersById((long)orderDetails.ShipToNo);
-                        if (_validate.ReplaceSpecialChar(orderDetails.shipToCustNm) == _validate.ReplaceSpecialChar(CustomerDetail.CustNm))
+                        if (orderDetails.ShipToAddr1 == CustomerDetail.Addr1 && 
+                            orderDetails.ShipToCityNm == CustomerDetail.CityNm && 
+                            orderDetails.ShipToZipCd == CustomerDetail.ZipCd)
                         {
                             orderDetails.TopsCode = CustomerDetail.TopsCode;
 
@@ -2610,9 +2613,13 @@ namespace Lkq.Core.PGWTruckload
                         else
                         {
                             var redirectlistName = await _customerRepository.GetReDirectListByShiptoNo((long)orderDetails.ShipToNo);
-                            if (redirectlistName.Where(x => _validate.ReplaceSpecialChar(x.RedirectName) == _validate.ReplaceSpecialChar(orderDetails.shipToCustNm)).Any())
+                            if (redirectlistName.Where(x => x.RedirectAddr1 == orderDetails.ShipToAddr1 &&
+                                x.RedirectCityNm == orderDetails.ShipToCityNm &&
+                                x.RedirectAddr1 == orderDetails.ShipToZipCd).Any())
                             {
-                                orderDetails.TopsCode = redirectlistName.Where(x => _validate.ReplaceSpecialChar(x.RedirectName) == _validate.ReplaceSpecialChar(orderDetails.shipToCustNm)).FirstOrDefault().TopsCode;
+                                orderDetails.TopsCode = redirectlistName.Where(x => x.RedirectAddr1 == orderDetails.ShipToAddr1 &&
+                                                        x.RedirectCityNm == orderDetails.ShipToCityNm &&
+                                                        x.RedirectZipCd == orderDetails.ShipToZipCd).FirstOrDefault().TopsCode;
                             }
                             else
                                 return (false, false, false, Constants.MESSAGE_FOR_EMPTY_TOPSCODE);

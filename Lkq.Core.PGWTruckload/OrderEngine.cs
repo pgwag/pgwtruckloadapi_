@@ -2159,7 +2159,9 @@ namespace Lkq.Core.PGWTruckload
                             ArgPartNo = x.ArgPartNo,
                             PartDesc = x.PartDesc,
                             OnhandQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.OnHandQty,
-                            AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.OnHandQty - lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.AssignedQty,
+                            AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.OnHandQty 
+                                            - lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.AssignedQty
+                                            - lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.WinsOnHandQty,
                             OemParts = lstHeavyParts.Where(y => y.PartUidNo == x.PartUidNo).Select(a => a.OemPartNo).ToList()
 
                         }).OrderBy(x => x.ArgPartNo);
@@ -2358,7 +2360,7 @@ namespace Lkq.Core.PGWTruckload
                                 invtData = await _orderRepository.GetPartInventoryByPartUidNo(partDetails.FirstOrDefault().PartUidNo, orderDetail.LocNo);
                         }
 
-                        var orderQty = invtData.FirstOrDefault().OnHandQty - invtData.FirstOrDefault().AssignedQty;
+                        var orderQty = invtData.FirstOrDefault().OnHandQty - invtData.FirstOrDefault().AssignedQty - invtData.FirstOrDefault().WinsOnHandQty;
 
                         if (orderQty <= 0 && addCanPartComments)
                             return (false, false, string.Empty, false, Constants.MESSAGE_NO_STOCK_AVAILABLE + " for the US part " + orderLine.PartNo);
@@ -2701,19 +2703,26 @@ namespace Lkq.Core.PGWTruckload
                         //    }
                         //}
 
+                        //orderLineEditData - Row in table
+                        //orderLines - Row from UI with new details
+
                         if (orderLineEditData.OrderQty > orderLines.OrderQty)
                         {
                             invtData.FirstOrDefault().PrevAssignedQty = invtData.FirstOrDefault().AssignedQty;
-                            invtData.FirstOrDefault().AssignedQty = (int)(invtData.FirstOrDefault().AssignedQty - (orderLineEditData.OrderQty - orderLines.OrderQty));
+                            int? assigneQty = invtData.FirstOrDefault().AssignedQty - orderLineEditData.OrderQty;
+                            assigneQty = assigneQty + orderLines.OrderQty;
+                            invtData.FirstOrDefault().AssignedQty = assigneQty;
                         }
                         else if (orderLineEditData.OrderQty < orderLines.OrderQty)
                         {
-                            var availableQtyInInvt = invtData.FirstOrDefault().OnHandQty - (invtData.FirstOrDefault().AssignedQty - orderLineEditData.OrderQty);
-                            if (availableQtyInInvt <= 0)
+                            var assignedQty = invtData.FirstOrDefault().AssignedQty- orderLineEditData.OrderQty;
+                            var availableQtyInInvt = invtData.FirstOrDefault().OnHandQty - assignedQty - invtData.FirstOrDefault().WinsOnHandQty;
+                            
+                            if (availableQtyInInvt < orderLines.OrderQty)
                                 return (false, false, false, Constants.MESSAGE_NO_STOCK_AVAILABLE);
 
                             invtData.FirstOrDefault().PrevAssignedQty = invtData.FirstOrDefault().AssignedQty;
-                            invtData.FirstOrDefault().AssignedQty = (int)(invtData.FirstOrDefault().AssignedQty + (orderLines.OrderQty - orderLineEditData.OrderQty));
+                            invtData.FirstOrDefault().AssignedQty = assignedQty + orderLines.OrderQty;
                         }
                     }
 
@@ -6595,7 +6604,8 @@ namespace Lkq.Core.PGWTruckload
                 {
                     OnHandQty = lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.OnHandQty,
                     AvailableQty = lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.OnHandQty
-                    - lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.AssignedQty
+                                    - lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.AssignedQty
+                                    - lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.WinsOnHandQty
                 };
                 return qtyDetail;
             }
@@ -6688,6 +6698,7 @@ namespace Lkq.Core.PGWTruckload
             invtrow.AssignedQty = 0;
             invtrow.OnHandQty = 0;
             invtrow.PrevAssignedQty = 0;
+            invtrow.WinsOnHandQty = 0;
             invtrow.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
             invtrow.UserId = await _userService.GetLoggedOnUserId();
             invtrow.LocNo = locNo;
@@ -6918,10 +6929,12 @@ namespace Lkq.Core.PGWTruckload
                     var partMasterResults = partMasterResultSet
                         .Select(x => new PartMasterResultSetViewModel()
                         {
-                            OemPartNo = x.OemPartNo,
+                            OemPartNo = x.OemPartNo,                            
                             PartDesc = x.ProductDesc,
                             OnhandQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty,
-                            AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty - lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.AssignedQty,
+                            AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty 
+                                            - lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.AssignedQty
+                                            - lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.WinsOnHandQty,
                             ArgParts = lstHeavyParts.Where(y => y.PartUidNo == x.PartUidNo).Select(a => a.ArgPartNo).ToList()
 
                         }).OrderBy(x => x.ArgPartNo);

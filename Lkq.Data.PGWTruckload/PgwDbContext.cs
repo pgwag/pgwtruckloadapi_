@@ -6440,6 +6440,10 @@ namespace Lkq.Data.PGWTruckload
                 entity.Property(e => e.LocNo)
                    .HasPrecision(4)
                    .HasColumnName("LOC_NO");
+
+                entity.Property(e => e.WinsOnHandQty)
+                  .HasPrecision(8)
+                  .HasColumnName("WINS_ON_HOLD_QTY");
             });
             modelBuilder.Entity<TlCustOrderHist>().ToTable("TL_CUST_ORDER_HIST");
 

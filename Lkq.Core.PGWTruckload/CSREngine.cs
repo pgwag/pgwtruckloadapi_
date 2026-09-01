@@ -303,7 +303,7 @@ namespace Lkq.Core.PGWTruckload
                                 }
                                 if (partInventory != null && partInventory.OnHandQty > 0)
                                 {
-                                    int? availableQty = partInventory.OnHandQty - partInventory.AssignedQty;
+                                    int? availableQty = partInventory.OnHandQty - partInventory.AssignedQty - partInventory.WinsOnHandQty;
                                     if (availableQty > 0 && availableQty != null)
                                     {
                                         if (_partQuantity > availableQty)

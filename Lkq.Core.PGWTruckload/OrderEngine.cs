@@ -2158,7 +2158,8 @@ namespace Lkq.Core.PGWTruckload
                         {
                             ArgPartNo = x.ArgPartNo,
                             PartDesc = x.PartDesc,
-                            OnhandQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.OnHandQty,
+                            OnhandQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.OnHandQty
+                                        - lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.WinsOnHandQty,
                             AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.OnHandQty 
                                             - lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.AssignedQty
                                             - lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.WinsOnHandQty,
@@ -6602,7 +6603,8 @@ namespace Lkq.Core.PGWTruckload
                 var lstInventory = await _orderRepository.GetPartInventoryByPartUidNo(partMaster.FirstOrDefault().PartUidNo, locNo);
                 var qtyDetail = new PartQtyViewModel()
                 {
-                    OnHandQty = lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.OnHandQty,
+                    OnHandQty = lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.OnHandQty
+                                - lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.WinsOnHandQty,
                     AvailableQty = lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.OnHandQty
                                     - lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.AssignedQty
                                     - lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.WinsOnHandQty
@@ -6931,7 +6933,8 @@ namespace Lkq.Core.PGWTruckload
                         {
                             OemPartNo = x.OemPartNo,                            
                             PartDesc = x.ProductDesc,
-                            OnhandQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty,
+                            OnhandQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty
+                                        - lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.WinsOnHandQty  ,
                             AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty 
                                             - lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.AssignedQty
                                             - lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.WinsOnHandQty,

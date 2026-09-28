@@ -1,4 +1,4 @@
-﻿using Microsoft.OpenApi.Models;
+﻿using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using System;
 using System.Collections.Generic;
@@ -18,21 +18,21 @@ namespace Lkq.Api.PGWTruckload
             operation.RequestBody = new OpenApiRequestBody
             {
                 Description = "upload file ",
-                Content = new Dictionary<String, OpenApiMediaType>
+                Content = new Dictionary<String, IOpenApiMediaType>
                 {
                     {
                         "multipart/form-data", new OpenApiMediaType
                         {
                             Schema = new OpenApiSchema
                             {
-                                Type = "object",
+                                Type = JsonSchemaType.Object,
                                 Required = new HashSet<String>{ "file" },
-                                Properties = new Dictionary<String, OpenApiSchema>
+                                Properties = new Dictionary<String, IOpenApiSchema>
                                 {
                                     {
                                         "file", new OpenApiSchema()
                                         {
-                                            Type = "string",
+                                            Type = JsonSchemaType.String,
                                             Format = "binary"
                                         }
                                     }

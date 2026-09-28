@@ -3331,7 +3331,7 @@ namespace Lkq.Core.PGWTruckload
         public async Task<(bool, string)> SaveCombineOrder(string masterOrderNo, int locNo, List<OrderList> orderList)
         {
 
-            string ConnString = _appsettings.APPTLConnStr;
+            string ConnString = _appsettings.APPTLConnStrAPPTLConnStr;
             string UserID = await _userService.GetLoggedOnUserId();
             if (string.IsNullOrEmpty(ConnString))
             {

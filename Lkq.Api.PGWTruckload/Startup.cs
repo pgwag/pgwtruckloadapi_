@@ -24,9 +24,10 @@ using Microsoft.Extensions.Hosting;
 using System;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.OpenApi.Models;
+using Microsoft.Extensions.Logging.Abstractions;
 using Serilog;
 using Microsoft.Extensions.Options;
+using Microsoft.OpenApi;
 
 namespace Lkq.Api.PGWTruckload
 {
@@ -136,18 +137,11 @@ namespace Lkq.Api.PGWTruckload
                     In = ParameterLocation.Header,
                     Description = "Enter 'Bearer' [space] and then your valid token in the text input below.\r\n\r\nExample: \"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\"",
                 });
-                swagger.AddSecurityRequirement(new OpenApiSecurityRequirement
+                swagger.AddSecurityRequirement(_ => new OpenApiSecurityRequirement
                 {
                     {
-                          new OpenApiSecurityScheme
-                            {
-                                Reference = new OpenApiReference
-                                {
-                                    Type = ReferenceType.SecurityScheme,
-                                    Id = "Bearer"
-                                }
-                            },
-                            new string[] {}
+                            new OpenApiSecuritySchemeReference("Bearer", null, null),
+                            new System.Collections.Generic.List<string>()
                     }
                 });
 
@@ -156,7 +150,7 @@ namespace Lkq.Api.PGWTruckload
             var mapperConfig = new MapperConfiguration(mc =>
             {
                 mc.AddProfile(new MappingProfile());
-            });
+            }, NullLoggerFactory.Instance);
 
             IMapper mapper = mapperConfig.CreateMapper();
             services.AddSingleton(mapper);

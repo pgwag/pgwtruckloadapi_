@@ -1380,7 +1380,7 @@
             <param name="app"></param>
             <param name="env"></param>
         </member>
-        <member name="M:Lkq.Api.PGWTruckload.SwaggerFileOperationFilter.Apply(Microsoft.OpenApi.Models.OpenApiOperation,Swashbuckle.AspNetCore.SwaggerGen.OperationFilterContext)">
+        <member name="M:Lkq.Api.PGWTruckload.SwaggerFileOperationFilter.Apply(Microsoft.OpenApi.OpenApiOperation,Swashbuckle.AspNetCore.SwaggerGen.OperationFilterContext)">
             <summary>
             
             </summary>

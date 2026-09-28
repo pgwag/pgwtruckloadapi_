@@ -102,6 +102,16 @@ namespace Lkq.Data.PGWTruckload
         {
             modelBuilder.HasDefaultSchema("ARGMAINT")
                 .HasAnnotation("Relational:Collation", "USING_NLS_COMP");
+
+            // PartUIDNo is exposed as a string but stored as an Oracle NUMBER.
+            modelBuilder.Entity<VwEffTlVendorPart>()
+                .Property(e => e.PartUIDNo)
+                .HasConversion<decimal>();
+
+            modelBuilder.Entity<VwEffTlVendorPart>()
+                .Property(e => e.SourceProrityCd)
+                .HasConversion<decimal>();
+
             modelBuilder.Entity<ValidUser>(entity =>
             {
                 entity.HasKey(e => e.UserIdNo);

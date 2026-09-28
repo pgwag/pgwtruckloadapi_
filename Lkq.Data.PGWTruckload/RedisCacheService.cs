@@ -1,5 +1,6 @@
 ﻿using Lkq.Data.PGWTruckload.Interfaces;
 using Microsoft.ApplicationInsights;
+using Microsoft.ApplicationInsights.Extensibility;
 using Newtonsoft.Json;
 using StackExchange.Redis;
 using System;
@@ -17,22 +18,37 @@ namespace Lkq.Data.PGWTruckload
             var connectionString = "B2BAZRNCREDIS01.redis.cache.windows.net:6380,password=REDACTED,ssl=True,abortConnect=False,defaultDatabase=3";
             var options = ConfigurationOptions.Parse(connectionString);
 
-            var deltaBackOffInMilliseconds = TimeSpan.FromSeconds(5).Milliseconds;
-            var maxDeltaBackOffInMilliseconds = TimeSpan.FromSeconds(20).Milliseconds;
+            var deltaBackOffInMilliseconds = (int)TimeSpan.FromSeconds(5).TotalMilliseconds;
+            var maxDeltaBackOffInMilliseconds = (int)TimeSpan.FromSeconds(20).TotalMilliseconds;
             options.ConnectRetry = 3;
             options.ReconnectRetryPolicy = new ExponentialRetry(deltaBackOffInMilliseconds, maxDeltaBackOffInMilliseconds);
             options.ConnectTimeout = 5000;
 
-            _connection = _connection ?? new Lazy<ConnectionMultiplexer>(() => ConnectionMultiplexer.Connect(options));
-            var redis = _connection.Value;
-            _cache = redis.GetDatabase();
+            try
+            {
+                _connection = _connection ?? new Lazy<ConnectionMultiplexer>(() => ConnectionMultiplexer.Connect(options));
+                var redis = _connection.Value;
+                _cache = redis.GetDatabase();
+            }
+            catch (RedisException)
+            {
+                // Redis is optional; requests can proceed without a cache.
+                LogRedisFailure();
+            }
         }
 
         public bool TryGetValue<T>(string key, out T value)
         {
+            value = default(T);
+            var cache = _cache;
+            if (cache == null || !cache.IsConnected(key))
+            {
+                return false;
+            }
+
             try
             {
-                RedisValue data = _cache.StringGet(key);
+                RedisValue data = cache.StringGet(key);
                 if (data.IsNullOrEmpty)
                 {
                     value = default(T);
@@ -42,27 +58,68 @@ namespace Lkq.Data.PGWTruckload
                 value = JsonConvert.DeserializeObject<T>(data);
                 return true;
             }
-            catch (Exception ex)
+            catch (RedisException)
             {
-                if (ex is RedisConnectionException || ex is RedisTimeoutException)
-                {
-                    new TelemetryClient().TrackEvent("Redis failure, silently falling back to uncached");
-                    value = default(T);
-                    return false;
-                }
-
-                throw;
+                LogRedisFailure();
+                return false;
             }
         }
 
         public void Set(string key, object data, int? cacheTime)
         {
-            Task.Factory.StartNew(() => _cache.StringSet(key, Serialize(data), new TimeSpan(0, 0, cacheTime ?? 3600)));
+            var cache = _cache;
+            if (cache == null || !cache.IsConnected(key))
+            {
+                return;
+            }
+
+            // Serialize before starting background work so programming errors
+            // are still visible to the caller.
+            var serializedData = Serialize(data);
+            _ = SetSafelyAsync(cache, key, serializedData, TimeSpan.FromSeconds(cacheTime ?? 3600));
+        }
+
+        private static async Task SetSafelyAsync(IDatabase cache, string key, string data, TimeSpan expiry)
+        {
+            try
+            {
+                await cache.StringSetAsync(key, data, expiry).ConfigureAwait(false);
+            }
+            catch (RedisException)
+            {
+                LogRedisFailure();
+            }
         }
 
         public void Remove(string key)
         {
-            _cache.KeyDelete(key);
+            var cache = _cache;
+            if (cache == null || !cache.IsConnected(key))
+            {
+                return;
+            }
+
+            try
+            {
+                cache.KeyDelete(key);
+            }
+            catch (RedisException)
+            {
+                LogRedisFailure();
+            }
+        }
+
+        private static void LogRedisFailure()
+        {
+            try
+            {
+                new TelemetryClient(TelemetryConfiguration.CreateDefault())
+                    .TrackEvent("Redis failure, silently falling back to uncached");
+            }
+            catch (Exception)
+            {
+                // Telemetry must not prevent the application from proceeding.
+            }
         }
 
         private static string Serialize(object o)

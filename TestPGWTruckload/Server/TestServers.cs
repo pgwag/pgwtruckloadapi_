@@ -51,7 +51,7 @@ namespace TestPGWTruckload.Server
                     .AddJsonFile("appsettings.json")
                     .Build()
                 )
-                .UseStartup<StartupWrapper>().UseSerilog();
+                .UseStartup<StartupWrapper>();
             return w;
         }
 

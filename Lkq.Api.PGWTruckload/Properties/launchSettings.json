@@ -19,6 +19,8 @@
       "launchUrl": "swagger",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
+        "APPTLConnStr": "Data Source=(DESCRIPTION =(ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.16.12)(PORT = 1521))(CONNECT_DATA =(SERVER = DEDICATED)(SERVICE_NAME = GD20)));User Id= ARGTLAPP;Password=REDACTED;Persist Security Info = True;",
+        "SendGridApiKey": "REDACTED",
         "Serilog__WriteTo__1__Args__connectionString": "Server=AZU-DEV-MSQL01.pgwag.com;User Id=Argmts;Password=REDACTED;Database=pgwautoglass;TrustServerCertificate=True;"
       }
     },
@@ -27,7 +29,10 @@
       "launchBrowser": true,
       "launchUrl": "swagger",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "APPTLConnStr": "Data Source=(DESCRIPTION =(ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.16.12)(PORT = 1521))(CONNECT_DATA =(SERVER = DEDICATED)(SERVICE_NAME = GD20)));User Id= ARGTLAPP;Password=REDACTED;Persist Security Info = True;",
+        "SendGridApiKey": "REDACTED",
+        "Serilog__WriteTo__1__Args__connectionString": "Server=AZU-DEV-MSQL01.pgwag.com;User Id=Argmts;Password=REDACTED;Database=pgwautoglass;TrustServerCertificate=True;"
       },
       "dotnetRunMessages": "true",
       "applicationUrl": "https://localhost:5001;http://localhost:5000"

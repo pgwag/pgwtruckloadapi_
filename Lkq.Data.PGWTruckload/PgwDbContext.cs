@@ -664,7 +664,7 @@ namespace Lkq.Data.PGWTruckload
                     .HasColumnName("GST_TAX_PCT");
 
                 entity.Property(e => e.HoldCd)
-                    .HasPrecision(1)
+                     .HasColumnType("NUMBER(1,0)")
                     .HasColumnName("HOLD_CD");
 
                 entity.Property(e => e.InlandFreightAmt)
@@ -1425,7 +1425,7 @@ namespace Lkq.Data.PGWTruckload
                     .HasColumnName("GST_TAX_PCT");
 
                 entity.Property(e => e.HoldCd)
-                    .HasPrecision(1)
+                    .HasColumnType("NUMBER(1,0)")
                     .HasColumnName("HOLD_CD");
 
                 entity.Property(e => e.InlandFreightAmt)
@@ -3849,7 +3849,7 @@ namespace Lkq.Data.PGWTruckload
                     .HasColumnName("GST_TAX_PCT");
 
                 entity.Property(e => e.HoldCd)
-                    .HasPrecision(1)
+                    .HasColumnType("NUMBER(1,0)")
                     .HasColumnName("HOLD_CD");
 
                 entity.Property(e => e.InlandFreightAmt)

@@ -1557,15 +1557,17 @@ namespace Lkq.Api.PGWTruckload.Controllers
         [Route("TransmitOrder")]
         [ProducesResponseType(typeof(TransmitOrderViewModel), 200)] // ok
         [ClaimAuthorise(ResourceName.TransmitOrders, ResourceAtrribute.Null, ResourceType.View)]
-        public async Task<ActionResult<TransmitOrderViewModel>> GetTransmitOrder(string key, int loadno, string status, string scheduleDt, [FromQuery] TransmitOrderFilterViewModel filters, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "LoadNo")
+        public async Task<ActionResult<(string,TransmitOrderViewModel)>> GetTransmitOrder(string key, int loadno, string status, string scheduleDt, [FromQuery] TransmitOrderFilterViewModel filters, int pageSize = 20, int pageNumber = 1, SortingOrderEnum sortOrder = SortingOrderEnum.Asc, string sortColumn = "LoadNo")
         {
             try
             {
                 var routeValue = _httpContextAccessor.HttpContext.Request.RouteValues["LocNo"];
                 int locNo = Convert.ToInt32(routeValue);
-                var order = await _orderEngine.GetTransmitOrder(locNo, key, loadno, status, scheduleDt, filters, pageSize, pageNumber, sortOrder, sortColumn);
-                if (order != null)
-                    return this.Ok(_apiResponse.CreateAPI200Response(order));
+                var result = await _orderEngine.GetTransmitOrder(locNo, key, loadno, status, scheduleDt, filters, pageSize, pageNumber, sortOrder, sortColumn);
+                if (result.Item2 != null)
+                    return this.Ok(_apiResponse.CreateAPI200Response(result.Item2));
+                else if(!string.IsNullOrEmpty(result.Item1))
+                     return this.BadRequest(_apiResponse.CreateAPI400Response(result.Item1));
                 else
                     return this.NotFound(_apiResponse.CreateAPI404Response());
             }
@@ -1588,7 +1590,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
             try
             {
                 var result = await _orderEngine.UpdateTransmitOrder(editTransmitOrder);
-                if (result.updateTransmitOrder == true && result.emptyInputFields == false && (result.scheduledOrders.Length > 0 || result.addOnOrders.Length > 0))
+                if (result.updateTransmitOrder == true && (result.scheduledOrders.Length > 0 || result.addOnOrders.Length > 0))
                 {
                     if (result.scheduledOrders.Length > 0)
                         await ExportTransmitOrder(result.scheduledOrders, false);
@@ -1596,10 +1598,8 @@ namespace Lkq.Api.PGWTruckload.Controllers
                         await ExportTransmitOrder(result.addOnOrders, true);
 
                     return this.Ok(_apiResponse.CreateAPI200Response());
-                }
-                else if (result.updateTransmitOrder == false && result.emptyInputFields == true)
-                    return this.Ok(_apiResponse.CreateAPI400Response(Constants.EDITTRANSMITORDER_NULLINPUT));
-                else if (result.updateTransmitOrder == false && result.emptyInputFields == false && result.strError != string.Empty)
+                }               
+                else if (result.updateTransmitOrder == false && result.strError != string.Empty)
                     return this.Ok(_apiResponse.CreateAPI400Response(result.strError));
                 else
                     return this.BadRequest(_apiResponse.CreateAPI404Response());

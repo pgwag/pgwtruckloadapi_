@@ -66,8 +66,8 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         Task<bool> ExportTransmitOrders(string orderNo, bool isAddOn);
         Task<bool> GetScheduleCSV(string orderNo);
         Task<bool> GetOptimizationCSV(string orderNo);
-        public Task<TransmitOrderSummary> GetTransmitOrder(int locNo, string key, int loadNo, string status, string scheduleDt, TransmitOrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
-        public Task<(bool updateTransmitOrder, bool emptyInputFields, string scheduledOrders, string addOnOrders, string strError)> UpdateTransmitOrder(List<TransmitOrderScheduleDataViewModel> transmitOrder);
+        public Task<(string,TransmitOrderSummary)> GetTransmitOrder(int locNo, string key, int loadNo, string status, string scheduleDt, TransmitOrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        public Task<(bool updateTransmitOrder,string scheduledOrders, string addOnOrders, string strError)> UpdateTransmitOrder(List<TransmitOrderScheduleDataViewModel> transmitOrder);
         Task<bool> SendOrderDetailsToAimbocs(string orderNo);
         Task<(string message, string file)> SendStockOutReport(string orderNo,bool ondemand = false);
         public Task<bool> SaveBreakOrderSeqDetails(List<BreakOrderRearrangedSeqViewModel> breakOrderSeq);

@@ -1,11 +1,9 @@
 ﻿using AutoMapper;
-using DocumentFormat.OpenXml.Office2016.Drawing;
 using Lkq.Core.PGWTruckload.Common;
 using Lkq.Core.PGWTruckload.Enum;
 using Lkq.Core.PGWTruckload.Interfaces;
 using Lkq.Core.PGWTruckload.Services;
 using Lkq.Core.PGWTruckload.Utilities;
-using Lkq.Data.PGWTruckload;
 using Lkq.Data.PGWTruckload.Interfaces;
 using Lkq.Models.PGWTruckload;
 using Lkq.Utilities.PGWTruckload;
@@ -21,7 +19,6 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -612,23 +609,26 @@ namespace Lkq.Core.PGWTruckload
                     if (custExportDetails.Count() == 0)
                     {
                         var custDetails = await _orderRepository.GetCustomerExport((long)ClosedorderDetail.ShipToNo);
-                        objOrderExportProfile = _mapper.Map<OrderExportProfileViewModel>(custDetails);
-                        objOrderExportProfile.ExportShipToCityNm = custShipToDetail.Addr3Text2 == null ? string.Empty : custShipToDetail.Addr3Text2;
-                        objOrderExportProfile.ExportShipToCountryCd = custShipToDetail.Addr3Text1 == null ? string.Empty : custShipToDetail.Addr3Text1;
-                        objOrderExportProfile.ExportShipToCountryNm = _customerRepository.GetCountryByCd(ClosedorderDetail.ShipToCountryCd).Result.FirstOrDefault()?.CountryNm.ToString();
-                        objOrderExportProfile.ExportShipToStateCd = ClosedorderDetail.ShipToStateCd == null ? string.Empty : ClosedorderDetail.ShipToStateCd;
-                        objOrderExportProfile.StateName = ClosedorderDetail.ShipToStateCd == "XX" ? "XX" : _customerRepository.GetStateByCode(ClosedorderDetail.ShipToStateCd).Result.FirstOrDefault()?.StateNm;
-                        objOrderExportProfile.ContainerType = custDetails.ContainerType == null ? string.Empty : custDetails.ContainerType;
-                        objOrderExportProfile.FreightPayment = custDetails.FreightPayment == null ? string.Empty : custDetails.FreightPayment;
-                        objOrderExportProfile.IntIncoterm = custDetails.IntIncoterm == null ? string.Empty : custDetails.IntIncoterm;
-                        objOrderExportProfile.IntIncotermDescription = custDetails.IntIncotermDesc == null ? string.Empty : custDetails.IntIncotermDesc;
-                        objOrderExportProfile.FinalIncoterm = custDetails.FinalIncoterm == null ? string.Empty : custDetails.FinalIncoterm;
-                        objOrderExportProfile.FinalIncotermDescription = custDetails.FinalIncotermDesc == null ? string.Empty : custDetails.FinalIncotermDesc;
-                        objOrderExportProfile.ShippingContainerMarking1 = custDetails.ShippingContainer1 == null ? string.Empty : custDetails.ShippingContainer1;
-                        objOrderExportProfile.ShippingContainerMarking2 = custDetails.ShippingContainer2 == null ? string.Empty : custDetails.ShippingContainer2;
-                        objOrderExportProfile.ShippingContainerMarking3 = custDetails.ShippingContainer3 == null ? string.Empty : custDetails.ShippingContainer3;
-                        objOrderExportProfile.ShippingContainerMarking4 = custDetails.ShippingContainer4 == null ? string.Empty : custDetails.ShippingContainer4;
-                        objOrderExportProfile.ShippingContainerMarking5 = custDetails.ShippingContainer5 == null ? string.Empty : custDetails.ShippingContainer5;
+                        if (custDetails != null)
+                        {
+                            objOrderExportProfile = _mapper.Map<OrderExportProfileViewModel>(custDetails);
+                            objOrderExportProfile.ExportShipToCityNm = custShipToDetail.Addr3Text2 == null ? string.Empty : custShipToDetail.Addr3Text2;
+                            objOrderExportProfile.ExportShipToCountryCd = custShipToDetail.Addr3Text1 == null ? string.Empty : custShipToDetail.Addr3Text1;
+                            objOrderExportProfile.ExportShipToCountryNm = _customerRepository.GetCountryByCd(ClosedorderDetail.ShipToCountryCd).Result.FirstOrDefault()?.CountryNm.ToString();
+                            objOrderExportProfile.ExportShipToStateCd = ClosedorderDetail.ShipToStateCd == null ? string.Empty : ClosedorderDetail.ShipToStateCd;
+                            objOrderExportProfile.StateName = ClosedorderDetail.ShipToStateCd == "XX" ? "XX" : _customerRepository.GetStateByCode(ClosedorderDetail.ShipToStateCd).Result.FirstOrDefault()?.StateNm;
+                            objOrderExportProfile.ContainerType = custDetails.ContainerType == null ? string.Empty : custDetails.ContainerType;
+                            objOrderExportProfile.FreightPayment = custDetails.FreightPayment == null ? string.Empty : custDetails.FreightPayment;
+                            objOrderExportProfile.IntIncoterm = custDetails.IntIncoterm == null ? string.Empty : custDetails.IntIncoterm;
+                            objOrderExportProfile.IntIncotermDescription = custDetails.IntIncotermDesc == null ? string.Empty : custDetails.IntIncotermDesc;
+                            objOrderExportProfile.FinalIncoterm = custDetails.FinalIncoterm == null ? string.Empty : custDetails.FinalIncoterm;
+                            objOrderExportProfile.FinalIncotermDescription = custDetails.FinalIncotermDesc == null ? string.Empty : custDetails.FinalIncotermDesc;
+                            objOrderExportProfile.ShippingContainerMarking1 = custDetails.ShippingContainer1 == null ? string.Empty : custDetails.ShippingContainer1;
+                            objOrderExportProfile.ShippingContainerMarking2 = custDetails.ShippingContainer2 == null ? string.Empty : custDetails.ShippingContainer2;
+                            objOrderExportProfile.ShippingContainerMarking3 = custDetails.ShippingContainer3 == null ? string.Empty : custDetails.ShippingContainer3;
+                            objOrderExportProfile.ShippingContainerMarking4 = custDetails.ShippingContainer4 == null ? string.Empty : custDetails.ShippingContainer4;
+                            objOrderExportProfile.ShippingContainerMarking5 = custDetails.ShippingContainer5 == null ? string.Empty : custDetails.ShippingContainer5;
+                        }
                     }
                     else
                     {
@@ -662,23 +662,26 @@ namespace Lkq.Core.PGWTruckload
                 if (custExportDetails.Count() == 0)
                 {
                     var custDetails = await _orderRepository.GetCustomerExport((long)orderDetail.ShipToNo);
-                    objOrderExportProfile = _mapper.Map<OrderExportProfileViewModel>(custDetails);
-                    objOrderExportProfile.ExportShipToCityNm = custShipToDetail.Addr3Text2 == null ? string.Empty : custShipToDetail.Addr3Text2;
-                    objOrderExportProfile.ExportShipToCountryCd = custShipToDetail.Addr3Text1 == null ? string.Empty : custShipToDetail.Addr3Text1;
-                    objOrderExportProfile.ExportShipToCountryNm = _customerRepository.GetCountryByCd(orderDetail.ShipToCountryCd).Result.FirstOrDefault()?.CountryNm.ToString();
-                    objOrderExportProfile.ExportShipToStateCd = orderDetail.ShipToStateCd == null ? string.Empty : orderDetail.ShipToStateCd;
-                    objOrderExportProfile.StateName = orderDetail.ShipToStateCd == "XX" ? "XX" : _customerRepository.GetStateByCode(orderDetail.ShipToStateCd).Result.FirstOrDefault()?.StateNm;
-                    objOrderExportProfile.ContainerType = custDetails.ContainerType == null ? string.Empty : custDetails.ContainerType;
-                    objOrderExportProfile.FreightPayment = custDetails.FreightPayment == null ? string.Empty : custDetails.FreightPayment;
-                    objOrderExportProfile.IntIncoterm = custDetails.IntIncoterm == null ? string.Empty : custDetails.IntIncoterm;
-                    objOrderExportProfile.IntIncotermDescription = custDetails.IntIncotermDesc == null ? string.Empty : custDetails.IntIncotermDesc;
-                    objOrderExportProfile.FinalIncoterm = custDetails.FinalIncoterm == null ? string.Empty : custDetails.FinalIncoterm;
-                    objOrderExportProfile.FinalIncotermDescription = custDetails.FinalIncotermDesc == null ? string.Empty : custDetails.FinalIncotermDesc;
-                    objOrderExportProfile.ShippingContainerMarking1 = custDetails.ShippingContainer1 == null ? string.Empty : custDetails.ShippingContainer1;
-                    objOrderExportProfile.ShippingContainerMarking2 = custDetails.ShippingContainer2 == null ? string.Empty : custDetails.ShippingContainer2;
-                    objOrderExportProfile.ShippingContainerMarking3 = custDetails.ShippingContainer3 == null ? string.Empty : custDetails.ShippingContainer3;
-                    objOrderExportProfile.ShippingContainerMarking4 = custDetails.ShippingContainer4 == null ? string.Empty : custDetails.ShippingContainer4;
-                    objOrderExportProfile.ShippingContainerMarking5 = custDetails.ShippingContainer5 == null ? string.Empty : custDetails.ShippingContainer5;
+                    if (custDetails != null)
+                    {
+                        objOrderExportProfile = _mapper.Map<OrderExportProfileViewModel>(custDetails);
+                        objOrderExportProfile.ExportShipToCityNm = custShipToDetail.Addr3Text2 == null ? string.Empty : custShipToDetail.Addr3Text2;
+                        objOrderExportProfile.ExportShipToCountryCd = custShipToDetail.Addr3Text1 == null ? string.Empty : custShipToDetail.Addr3Text1;
+                        objOrderExportProfile.ExportShipToCountryNm = _customerRepository.GetCountryByCd(orderDetail.ShipToCountryCd).Result.FirstOrDefault()?.CountryNm.ToString();
+                        objOrderExportProfile.ExportShipToStateCd = orderDetail.ShipToStateCd == null ? string.Empty : orderDetail.ShipToStateCd;
+                        objOrderExportProfile.StateName = orderDetail.ShipToStateCd == "XX" ? "XX" : _customerRepository.GetStateByCode(orderDetail.ShipToStateCd).Result.FirstOrDefault()?.StateNm;
+                        objOrderExportProfile.ContainerType = custDetails.ContainerType == null ? string.Empty : custDetails.ContainerType;
+                        objOrderExportProfile.FreightPayment = custDetails.FreightPayment == null ? string.Empty : custDetails.FreightPayment;
+                        objOrderExportProfile.IntIncoterm = custDetails.IntIncoterm == null ? string.Empty : custDetails.IntIncoterm;
+                        objOrderExportProfile.IntIncotermDescription = custDetails.IntIncotermDesc == null ? string.Empty : custDetails.IntIncotermDesc;
+                        objOrderExportProfile.FinalIncoterm = custDetails.FinalIncoterm == null ? string.Empty : custDetails.FinalIncoterm;
+                        objOrderExportProfile.FinalIncotermDescription = custDetails.FinalIncotermDesc == null ? string.Empty : custDetails.FinalIncotermDesc;
+                        objOrderExportProfile.ShippingContainerMarking1 = custDetails.ShippingContainer1 == null ? string.Empty : custDetails.ShippingContainer1;
+                        objOrderExportProfile.ShippingContainerMarking2 = custDetails.ShippingContainer2 == null ? string.Empty : custDetails.ShippingContainer2;
+                        objOrderExportProfile.ShippingContainerMarking3 = custDetails.ShippingContainer3 == null ? string.Empty : custDetails.ShippingContainer3;
+                        objOrderExportProfile.ShippingContainerMarking4 = custDetails.ShippingContainer4 == null ? string.Empty : custDetails.ShippingContainer4;
+                        objOrderExportProfile.ShippingContainerMarking5 = custDetails.ShippingContainer5 == null ? string.Empty : custDetails.ShippingContainer5;
+                    }
                 }
                 else
                 {
@@ -3042,14 +3045,10 @@ namespace Lkq.Core.PGWTruckload
                 var editOrderList = new List<TlCustOrder>();
                 //CHECK AIMBOCS FLAG AND UPDATE
                 var orderlst = optimizeOrder.Select(x => x.OrderNo).ToList();
-                strError = await CheckAimbocsProcessingFlag(orderlst);
+                strError = await CheckAimbocsProcessingFlag(orderlst, true);
                 if (strError != string.Empty)
                     return (false, false, strError);
 
-                //Stop the Optimization process if the aimbocs incompleet flag is set Y
-                strError = await CheckAimbocsIncompleteFlag(orderlst);
-                if (strError != string.Empty)
-                    return (false, false, strError);
 
                 var result = _orderRepository.GetOrdersListAsync();
                 foreach (OptimizedOrderScheduleDataViewModel editOptimizeOrder in optimizeOrder)
@@ -3716,12 +3715,7 @@ namespace Lkq.Core.PGWTruckload
                 List<string> duplicateLoadSeq = new List<string>();
                 var lstOrderdetails = await _orderRepository.GetOrdersByLoadNoLst(loadNos);
                 var orders = lstOrderdetails.Where(x => x.OrderStatusCd == Constants.ORDERSTATUSSCHEDULED || x.OrderStatusCd == Constants.ORDERSTATUSADDON).Select(y => y.OrderNo).ToList();
-                strErrorMsg = await CheckAimbocsProcessingFlag(orders);
-
-                if (strErrorMsg != string.Empty)
-                    return (false, scheduledOrders, addOnOrders, strErrorMsg);
-
-                strErrorMsg = await CheckAimbocsIncompleteFlag(orders);
+                strErrorMsg = await CheckAimbocsProcessingFlag(orders, true);
 
                 if (strErrorMsg != string.Empty)
                     return (false, scheduledOrders, addOnOrders, strErrorMsg);
@@ -5820,7 +5814,7 @@ namespace Lkq.Core.PGWTruckload
                 {
                     return "Orders " + string.Join(",", locOrders) + " are from different location";
                 }
-                var aimbocsCheck = await CheckAimbocsProcessingFlag(lstOrderNo);
+                var aimbocsCheck = await CheckAimbocsProcessingFlag(lstOrderNo, true);
                 if (!string.IsNullOrEmpty(aimbocsCheck))
                     return aimbocsCheck;
                 foreach (var item in orders)
@@ -6588,7 +6582,7 @@ namespace Lkq.Core.PGWTruckload
             return await _orderRepository.SaveCustOrderCmnt(cmnt);
 
         }
-        private async Task<string> CheckAimbocsProcessingFlag(List<string> lstOrderNos)
+        private async Task<string> CheckAimbocsProcessingFlag(List<string> lstOrderNos, bool checkPalletinfo = false)
         {
             string result = string.Empty;
             if (lstOrderNos.Any())
@@ -6598,27 +6592,31 @@ namespace Lkq.Core.PGWTruckload
                 {
                     var ordersAimbocs = orderList.Where(x => x.AimbocsProcessing == "Y").Select(y => y.OrderNo).ToList();
                     if (ordersAimbocs.Any())
+                    {
                         result = "AIMBOCS still running for Orders " + string.Join(",", ordersAimbocs.ToArray());
+                        return result;
+                    }
+                    if (checkPalletinfo)
+                    {
+                        var ordersIncompleteBocs = orderList.Where(x => x.AimIncompleteFlag == "Y").Select(y => y.OrderNo).ToList();
+                        if (ordersIncompleteBocs.Any())
+                        {
+                            result = "BOCS information is incomplete for Orders " + string.Join(",", ordersIncompleteBocs.ToArray());
+                            return result;
+                        }
+                        var orderWithNoPallets = orderList.Where(x => x.OrderPalletQty == 0).Select(y => string.Concat(y.OrderNo + "-" + y.LoadNo)).ToList();
+                        if (orderWithNoPallets.Any())
+                        {
+                            result = "Order Pallet Qty is 0 " + string.Join(",", orderWithNoPallets.ToArray());
+                            return result;
+                        }
+                    }
                 }
             }
             return result;
         }
 
-        private async Task<string> CheckAimIncompleteFlag(List<string> lstOrderNos)
-        {
-            string result = string.Empty;
-            if (lstOrderNos.Any())
-            {
-                var orderList = await _orderRepository.GetOpenOrderByOrderNo(lstOrderNos);
-                if (orderList.Any())
-                {
-                    var ordersAimbocs = orderList.Where(x => x.AimIncompleteFlag == "Y").Select(y => y.OrderNo).ToList();
-                    if (ordersAimbocs.Any())
-                        result = "BOCS information is incomplete for Orders " + string.Join(",", ordersAimbocs.ToArray());
-                }
-            }
-            return result;
-        }
+       
         public async Task<PartQtyViewModel> GetPartQtyInfo(string partNo, int locNo)
         {
             var partMaster = await _orderRepository.GetMasterPartById(partNo);
@@ -6969,23 +6967,7 @@ namespace Lkq.Core.PGWTruckload
                 }
             }
             return null;
-        }
-
-        private async Task<string> CheckAimbocsIncompleteFlag(List<string> lstOrderNos)
-        {
-            string result = string.Empty;
-            if (lstOrderNos.Any())
-            {
-                var orderList = await _orderRepository.GetOpenOrderByOrderNo(lstOrderNos);
-                if (orderList.Any())
-                {
-                    var ordersIncompleteBocs = orderList.Where(x => x.AimIncompleteFlag == "Y").Select(y => string.Concat(y.OrderNo + "-" + y.LoadNo)).ToList();
-                    if (ordersIncompleteBocs.Any())
-                        result = "AIMBOCS data is incomplete for Orders " + string.Join(",", ordersIncompleteBocs.ToArray());
-                }
-            }
-            return result;
-        }
+        }     
 
     }
 

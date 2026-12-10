@@ -612,9 +612,11 @@ namespace Lkq.Core.PGWTruckload
                         if (custDetails != null)
                         {
                             objOrderExportProfile = _mapper.Map<OrderExportProfileViewModel>(custDetails);
+                            var countryDetails = await _customerRepository.GetCountryByCd(ClosedorderDetail.ShipToCountryCd);
+                            var countryName = countryDetails== null? "": countryDetails.FirstOrDefault()?.CountryNm;
                             objOrderExportProfile.ExportShipToCityNm = custShipToDetail.Addr3Text2 == null ? string.Empty : custShipToDetail.Addr3Text2;
                             objOrderExportProfile.ExportShipToCountryCd = custShipToDetail.Addr3Text1 == null ? string.Empty : custShipToDetail.Addr3Text1;
-                            objOrderExportProfile.ExportShipToCountryNm = _customerRepository.GetCountryByCd(ClosedorderDetail.ShipToCountryCd).Result.FirstOrDefault()?.CountryNm.ToString();
+                            objOrderExportProfile.ExportShipToCountryNm = countryName;
                             objOrderExportProfile.ExportShipToStateCd = ClosedorderDetail.ShipToStateCd == null ? string.Empty : ClosedorderDetail.ShipToStateCd;
                             objOrderExportProfile.StateName = ClosedorderDetail.ShipToStateCd == "XX" ? "XX" : _customerRepository.GetStateByCode(ClosedorderDetail.ShipToStateCd).Result.FirstOrDefault()?.StateNm;
                             objOrderExportProfile.ContainerType = custDetails.ContainerType == null ? string.Empty : custDetails.ContainerType;
@@ -637,7 +639,9 @@ namespace Lkq.Core.PGWTruckload
                             objOrderExportProfile = _mapper.Map<OrderExportProfileViewModel>(custExportDetail);
                             objOrderExportProfile.ExportShipToCityNm = custShipToDetail.Addr3Text2 == null ? string.Empty : custShipToDetail.Addr3Text2;
                             objOrderExportProfile.ExportShipToCountryCd = custShipToDetail.Addr3Text1 == null ? string.Empty : custShipToDetail.Addr3Text1;
-                            objOrderExportProfile.ExportShipToCountryNm = _customerRepository.GetCountryByCd(custExportDetail.ExportShipToCountryCd).Result.FirstOrDefault()?.CountryNm.ToString();
+                            var countryDetails = await _customerRepository.GetCountryByCd(custExportDetail.ExportShipToCountryCd);
+                            var countryName = countryDetails == null ? "" : countryDetails.FirstOrDefault().CountryNm;
+                            objOrderExportProfile.ExportShipToCountryNm = countryName;
                             objOrderExportProfile.ExportShipToStateCd = custExportDetail.ExportShipToStateCd == null ? string.Empty : custExportDetail.ExportShipToStateCd;
                             objOrderExportProfile.StateName = custExportDetail.ExportShipToStateCd == "XX" ? "XX" : _customerRepository.GetStateByCode(custExportDetail.ExportShipToStateCd).Result.FirstOrDefault()?.StateNm;
                             objOrderExportProfile.ContainerType = custExportDetail.ContainerType == null ? string.Empty : custExportDetail.ContainerType;
@@ -667,7 +671,9 @@ namespace Lkq.Core.PGWTruckload
                         objOrderExportProfile = _mapper.Map<OrderExportProfileViewModel>(custDetails);
                         objOrderExportProfile.ExportShipToCityNm = custShipToDetail.Addr3Text2 == null ? string.Empty : custShipToDetail.Addr3Text2;
                         objOrderExportProfile.ExportShipToCountryCd = custShipToDetail.Addr3Text1 == null ? string.Empty : custShipToDetail.Addr3Text1;
-                        objOrderExportProfile.ExportShipToCountryNm = _customerRepository.GetCountryByCd(orderDetail.ShipToCountryCd).Result.FirstOrDefault()?.CountryNm.ToString();
+                        var countryDetails = await _customerRepository.GetCountryByCd(orderDetail.ShipToCountryCd);
+                        var countryName = countryDetails == null ? "" : countryDetails.FirstOrDefault()?.CountryNm;
+                        objOrderExportProfile.ExportShipToCountryNm = countryName;
                         objOrderExportProfile.ExportShipToStateCd = orderDetail.ShipToStateCd == null ? string.Empty : orderDetail.ShipToStateCd;
                         objOrderExportProfile.StateName = orderDetail.ShipToStateCd == "XX" ? "XX" : _customerRepository.GetStateByCode(orderDetail.ShipToStateCd).Result.FirstOrDefault()?.StateNm;
                         objOrderExportProfile.ContainerType = custDetails.ContainerType == null ? string.Empty : custDetails.ContainerType;
@@ -690,7 +696,9 @@ namespace Lkq.Core.PGWTruckload
                         objOrderExportProfile = _mapper.Map<OrderExportProfileViewModel>(custExportDetail);
                         objOrderExportProfile.ExportShipToCityNm = custShipToDetail.Addr3Text2 == null ? string.Empty : custShipToDetail.Addr3Text2;
                         objOrderExportProfile.ExportShipToCountryCd = custShipToDetail.Addr3Text1 == null ? string.Empty : custShipToDetail.Addr3Text1;
-                        objOrderExportProfile.ExportShipToCountryNm = _customerRepository.GetCountryByCd(custExportDetail.ExportShipToCountryCd).Result.FirstOrDefault()?.CountryNm.ToString();
+                        var countryDetails = await _customerRepository.GetCountryByCd(custExportDetail.ExportShipToCountryCd);
+                        var countryName = countryDetails == null ? "" : countryDetails.FirstOrDefault()?.CountryNm;
+                        objOrderExportProfile.ExportShipToCountryNm = countryName;
                         objOrderExportProfile.ExportShipToStateCd = custExportDetail.ExportShipToStateCd == null ? string.Empty : custExportDetail.ExportShipToStateCd;
                         objOrderExportProfile.StateName = custExportDetail.ExportShipToStateCd == "XX" ? "XX" : _customerRepository.GetStateByCode(custExportDetail.ExportShipToStateCd).Result.FirstOrDefault()?.StateNm;
                         objOrderExportProfile.ContainerType = custExportDetail.ContainerType == null ? string.Empty : custExportDetail.ContainerType;
@@ -746,7 +754,9 @@ namespace Lkq.Core.PGWTruckload
                         objOrderExportProfile.ArgGeoZone = CustomerDetail.ArgGeoZone == null ? string.Empty : CustomerDetail.ArgGeoZone;
                         objOrderExportProfile.ArgGeoArea = CustomerDetail.ArgGeoArea == null ? string.Empty : CustomerDetail.ArgGeoArea;
                         //objOrderExportProfile.InvoiceFormatCd = CustomerDetail.InvoicingFormat == null ? string.Empty : CustomerDetail.InvoicingFormat;
-                        objOrderExportProfile.InvoiceFormatCd = _customerRepository.GetInvoiceFormatByparmCd(CustomerDetail.InvoicingFormat, Constants.VALID_PARMS_TL_INVOICE_FORMAT_CD).Result.ToList().FirstOrDefault()?.ParmDesc; // New Column to be created
+                        var invoiceDetails = await _customerRepository.GetInvoiceFormatByparmCd(CustomerDetail.InvoicingFormat, Constants.VALID_PARMS_TL_INVOICE_FORMAT_CD);
+                        var invoiceFormatCd = invoiceDetails == null ? "" : invoiceDetails.FirstOrDefault()?.ParmDesc;
+                        objOrderExportProfile.InvoiceFormatCd = invoiceFormatCd;
                         objOrderExportProfile.BranchGeoArea = CustomerDetail.BranchGeoArea == null ? string.Empty : CustomerDetail.BranchGeoArea;
                         objOrderExportProfile.BranchGeoZone = CustomerDetail.BranchGeoZone == null ? string.Empty : CustomerDetail.BranchGeoZone;
                         objOrderExportProfile.CreditRatingCd = CustomerDetail.CreditRatingCd == null ? string.Empty : CustomerDetail.CreditRatingCd;
@@ -780,7 +790,9 @@ namespace Lkq.Core.PGWTruckload
                     objOrderExportProfile.ArgGeoZone = CustomerDetail.ArgGeoZone == null ? string.Empty : CustomerDetail.ArgGeoZone;
                     objOrderExportProfile.ArgGeoArea = CustomerDetail.ArgGeoArea == null ? string.Empty : CustomerDetail.ArgGeoArea;
                     //objOrderExportProfile.InvoiceFormatCd = CustomerDetail.InvoicingFormat == null ? string.Empty : CustomerDetail.InvoicingFormat;
-                    objOrderExportProfile.InvoiceFormatCd = _customerRepository.GetInvoiceFormatByparmCd(CustomerDetail.InvoicingFormat, Constants.VALID_PARMS_TL_INVOICE_FORMAT_CD).Result.ToList().FirstOrDefault()?.ParmDesc; // New Column to be created
+                    var invoiceDetails = await _customerRepository.GetInvoiceFormatByparmCd(CustomerDetail.InvoicingFormat, Constants.VALID_PARMS_TL_INVOICE_FORMAT_CD);
+                    var invoiceCd = invoiceDetails == null ? "" : invoiceDetails.FirstOrDefault()?.ParmDesc;
+                    objOrderExportProfile.InvoiceFormatCd = invoiceCd;// New Column to be created
                     objOrderExportProfile.BranchGeoArea = CustomerDetail.BranchGeoArea == null ? string.Empty : CustomerDetail.BranchGeoArea;
                     objOrderExportProfile.BranchGeoZone = CustomerDetail.BranchGeoZone == null ? string.Empty : CustomerDetail.BranchGeoZone;
                     objOrderExportProfile.CreditRatingCd = CustomerDetail.CreditRatingCd == null ? string.Empty : CustomerDetail.CreditRatingCd;
@@ -1522,11 +1534,11 @@ namespace Lkq.Core.PGWTruckload
                 List<TlCustOrder> orderDetails = new List<TlCustOrder>();
                 if (breakOrdersViewModel.orderNo != null && breakOrdersViewModel.startDt == null && breakOrdersViewModel.endDt == null)
                 {
-                    orderDetails = _orderRepository.GetBreakOrdersByOrderNo(breakOrdersViewModel.orderNo, locNo).Result.ToList();
+                    orderDetails =  _orderRepository.GetBreakOrdersByOrderNo(breakOrdersViewModel.orderNo, locNo).Result.ToList();
                 }
                 else if (breakOrdersViewModel.startDt != null && breakOrdersViewModel.endDt != null)
                 {
-                    orderDetails = _orderRepository.GetOrderByOrderedDate(breakOrdersViewModel.startDt, breakOrdersViewModel.endDt, locNo).Result.ToList();
+                    orderDetails =  _orderRepository.GetOrderByOrderedDate(breakOrdersViewModel.startDt, breakOrdersViewModel.endDt, locNo).Result.ToList();
                     if (breakOrdersViewModel.orderNo != null)
                         orderDetails = orderDetails.Where(x => x.OrderNo == breakOrdersViewModel.orderNo).ToList();
                 }
@@ -1801,7 +1813,7 @@ namespace Lkq.Core.PGWTruckload
                             CmntTypeCd = "/",
                             CmntText = "UNINVOICE OF ORDER" + "     " + orderNo,
                             UserId = await _userService.GetLoggedOnUserId(),
-                            InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result
+                            InsertDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow)
 
                         });
                         await _orderRepository.SaveOrderPartComnts(orderCmntModel);
@@ -1852,7 +1864,7 @@ namespace Lkq.Core.PGWTruckload
                                             CmntTypeCd = custOrderCmntHistDetail.CmntTypeCd,
                                             CmntText = custOrderCmntHistDetail.CmntText,
                                             UserId = await _userService.GetLoggedOnUserId(),
-                                            InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result
+                                            InsertDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow)
                                         });
                                     }
                                     await _orderRepository.SaveOrderPartComnts(orderCmntModel);
@@ -1869,7 +1881,7 @@ namespace Lkq.Core.PGWTruckload
                                     CmntTypeCd = "/",
                                     CmntText = "REINVOICE OF ORDER" + "     " + orderNo,
                                     UserId = await _userService.GetLoggedOnUserId(),
-                                    InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result
+                                    InsertDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow)
                                 });
 
                                 await _orderRepository.SaveOrderPartComnts(orderCmntModel);
@@ -1940,7 +1952,7 @@ namespace Lkq.Core.PGWTruckload
                     orderDetails.OrderStatusCd = Constants.ORDERSTATUSSHIPPED;
                 }
 
-                orderDetails.OrderDt = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                orderDetails.OrderDt = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                 var result = _mapper.Map<TlCustOrder>(orderDetails);
 
                 //Default values
@@ -1963,7 +1975,7 @@ namespace Lkq.Core.PGWTruckload
                 result.AddOn1Amt = 0;
                 result.AddOn2Amt = 0;
                 result.AddOn3Amt = 0;
-                result.LastLoadDt = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                result.LastLoadDt = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                 result.OrigCreditMemoCd = Constants.ACTIVE_IND_N;
                 result.InlandFreightAmt = 0;
                 result.DelSurchGstAmt = 0;
@@ -1996,7 +2008,7 @@ namespace Lkq.Core.PGWTruckload
                 tlLoad.LoadMaxPallets = shiptoDetails.FirstOrDefault().MaxPalletQty;
                 tlLoad.LoadMaxWgt = shiptoDetails.FirstOrDefault().MaxWgtQty;
                 tlLoad.UserId = await _userService.GetLoggedOnUserId();
-                tlLoad.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                tlLoad.InsertDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                 resLoad = await _orderRepository.SaveLoadDetails(tlLoad);
                 result.LoadNo = tlLoad.LoadNo;
 
@@ -2006,17 +2018,17 @@ namespace Lkq.Core.PGWTruckload
 
                 if (orderDetails.OrderTypeCd == Constants.ORDER_TYPECD_EXP)
                 {
-                    var exportDetails = _orderRepository.GetCustExport((long)orderDetails.ShipToNo);
-                    if (exportDetails.Result.Count() != 0)
+                    var exportDetails = await _orderRepository.GetCustExport((long)orderDetails.ShipToNo);
+                    if (exportDetails.Any())
                     {
-                        var exportResult = exportDetails.Result.FirstOrDefault();
+                        var exportResult = exportDetails.FirstOrDefault();
                         var resExportDetails = _mapper.Map<TlCustOrderExport>(exportResult);
                         //ADDED BY NILA ON 20 JAN 2026 FOR INVOICE PDF CHANGES
                         resExportDetails.InvoiceSpclCmnts = orderDetails.InvoiceSpclCmnts;
                         //----
                         resExportDetails.OrderNo = orderDetails.OrderNo.ToString();
                         resExportDetails.UserId = await _userService.GetLoggedOnUserId();
-                        resExportDetails.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                        resExportDetails.InsertDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                         resExport = await _orderRepository.SaveCustOrderExportDetails(resExportDetails);
                     }
                     else
@@ -2054,7 +2066,7 @@ namespace Lkq.Core.PGWTruckload
                     resCustDetails.CustNo = (int)orderDetails.ShipToNo.Value;
                     resCustDetails.ArNo = orderDetails.ArNo;
                     resCustDetails.UserId = await _userService.GetLoggedOnUserId();
-                    resCustDetails.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                    resCustDetails.InsertDate = await  _convertDate.ConvertToEasternTime(DateTime.UtcNow);
 
                     if (CustDetails != null)
                     {
@@ -2085,7 +2097,7 @@ namespace Lkq.Core.PGWTruckload
                         custOrderRBCNotes.ExtraLineNo = extraLineNo;
                         custOrderRBCNotes.CmntText = custNotes.Note;
                         custOrderRBCNotes.UserId = await _userService.GetLoggedOnUserId();
-                        custOrderRBCNotes.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                        custOrderRBCNotes.InsertDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                         CustRBCNotes.Add(custOrderRBCNotes);
                         extraLineNo++;
                     }
@@ -2279,7 +2291,7 @@ namespace Lkq.Core.PGWTruckload
                     //CHECK FOR US/CAN VERSIONS
                     if ((partMasterResultSet.FirstOrDefault().PartGroupCd == "S") && (custShiptoDtls.salesRespCd == 2 || custShiptoDtls.salesRespCd == 3 || custShiptoDtls.salesRespCd == 8))
                     {
-                        var usCanPartDtls = _orderRepository.GetUsCanPartsXref((int)partMasterResultSet.FirstOrDefault().PartUidNo).Result;
+                        var usCanPartDtls = await _orderRepository.GetUsCanPartsXref((int)partMasterResultSet.FirstOrDefault().PartUidNo);
                         if (usCanPartDtls.Any())
                         {
                             orderLine.PartNo = usCanPartDtls.FirstOrDefault().UsArgPartNo;
@@ -2389,7 +2401,7 @@ namespace Lkq.Core.PGWTruckload
                         else
                             orderLine.OrderQty = 0;
                         invtData.FirstOrDefault().UpdateUserId = await _userService.GetLoggedOnUserId();
-                        invtData.FirstOrDefault().UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                        invtData.FirstOrDefault().UpdateDate = await  _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                         var result = _mapper.Map<TlCustOrderPart>(orderLine);
                         result.ReleaseQty = orderLine.OrderQty;
 
@@ -2404,7 +2416,7 @@ namespace Lkq.Core.PGWTruckload
                         result.ShipQty = 0;
                         result.TotShipQty = 0;
                         result.UserId = await _userService.GetLoggedOnUserId();
-                        result.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                        result.InsertDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                         //Default value
                         result.ExtraLineNo = 0;
                         result.CreditQty = 0;
@@ -2415,7 +2427,7 @@ namespace Lkq.Core.PGWTruckload
                         result.AddOnPartInd = Constants.ACTIVE_IND_N;
                         result.CommentInd = Constants.ACTIVE_IND_N;
                         result.RejObsPct = 0;
-                        var masterCust = _customerRepository.GetCustomerById((long)orderHeader.CustNo).Result;
+                        var masterCust = await _customerRepository.GetCustomerById((long)orderHeader.CustNo);
                         if (masterCust != null)
                         {
                             result.RejObsCd = masterCust.RejObsInd;
@@ -2460,7 +2472,7 @@ namespace Lkq.Core.PGWTruckload
                             cmntResult.CmntTypeCd = "::";
                             cmntResult.CmntText = result.OrigPartNo + "     " + result.OrigOrderQty + "  " + Constants.InterChange;
                             cmntResult.UserId = await _userService.GetLoggedOnUserId();
-                            cmntResult.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                            cmntResult.InsertDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                             retInsertValue = await _orderRepository.SaveCustOrderCmnt(cmntResult);
                         }
                         if (addCanPartComments)
@@ -2558,13 +2570,13 @@ namespace Lkq.Core.PGWTruckload
                     //NILA INVICE PDF CHANGES ON FEB 11,2026
                     if (result.InvoicePdfTemplateCd == "X" && orderDetails.OrderStatusCd == Constants.ORDERSTATUSSHIPPED)
                     {
-                        var exportDetails = _orderRepository.GetCustOrderExport(orderEditData.OrderNo);
-                        var exportResult = exportDetails.Result.FirstOrDefault();
+                        var exportDetails = await _orderRepository.GetCustOrderExport(orderEditData.OrderNo);
+                        var exportResult = exportDetails?.FirstOrDefault();
                         if (exportResult != null)
                         {
                             exportResult.InvoiceSpclCmnts = orderDetails.InvoiceSpclCmnts;
                             exportResult.UpdateUserId = await _userService.GetLoggedOnUserId();
-                            exportResult.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                            exportResult.UpdateDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                             bool exportUpdate = await _orderRepository.UpdateCustOrderExportProfile(exportResult);
                             if (exportUpdate)
                                 return (true, false, false, string.Empty);
@@ -2604,33 +2616,40 @@ namespace Lkq.Core.PGWTruckload
                         orderEditData.TaxCd = orderDetails.TaxCode;
                         orderEditData.FullSteelRackInd = orderDetails.FullSteelRackInd;
                         orderEditData.UpdateUserId = await _userService.GetLoggedOnUserId();
-                        orderEditData.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                        orderEditData.UpdateDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                         orderEditData.ShipDt = orderDetails.ShipDt;
                         var res = await _orderRepository.UpdateOrder(orderEditData);
                         orderDetails.ShipToNo = result.ShipToNo;
                         var CustomerDetail = await _customerRepository.GetShipToCustomersById((long)orderDetails.ShipToNo);
-                        if (orderDetails.ShipToAddr1 == CustomerDetail.Addr1 &&
-                            orderDetails.ShipToCityNm == CustomerDetail.CityNm &&
-                            orderDetails.ShipToZipCd == CustomerDetail.ZipCd)
-                        {
-                            orderDetails.TopsCode = CustomerDetail.TopsCode;
 
-                        }
+                        // NILA ON 23 Nov 2026, Export Orders need not check for Valid Tops Code
+                        if (orderEditData.OrderTypeCd?.ToUpper() == "EXPORT")
+                            orderDetails.TopsCode = CustomerDetail.TopsCode;
                         else
                         {
-                            var redirectlistName = await _customerRepository.GetReDirectListByShiptoNo((long)orderDetails.ShipToNo);
-                            if (redirectlistName.Where(x => x.RedirectAddr1 == orderDetails.ShipToAddr1 &&
-                                x.RedirectCityNm == orderDetails.ShipToCityNm &&
-                                x.RedirectZipCd == orderDetails.ShipToZipCd).Any())
+                            if (orderDetails.ShipToAddr1 == CustomerDetail.Addr1 &&
+                                orderDetails.ShipToCityNm == CustomerDetail.CityNm &&
+                                orderDetails.ShipToZipCd == CustomerDetail.ZipCd)
                             {
-                                orderDetails.TopsCode = redirectlistName.Where(x => x.RedirectAddr1 == orderDetails.ShipToAddr1 &&
-                                                        x.RedirectCityNm == orderDetails.ShipToCityNm &&
-                                                        x.RedirectZipCd == orderDetails.ShipToZipCd).FirstOrDefault().TopsCode;
+                                orderDetails.TopsCode = CustomerDetail.TopsCode;
+
                             }
                             else
-                                return (false, false, false, Constants.MESSAGE_FOR_EMPTY_TOPSCODE);
+                            {
+                                var redirectlistName = await _customerRepository.GetReDirectListByShiptoNo((long)orderDetails.ShipToNo);
+                                if (redirectlistName.Where(x => x.RedirectAddr1 == orderDetails.ShipToAddr1 &&
+                                    x.RedirectCityNm == orderDetails.ShipToCityNm &&
+                                    x.RedirectZipCd == orderDetails.ShipToZipCd).Any())
+                                {
+                                    orderDetails.TopsCode = redirectlistName.Where(x => x.RedirectAddr1 == orderDetails.ShipToAddr1 &&
+                                                            x.RedirectCityNm == orderDetails.ShipToCityNm &&
+                                                            x.RedirectZipCd == orderDetails.ShipToZipCd).FirstOrDefault().TopsCode;
+                                }
+                                else
+                                    return (false, false, false, Constants.MESSAGE_FOR_EMPTY_TOPSCODE);
+                            }
                         }
-                        var resCustProfile = UpdateCustomerProfile(orderDetails).Result;
+                        var resCustProfile = await UpdateCustomerProfile(orderDetails);
                         //if (res)
                         //{
                         //    await SendOrderDetailsToAimbocs(orderDetails.OrderNo);
@@ -2639,7 +2658,7 @@ namespace Lkq.Core.PGWTruckload
                         //}
                         if (orderEditData.OrderTypeCd == Constants.ORDER_TYPECD_EXP)
                         {
-                            var resExportProfile = UpdateExportProfile(orderDetails).Result;
+                            var resExportProfile = await UpdateExportProfile(orderDetails);
                             //return (await _orderRepository.UpdateOrder(orderEditData), false);
                             if (resExportProfile == true && res == true)
                             {
@@ -2740,14 +2759,14 @@ namespace Lkq.Core.PGWTruckload
                     orderLineEditData.ItemPoNo = orderLines.ItemPoNo;
                     orderLineEditData.ReleaseQty = orderLines.OrderQty;
                     orderLineEditData.UpdateUserId = await _userService.GetLoggedOnUserId();
-                    orderLineEditData.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                    orderLineEditData.UpdateDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                     orderLineEditData.CustPartNo = orderLines.OEMPartNo;
                     updateOrderLineResult = await _orderRepository.UpdateOrderLine(orderLineEditData);
 
                     if (invtData.Any())
                     {
                         invtData.FirstOrDefault().UpdateUserId = await _userService.GetLoggedOnUserId();
-                        invtData.FirstOrDefault().UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                        invtData.FirstOrDefault().UpdateDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
 
                         await _orderRepository.UpdatePartInventoryQuantity(invtData.ToList());
                     }
@@ -2776,13 +2795,13 @@ namespace Lkq.Core.PGWTruckload
                     //Update inventory Part Quantity
                     if (orderLineDeleteData.PartUidNo != null && orderLines.OrderQty > 0)
                     {
-                        var inventory = _orderRepository.GetPartInventoryByPartUidNo((int)orderLineDeleteData.PartUidNo, locNo).Result;
+                        var inventory = await _orderRepository.GetPartInventoryByPartUidNo((int)orderLineDeleteData.PartUidNo, locNo);
                         if (inventory.Any() && inventory.FirstOrDefault().AssignedQty > 0)
                         {
                             inventory.FirstOrDefault().PrevAssignedQty = inventory.FirstOrDefault().AssignedQty;
                             inventory.FirstOrDefault().AssignedQty = (int)(inventory.FirstOrDefault().AssignedQty - orderLines.OrderQty);
                             inventory.FirstOrDefault().UpdateUserId = await _userService.GetLoggedOnUserId();
-                            inventory.FirstOrDefault().UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                            inventory.FirstOrDefault().UpdateDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                             await _orderRepository.UpdatePartInventoryQuantity(inventory.ToList());
                         }
                     }
@@ -2826,8 +2845,8 @@ namespace Lkq.Core.PGWTruckload
             if (orderExportProfile != null)
             {
                 //// Export Profile
-                var exportDetails = _orderRepository.GetCustOrderExport(orderExportProfile.OrderNo);
-                var exportResult = exportDetails.Result.FirstOrDefault();
+                var exportDetails = await _orderRepository.GetCustOrderExport(orderExportProfile.OrderNo);
+                var exportResult = exportDetails?.FirstOrDefault();
                 if (exportResult != null)
                 {
                     exportResult.ContainerType = orderExportProfile.ContainerType == null ? string.Empty : orderExportProfile.ContainerType;
@@ -2879,7 +2898,7 @@ namespace Lkq.Core.PGWTruckload
                     exportResult.ShippingContainer5 = orderExportProfile.ShippingContainerMarking5 == null ? string.Empty : orderExportProfile.ShippingContainerMarking5;
                     exportResult.InvoiceSpclCmnts = orderExportProfile.InvoiceSpclCmnts == null ? string.Empty : orderExportProfile.InvoiceSpclCmnts;
                     exportResult.UpdateUserId = await _userService.GetLoggedOnUserId();
-                    exportResult.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                    exportResult.UpdateDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                     result_CustExportProfile = await _orderRepository.UpdateCustOrderExportProfile(exportResult);
                 }
                 else
@@ -2902,7 +2921,7 @@ namespace Lkq.Core.PGWTruckload
                     resExportDetails.ShippingContainer5 = orderExportProfile.ShippingContainerMarking5;
                     resExportDetails.InvoiceSpclCmnts = orderExportProfile.InvoiceSpclCmnts;
                     resExportDetails.UserId = await _userService.GetLoggedOnUserId();
-                    resExportDetails.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                    resExportDetails.InsertDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                     resExport = await _orderRepository.SaveCustOrderExportDetails(resExportDetails);
                 }
 
@@ -2959,7 +2978,7 @@ namespace Lkq.Core.PGWTruckload
                     customerDetail.CustNo = customerProfile.ShipToNo == null ? 0 : (int)customerProfile.ShipToNo;
                     customerDetail.PhoneNo = Convert.ToInt64(customerProfile.InforBpNo);
                     customerDetail.UpdateUserId = await _userService.GetLoggedOnUserId();
-                    customerDetail.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                    customerDetail.UpdateDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                     result_CustProfile = await _orderRepository.UpdateCustOrderProfile(customerDetail);
                 }
                 else
@@ -2970,7 +2989,7 @@ namespace Lkq.Core.PGWTruckload
                     resCustDetails.CustNo = customerProfile.ShipToNo == null ? 0 : (int)customerProfile.ShipToNo;
                     resCustDetails.TopsCode = customerProfile.TopsCode == null ? string.Empty : customerProfile.TopsCode;
                     resCustDetails.UserId = await _userService.GetLoggedOnUserId();
-                    resCustDetails.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                    resCustDetails.InsertDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                     resExport = await _orderRepository.SaveCustOrderDetails(resCustDetails);
                 }
                 if (result_CustProfile == true || resExport == true)
@@ -3050,10 +3069,10 @@ namespace Lkq.Core.PGWTruckload
                     return (false, false, strError);
 
 
-                var result = _orderRepository.GetOrdersListAsync();
+                var result = await _orderRepository.GetOrdersListAsync();
                 foreach (OptimizedOrderScheduleDataViewModel editOptimizeOrder in optimizeOrder)
                 {
-                    var editOptOrder = result.Result.Where(x => x.OrderNo == editOptimizeOrder.OrderNo).FirstOrDefault();
+                    var editOptOrder = result?.Where(x => x.OrderNo == editOptimizeOrder.OrderNo).FirstOrDefault();
                     if (editOptOrder.OrderStatusCd.ToUpper() == Constants.ORDERSTATUSRELEASED)
                     //&& editOptimizeOrder.ScheduleDt != null && editOptimizeOrder.DeliveryDt != null)
                     {
@@ -3255,7 +3274,7 @@ namespace Lkq.Core.PGWTruckload
                     custOrderCmnt.ExtraLineNo = (short)await GenerateNewCustOrderCmntNumber(custOrderCmnt.OrderNo, custOrderCmnt.LineNo);
                     var result = _mapper.Map<TlCustOrderCmnt>(custOrderCmnt);
                     result.UserId = await _userService.GetLoggedOnUserId();
-                    result.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                    result.InsertDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                     retInsertValue = await _orderRepository.SaveCustOrderCmnt(result);
                 }
                 return (retInsertValue, false, false);
@@ -3291,7 +3310,7 @@ namespace Lkq.Core.PGWTruckload
                     custOrderCmntEditData.CmntTypeCd = editCustOrderCmnt.CMNTTYPECD != null ? editCustOrderCmnt.CMNTTYPECD : String.Empty;
                     custOrderCmntEditData.CmntText = editCustOrderCmnt.CMNTTEXT != null ? editCustOrderCmnt.CMNTTEXT : String.Empty;
                     custOrderCmntEditData.UpdateUserId = await _userService.GetLoggedOnUserId();
-                    custOrderCmntEditData.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                    custOrderCmntEditData.UpdateDate = await  _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                     retUpdateValue = await _orderRepository.UpdateCustOrderCmnt(custOrderCmntEditData);
                     return (retUpdateValue, false, false, string.Empty);
                 }
@@ -3411,7 +3430,7 @@ namespace Lkq.Core.PGWTruckload
                         loadDetail.LoadMaxPallets = orderDetail.LoadMaxPallets;
                         loadDetail.LoadMaxWgt = orderDetail.LoadMaxWgt;
                         loadDetail.UpdateUserId = await _userService.GetLoggedOnUserId();
-                        loadDetail.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                        loadDetail.UpdateDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                         return (await _orderRepository.UpdateLoad(loadDetail), orderDetail.Message);
                     }
                 }
@@ -3439,8 +3458,8 @@ namespace Lkq.Core.PGWTruckload
 
             if (search == SearchByCustnmOrKeyword.CustNo)
             {
-                var res = _orderRepository.GetnoCombineOrderShiptoNo(Convert.ToInt64(searchValue)).Result;
-                if (res.Count() > 0)
+                var res = await _orderRepository.GetnoCombineOrderShiptoNo(Convert.ToInt64(searchValue));    
+                if (res.Any())
                 {
                     objSummary.ValidationMessage = Constants.MESSAGE_NO_COMBINE_ORDERS;
                     return objSummary;
@@ -3474,8 +3493,8 @@ namespace Lkq.Core.PGWTruckload
             }
             else if (search == SearchByCustnmOrKeyword.Keyword)
             {
-                var res = _orderRepository.GetnoCombineOrderShiptoKeyword(searchValue).Result;
-                if (res.Count() > 0)
+                var res = await _orderRepository.GetnoCombineOrderShiptoKeyword(searchValue);
+                if (res.Any())
                 {
                     objSummary.ValidationMessage = Constants.MESSAGE_NO_COMBINE_ORDERS;
                     return objSummary;
@@ -3620,7 +3639,7 @@ namespace Lkq.Core.PGWTruckload
                 objCustOrderDetail = orderDetail.Where(x => (x.OrderStatusCd == Constants.ORDERSTATUSSCHEDULED || x.OrderStatusCd == Constants.ORDERSTATUSADDON) &&
                 x.ShipToNo != null && x.LocNo == locNo).ToList();
             }
-            var custAbvNames = _orderRepository.GetCustomerAbvName().Result;
+            var custAbvNames = await _orderRepository.GetCustomerAbvName();
             foreach (TlCustOrder orderDetail in objCustOrderDetail)
             {
                 var custShipToDetails = await _orderRepository.GetAltHeaderInfo(orderDetail.ShipToNo);
@@ -3771,7 +3790,7 @@ namespace Lkq.Core.PGWTruckload
                             editOrder.OrderStatusCd = editTransmitOrder.Operation == Constants.OPERATION_TRANSMIT ? Constants.ORDERSTATUSTRANSMITTED : editOrder.OrderStatusCd;
                             editOrder.PadId = editTransmitOrder.Pad == null ? editOrder.PadId : editTransmitOrder.Pad;
                             editOrder.UpdateUserId = await _userService.GetLoggedOnUserId();
-                            editOrder.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                            editOrder.UpdateDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                             editOrderList.Add(editOrder);
                         }
                         else if (editOrder.OrderStatusCd.ToUpper() == Constants.ORDERSTATUSADDON)
@@ -3779,7 +3798,7 @@ namespace Lkq.Core.PGWTruckload
                             editOrder.OrderStatusCd = editTransmitOrder.Operation == Constants.OPERATION_TRANSMIT ? Constants.ORDERSTATUSTRANSMITTED : editOrder.OrderStatusCd;
                             addOnOrders = addOnOrders + editOrder.OrderNo + ",";
                             editOrder.UpdateUserId = await _userService.GetLoggedOnUserId();
-                            editOrder.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                            editOrder.UpdateDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                             editOrderList.Add(editOrder);
                         }
                         else if (editTransmitOrder.ScheduleDt == null || editTransmitOrder.ScheduleTime == null)
@@ -3894,7 +3913,7 @@ namespace Lkq.Core.PGWTruckload
                 {
                     var result = _mapper.Map<TlBreakOrderSequence>(breakOrderSequence);
                     result.UserId = userId;
-                    result.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                    result.InsertDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                     lstBreakOrderDetails.Add(result);
                 }
                 retValue = await _orderRepository.SaveBreakOrderRearrangedSeqDetails(lstBreakOrderDetails);
@@ -3905,7 +3924,7 @@ namespace Lkq.Core.PGWTruckload
                 {
                     var result = _mapper.Map<TlBreakOrderSequence>(breakOrderSequence);
                     result.UpdateUserId = userId;
-                    result.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                    result.UpdateDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
                     result.SequenceId = breakOrderDetails.Where(x => x.OrderNo == breakOrderSequence.OrderNo && x.Category == breakOrderSequence.Category).Select(x => x.SequenceId).FirstOrDefault();
                     lstBreakOrderDetails.Add(result);
                 }
@@ -4953,7 +4972,7 @@ namespace Lkq.Core.PGWTruckload
 
                     if (obNewLoad.Any())
                     {
-                        var loadDtls = _orderRepository.GetLoadDetailsByLoadNo(obNewLoad.FirstOrDefault().LoadNo).Result;
+                        var loadDtls = await _orderRepository.GetLoadDetailsByLoadNo(obNewLoad.FirstOrDefault().LoadNo) ;
                         if (loadDtls != null)
                         {
                             var newLoadDetails = _mapper.Map<List<TlLoad>>(obNewLoad);
@@ -5035,7 +5054,7 @@ namespace Lkq.Core.PGWTruckload
                     if (strOrderno.Count() > 0)
                     {
                         var distincLoad = orderDetail.Where(x => x.LoadNo == loadNo).Distinct().FirstOrDefault();
-                        var getUserName = _orderRepository.GetLoadDetailsByLoadNo(loadNo).Result;
+                        var getUserName = await _orderRepository.GetLoadDetailsByLoadNo(loadNo);
                         var result = (new BuildLoadViewModel
                         {
                             OrderNo = strOrderno?.Remove(strOrderno.Length - 1),
@@ -5075,7 +5094,7 @@ namespace Lkq.Core.PGWTruckload
                                 packEstimation = orderDetails.EstimatedPackers;
                             }
 
-                            var getUserName = _orderRepository.GetLoadDetailsByLoadNo(orderDetails?.LoadNo).Result;
+                            var getUserName = await _orderRepository.GetLoadDetailsByLoadNo(orderDetails?.LoadNo);
                             var result = (new BuildLoadViewModel
                             {
                                 OrderNo = strDt?.Remove(strDt.Length - 1),
@@ -5094,7 +5113,7 @@ namespace Lkq.Core.PGWTruckload
                     foreach (TlCustOrder orderDetails in orderDetail)
                     {
                         strOrderno = orderDetails.OrderNo;
-                        var getUserName = _orderRepository.GetLoadDetailsByLoadNo(orderDetails?.LoadNo).Result;
+                        var getUserName = await _orderRepository.GetLoadDetailsByLoadNo(orderDetails?.LoadNo);
                         var result = (new BuildLoadViewModel
                         {
                             OrderNo = strOrderno,

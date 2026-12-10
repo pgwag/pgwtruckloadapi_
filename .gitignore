@@ -72,3 +72,6 @@ testem.log
 Thumbs.db
 /Lkq.Api.PGWTruckload/Properties/PublishProfiles
 /Lkq.Api.PGWTruckload/log*.txt
+
+# local settings with secrets
+Lkq.Api.PGWTruckload/Properties/launchSettings.json

@@ -15,7 +15,11 @@ namespace Lkq.Data.PGWTruckload
 
         public RedisCacheService()
         {
-            var connectionString = "B2BAZRNCREDIS01.redis.cache.windows.net:6380,password=REDACTED,ssl=True,abortConnect=False,defaultDatabase=3";
+            var connectionString = Environment.GetEnvironmentVariable("REDIS_CONNECTION_STRING");
+            if (string.IsNullOrEmpty(connectionString))
+            {
+                throw new InvalidOperationException("Set the REDIS_CONNECTION_STRING environment variable.");
+            }
             var options = ConfigurationOptions.Parse(connectionString);
 
             var deltaBackOffInMilliseconds = (int)TimeSpan.FromSeconds(5).TotalMilliseconds;

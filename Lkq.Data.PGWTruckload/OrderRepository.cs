@@ -11,13 +11,15 @@ using System.Threading.Tasks;
 
 namespace Lkq.Data.PGWTruckload
 {
-    public class OrderRepository : IOrderRepository
+    public partial class OrderRepository : IOrderRepository
     {
 
         private readonly IUnitOfWork _unitOfWork;
-        public OrderRepository(IUnitOfWork unitOfWork)
+        private readonly IValidParmCache _validParmCache;
+        public OrderRepository(IUnitOfWork unitOfWork, IValidParmCache validParmCache)
         {
             _unitOfWork = unitOfWork; ;
+            _validParmCache = validParmCache;
         }
         //Get order list by Customer No.
         public async Task<IEnumerable<TlCustOrder>> GetOrdersByCustNo(int? custNo, string OrderStatusCd)
@@ -340,7 +342,7 @@ namespace Lkq.Data.PGWTruckload
         }
         public async Task<IEnumerable<ValidParm>> GetValidParmsList()
         {
-            return await _unitOfWork.Repository<ValidParm>().FindAllAsync();
+            return await _validParmCache.GetAllAsync();
         }
         public async Task<IEnumerable<TlCustOrder>> GetAllOrders()
         {

@@ -195,5 +195,12 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         Task<List<TlCustOrder>> GetOptimzeOrder(int locNo, string connString, string orderNo, long shipToNo, string custKeyword);
         Task<(string, string)> CombineOrder(string masterOrder, string userId, string lstOrderNo, string connectionString, int locNo);
 
+        // Batched lookups: one query per table for a whole list of orders, instead of one query per order.
+        Task<HashSet<string>> GetOrderNosWithOrderedParts(IEnumerable<string> orderNos);
+        Task<HashSet<int>> GetExistingLoadNos(IEnumerable<int> loadNos);
+        Task<HashSet<string>> GetOrderNosInLoadOrder(IEnumerable<string> orderNos);
+        Task<Dictionary<long, TlCustomerShipto>> GetShipTosByShipToNos(IEnumerable<long> shipToNos);
+        Task<Dictionary<string, string>> GetCustomerAbvNamesByOrderNos(IEnumerable<string> orderNos);
+
     }
 }

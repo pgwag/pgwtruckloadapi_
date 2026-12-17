@@ -3,6 +3,7 @@ using Lkq.Models.PGWTruckload;
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 namespace Lkq.Data.PGWTruckload
 {
@@ -10,10 +11,12 @@ namespace Lkq.Data.PGWTruckload
 
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IValidParmCache _validParmCache;
         //private readonly ILogger<CustomerRepository> _logger;
-        public CustomerRepository(IUnitOfWork unitOfWork)
+        public CustomerRepository(IUnitOfWork unitOfWork, IValidParmCache validParmCache)
         {
             this._unitOfWork = unitOfWork;
+            this._validParmCache = validParmCache;
         }
         public async Task<IEnumerable<TlCustomerShipto>> GetCustomersShiptoListAsync(long custNo)
         {
@@ -53,7 +56,7 @@ namespace Lkq.Data.PGWTruckload
         }
         public async Task<IEnumerable<ValidParm>> GetParamsByParamName(string paramName)
         {
-            return await _unitOfWork.Repository<ValidParm>().FindAllAsync(x => x.ParmNm.ToUpper() == paramName.ToUpper());
+            return (await _validParmCache.GetAllAsync()).Where(x => paramName != null && string.Equals(x.ParmNm, paramName, StringComparison.OrdinalIgnoreCase)).ToList();
         }
         public async Task<TlCustomerShipto> GetShipToCustomer(long customerId)
         {
@@ -104,11 +107,11 @@ namespace Lkq.Data.PGWTruckload
         }
         public async Task<IEnumerable<ValidParm>> GetAllParamsList()
         {
-            return await _unitOfWork.Repository<ValidParm>().FindAllAsync();
+            return await _validParmCache.GetAllAsync();
         }
         public async Task<IEnumerable<ValidParm>> GetLeadTimeName(string leadTimeId, string ValidLeadTimeValue)
         {
-            return await _unitOfWork.Repository<ValidParm>().FindAllAsync(x => x.ParmCd == leadTimeId && x.ParmNm == ValidLeadTimeValue);
+            return (await _validParmCache.GetAllAsync()).Where(x => x.ParmCd == leadTimeId && x.ParmNm == ValidLeadTimeValue).ToList();
         }
         public async Task<IEnumerable<TlCustomer>> GetAllCustomerList()
         {
@@ -617,7 +620,7 @@ namespace Lkq.Data.PGWTruckload
 
         public async Task<IEnumerable<ValidParm>> GetInvoiceFormatByparmCd(string parmCd, string parm)
         {
-            return await _unitOfWork.Repository<ValidParm>().FindAllAsync(x => x.ParmCd == parmCd && x.ParmNm == parm);
+            return (await _validParmCache.GetAllAsync()).Where(x => x.ParmCd == parmCd && x.ParmNm == parm).ToList();
         }
 
         public async Task<IEnumerable<TlVendorPart>> GetVendorParts(string VendorCd)

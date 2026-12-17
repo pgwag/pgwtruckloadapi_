@@ -60,10 +60,10 @@ namespace Lkq.Data.PGWTruckload.Interfaces
 
         Task DeleteRangeAsync(IEnumerable<TEntity> entity);
 
-        void BeginTransaction();
+        Task BeginTransaction();
 
-        void RollBack();
+        Task RollBack();
 
-        void Commit();
+        Task Commit();
     }
 }

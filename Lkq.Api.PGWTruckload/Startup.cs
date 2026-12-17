@@ -79,7 +79,10 @@ namespace Lkq.Api.PGWTruckload
 
             // TODO: add your own custom database and repositories
             services.AddDbContext<PgwDbContext>(options => options.UseOracle(settings.APPTLConnStr).UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
-            .EnableSensitiveDataLogging());
+            // Sensitive data logging writes query parameter values (customer and order data) to the logs: Development only.
+            .EnableSensitiveDataLogging(CurrentEnvironment.IsDevelopment()));
+            services.AddMemoryCache();
+            services.AddScoped<IValidParmCache, ValidParmCache>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<ICustomerRepository, CustomerRepository>();
             services.AddScoped<IOrderRepository, OrderRepository>();

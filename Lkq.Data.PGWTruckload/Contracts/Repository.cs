@@ -70,17 +70,17 @@ namespace Lkq.Data.PGWTruckload.Contracts
             //return await this._DbContext.Set<TEntity>().ToListAsync();
         }
 
-        public async void BeginTransaction()
+        public async Task BeginTransaction()
         {
             await _DbContext.Database.BeginTransactionAsync();
         }
 
-        public async void RollBack()
+        public async Task RollBack()
         {
             await _DbContext.Database.RollbackTransactionAsync();
         }
 
-        public async void Commit()
+        public async Task Commit()
         {
             await _DbContext.Database.CommitTransactionAsync();
         }

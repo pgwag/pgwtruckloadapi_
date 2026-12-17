@@ -25,7 +25,7 @@ using System.Threading.Tasks;
 
 namespace Lkq.Core.PGWTruckload
 {
-    public class OrderEngine : IOrderEngine
+    public partial class OrderEngine : IOrderEngine
     {
         private readonly IOrderRepository _orderRepository;
         private readonly ICustomerRepository _customerRepository;
@@ -3620,30 +3620,19 @@ namespace Lkq.Core.PGWTruckload
                 objCustOrderDetail = orderDetail.Where(x => (x.OrderStatusCd == Constants.ORDERSTATUSSCHEDULED || x.OrderStatusCd == Constants.ORDERSTATUSADDON) &&
                 x.ShipToNo != null && x.LocNo == locNo).ToList();
             }
-            var custAbvNames = _orderRepository.GetCustomerAbvName().Result;
+            // One query per table for all listed orders, instead of 4 queries per order.
+            // The whole customer-name view is no longer loaded; only the names for these orders.
+            var lookups = await LoadOrderListLookupsAsync(objCustOrderDetail, includeShipTos: false, includeCustAbvNames: true);
             foreach (TlCustOrder orderDetail in objCustOrderDetail)
             {
-                var custShipToDetails = await _orderRepository.GetAltHeaderInfo(orderDetail.ShipToNo);
-                var loadDetails = await _orderRepository.GetAIMBOCSFromTlLoad(orderDetail.LoadNo);
-                var loadOrderDetails = await _orderRepository.GetAIMBOCSDetails(orderDetail.OrderNo);
-                var ordersWithLoadDetails = from a in objCustOrderDetail
-                                            join b in loadOrderDetails on a.OrderNo equals b.OrderNo
-                                            select a;
-
-                var lstParts = await _orderRepository.GetCustOrderPartInfo(orderDetail.OrderNo);
-
-                //If order has no part or order qty 0 then throw erorr message
-                bool validPartAvailable = lstParts.Any(x => x.OrderQty > 0);               
-
-                if (loadDetails != null && loadDetails.Count() > 0 && ordersWithLoadDetails != null && ordersWithLoadDetails.Count() > 0 && validPartAvailable)
+                //If order has no part or order qty 0, no load, or no load-order row, then don't show this order
+                if (lookups.IsLoadable(orderDetail))
                 {
                     var TransmitOrderDetails = (new TransmitLoadNo
                     {
                         LoadNo = (int)orderDetail.LoadNo.GetValueOrDefault(),
                         OrderNo = orderDetail.OrderNo,
-                        ///CustNm = custShipToDetails.FirstOrDefault().CustNm,
-                        //CityNm = custShipToDetails.FirstOrDefault().CityNm,
-                        CustNm = (custAbvNames.Any() ? custAbvNames.Where(y => y.OrderNo == orderDetail.OrderNo).FirstOrDefault()?.CustAbvName : ""),
+                        CustNm = lookups.CustAbvName(orderDetail),
                         CityNm = orderDetail.ShipToCityNm,
                         ScheduleTime = orderDetail.ScheduleTime == null ? null : DateTime.Parse(orderDetail.ScheduleTime?.ToString("yyyy-MM-dd hh:mm tt")),
                         ScheduleTimeSpan = orderDetail.ScheduleTime == null ? null : orderDetail.ScheduleTime?.ToString("yyyy-MM-dd hh:mm tt"),
@@ -4016,71 +4005,54 @@ namespace Lkq.Core.PGWTruckload
             if (orderDetail.Count() > 0)
             {
 
+                // One query per table for all listed orders, instead of 4 queries per order.
+                var lookups = await LoadOrderListLookupsAsync(filterdTruckload.Concat(filterdLTL).ToList(), includeShipTos: true, includeCustAbvNames: false);
+
                 foreach (TlCustOrder orderDetails in filterdTruckload)
                 {
-                    var lstParts = await _orderRepository.GetCustOrderPartInfo(orderDetails.OrderNo);
-                    //If order has no part or order qty 0 then don't show this order
-                    bool validPartAvailable = lstParts.Any(x => x.OrderQty > 0);
-                    if (validPartAvailable)
+                    //If order has no part or order qty 0, no load, or no load-order row, then don't show this order
+                    if (lookups.IsLoadable(orderDetails))
                     {
-                        var loadDetails = await _orderRepository.GetAIMBOCSFromTlLoad(orderDetails.LoadNo);
-                        var loadOrderDetails = await _orderRepository.GetAIMBOCSDetails(orderDetails.OrderNo);
-                        var ordersWithTruckLoadRoute = from a in filterdTruckload
-                                                       join b in loadOrderDetails on a.OrderNo equals b.OrderNo
-                                                       where a.RoutingDesc == Constants.ROUTINGDESC_TRUCKLOAD
-                                                       select a;
-                        if (loadDetails != null && loadDetails.Count() > 0 && ordersWithTruckLoadRoute != null && ordersWithTruckLoadRoute.Count() > 0)
+                        var custShipTo = lookups.ShipTo(orderDetails);
+
+                        var result = (new BuildLoadSorting
                         {
-                            var custShipToDetails = await _orderRepository.GetAltHeaderInfo(orderDetails.ShipToNo);
+                            OrderNo = orderDetails.OrderNo,
+                            Mode = "TL",
+                            ShiptoAddress = custShipTo?.CityNm + "," + custShipTo?.StateCd,
+                            PackersEstimated = orderDetails.EstimatedPackers,
+                            OrderPalletQty = orderDetails.OrderPalletQty,
+                            OrderWeight = orderDetails.OrderWgt,
+                            ShedulePackDt = orderDetails.ScheduleDt,
+                            Sequence = 1,
+                            AimbocsProcessing = orderDetails.AimbocsProcessing,
+                            CustKeyword = custShipTo?.OldShipToNo
 
-                            var result = (new BuildLoadSorting
-                            {
-                                OrderNo = orderDetails.OrderNo,
-                                Mode = "TL",
-                                ShiptoAddress = custShipToDetails.FirstOrDefault().CityNm + "," + custShipToDetails.FirstOrDefault().StateCd,
-                                PackersEstimated = orderDetails.EstimatedPackers,
-                                OrderPalletQty = orderDetails.OrderPalletQty,
-                                OrderWeight = orderDetails.OrderWgt,
-                                ShedulePackDt = orderDetails.ScheduleDt,
-                                Sequence = 1,
-                                AimbocsProcessing = orderDetails.AimbocsProcessing,
-                                CustKeyword = custShipToDetails.FirstOrDefault().OldShipToNo
-
-                            });
-                            oLoad.Add(result);
-                        }
+                        });
+                        oLoad.Add(result);
                     }
                 }
                 foreach (TlCustOrder orderDetails in filterdLTL)
                 {
-                    var lstParts = await _orderRepository.GetCustOrderPartInfo(orderDetails.OrderNo);
-                    //If order has no part or order qty 0 then don't show this order
-                    bool validPartAvailable = lstParts.Any(x => x.OrderQty > 0);
-                    if (validPartAvailable)
+                    //If order has no part or order qty 0, no load, or no load-order row, then don't show this order
+                    if (lookups.IsLoadable(orderDetails))
                     {
-                        var loadDetails = await _orderRepository.GetAIMBOCSFromTlLoad(orderDetails.LoadNo);
-                        var loadOrderDetails = await _orderRepository.GetAIMBOCSDetails(orderDetails.OrderNo);
-                        var ordersWithTruckLoadRoute = from a in filterdLTL
-                                                       join b in loadOrderDetails on a.OrderNo equals b.OrderNo
-                                                       where a.RoutingDesc == Constants.ROUTINGDESC_LTL
-                                                       select a;
-                        if (loadDetails != null && loadDetails.Count() > 0 && ordersWithTruckLoadRoute != null && ordersWithTruckLoadRoute.Count() > 0)
                         {
-                            var custShipToDetails = await _orderRepository.GetAltHeaderInfo(orderDetails.ShipToNo);
-                            if (custShipToDetails.Count() > 0)
+                            var custShipTo = lookups.ShipTo(orderDetails);
+                            if (custShipTo != null)
                             {
                                 var result = (new BuildLoadSorting
                                 {
                                     OrderNo = orderDetails.OrderNo,
                                     Mode = "LTL",
-                                    ShiptoAddress = custShipToDetails?.FirstOrDefault().CityNm + "," + custShipToDetails?.FirstOrDefault().StateCd,
+                                    ShiptoAddress = custShipTo.CityNm + "," + custShipTo.StateCd,
                                     PackersEstimated = orderDetails.EstimatedPackers,
                                     OrderPalletQty = orderDetails.OrderPalletQty,
                                     OrderWeight = orderDetails.OrderWgt,
                                     ShedulePackDt = orderDetails.ScheduleDt,
                                     Sequence = 1,
                                     AimbocsProcessing = orderDetails.AimbocsProcessing,
-                                    CustKeyword = custShipToDetails.FirstOrDefault().OldShipToNo
+                                    CustKeyword = custShipTo.OldShipToNo
 
                                 });
                                 oLoad.Add(result);
@@ -5864,28 +5836,25 @@ namespace Lkq.Core.PGWTruckload
             var orderDetail = await _orderRepository.GetOpenOrderByOrderNo(orders.Select(x => x.OrderNo).ToList());
             if (orderDetail.Any())
             {
+                // One query per table for all listed orders, instead of 5 queries per order
+                // (one of which used to load the whole customer-name view for every order).
+                var lookups = await LoadOrderListLookupsAsync(orderDetail.ToList(), includeShipTos: true, includeCustAbvNames: true);
                 foreach (var orderDetails in orderDetail)
                 {
-                    var lstParts = await _orderRepository.GetCustOrderPartInfo(orderDetails.OrderNo);
-                    //If order has no part or order qty 0 then don't show this order
-                    bool validPartAvailable = lstParts.Any(x => x.OrderQty > 0);
-                    if (validPartAvailable)
+                    //If order has no part or order qty 0, no load, or no load-order row, then don't show this order
+                    if (lookups.HasOrderedParts(orderDetails))
                     {
-                        var loadDetails = await _orderRepository.GetAIMBOCSFromTlLoad(orderDetails.LoadNo);
-                        var loadOrderDetails = await _orderRepository.GetAIMBOCSDetails(orderDetails.OrderNo);
-
-                        if (loadDetails.Any() && loadOrderDetails.Any())
+                        if (lookups.IsLoadable(orderDetails))
                         {
-                            var custShipToDetails = await _orderRepository.GetAltHeaderInfo(orderDetails.ShipToNo);
-                            var abvNames = await _orderRepository.GetCustomerAbvName();
-                            var CustNm = abvNames.Where(x => x.OrderNo == orderDetails.OrderNo).FirstOrDefault().CustAbvName;
+                            var custShipTo = lookups.ShipTo(orderDetails);
+                            var CustNm = lookups.CustAbvName(orderDetails);
 
                             var result = (new BuildLoadSorting
                             {
                                 OrderNo = orderDetails.OrderNo,
                                 LoadNo = loadNo,
                                 Mode = orderDetails.RoutingDesc == Constants.ROUTINGDESC_TRUCKLOAD ? "TL" : "LTL",
-                                ShiptoAddress = custShipToDetails.FirstOrDefault().CityNm + "," + custShipToDetails.FirstOrDefault().StateCd,
+                                ShiptoAddress = custShipTo?.CityNm + "," + custShipTo?.StateCd,
                                 PackersEstimated = orderDetails.EstimatedPackers,
                                 OrderPalletQty = orderDetails.OrderPalletQty,
                                 OrderWeight = orderDetails.OrderWgt,
@@ -6749,27 +6718,20 @@ namespace Lkq.Core.PGWTruckload
                 objCustOrderDetail = orderDetail.Where(x => (x.OrderStatusCd == Constants.ORDERSTATUSSCHEDULED || x.OrderStatusCd == Constants.ORDERSTATUSADDON) &&
                 x.ShipToNo != null).ToList();
             }
+            // One query per table for all listed orders, instead of 4 queries per order.
+            var lookups = await LoadOrderListLookupsAsync(objCustOrderDetail, includeShipTos: true, includeCustAbvNames: false);
             foreach (TlCustOrder orderDetail in objCustOrderDetail)
             {
-                var custShipToDetails = await _orderRepository.GetAltHeaderInfo(orderDetail.ShipToNo);
-                var loadDetails = await _orderRepository.GetAIMBOCSFromTlLoad(orderDetail.LoadNo);
-                var loadOrderDetails = await _orderRepository.GetAIMBOCSDetails(orderDetail.OrderNo);
-                var ordersWithLoadDetails = from a in objCustOrderDetail
-                                            join b in loadOrderDetails on a.OrderNo equals b.OrderNo
-                                            select a;
-
-                var lstParts = await _orderRepository.GetCustOrderPartInfo(orderDetail.OrderNo);
-                //If order has no part or order qty 0 then don't show this order
-                bool validPartAvailable = lstParts.Any(x => x.OrderQty > 0);
-
-                if (loadDetails != null && loadDetails.Count() > 0 && ordersWithLoadDetails != null && ordersWithLoadDetails.Count() > 0 && validPartAvailable)
+                //If order has no part or order qty 0, no load, or no load-order row, then don't show this order
+                if (lookups.IsLoadable(orderDetail))
                 {
+                    var custShipTo = lookups.ShipTo(orderDetail);
                     var TransmitOrderDetails = (new TransmitLoadNo
                     {
                         LoadNo = (int)orderDetail.LoadNo.GetValueOrDefault(),
                         OrderNo = orderDetail.OrderNo,
-                        CustNm = custShipToDetails.FirstOrDefault().CustNm,
-                        CityNm = custShipToDetails.FirstOrDefault().CityNm,
+                        CustNm = custShipTo?.CustNm,
+                        CityNm = custShipTo?.CityNm,
                         ScheduleTime = orderDetail.ScheduleTime == null ? null : DateTime.Parse(orderDetail.ScheduleTime?.ToString("yyyy-MM-dd hh:mm tt")),
                         ScheduleTimeSpan = orderDetail.ScheduleTime == null ? null : orderDetail.ScheduleTime?.ToString("yyyy-MM-dd hh:mm tt"),
                         ScheduleDt = orderDetail.ScheduleDt == null ? null : DateTime.Parse(orderDetail.ScheduleDt?.ToUniversalTime().ToString("dd-MMM-yy 00:00:00")),

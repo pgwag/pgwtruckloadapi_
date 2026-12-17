@@ -94,7 +94,7 @@ namespace Lkq.Api.PGWTruckload
             services.AddScoped<IExportRepository, ExportRepository>();
             services.AddScoped<IPgwTruckloadApiResponse, PgwTruckloadApiResponse>();
             services.AddScoped<ICSREngine, CSREngine>();
-            services.AddScoped<ICacheService, RedisCacheService>();
+            services.AddSingleton<ICacheService, NoCacheService>();
             services.AddScoped<IValidate, Validate>();
             services.AddScoped<IMailService, MailService>();
             services.AddScoped<IPartsInventoryEngine, PartsInventoryEngine>();

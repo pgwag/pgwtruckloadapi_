@@ -79,7 +79,7 @@ namespace Lkq.Api.PGWTruckload.Model
             return new PgwTruckloadApiResponse
             {
                 StatusCode = Constants.STATUS_CODE_BADREQUEST,
-                Message = Constants.MESSAGE_BADREQUEST,
+                Message = (result !=null && result !="") ? result:Constants.MESSAGE_BADREQUEST,
                 Result = result
             };
         }

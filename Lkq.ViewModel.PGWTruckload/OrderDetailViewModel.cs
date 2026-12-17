@@ -134,6 +134,9 @@ namespace Lkq.ViewModel.PGWTruckload
         public string CreditDebitInd { get { return _creditDebitInd?.ToUpper(); } set { _creditDebitInd = value?.ToUpper(); } }
         private string _creditDebitInd;
 
+        public string InvoiceSpclCmnts { get { return _invoiceSpclCmnts?.ToUpper(); } set { _invoiceSpclCmnts = value?.ToUpper(); } }
+        private string _invoiceSpclCmnts;
+
 
         private string _shipTOCustNm;
         private string _AllowBackOrders;

@@ -18,7 +18,8 @@
         BreakOrder,
         CSR,
         CombineOrders,
-        RestoreOrders
+        RestoreOrders,
+        ValidParmas
     }
 
     public enum ResourceType

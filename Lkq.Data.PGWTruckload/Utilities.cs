@@ -166,7 +166,10 @@ namespace Lkq.Data.PGWTruckload
         }
         public async static Task<bool> EmailWithSendGrid(string toAddress, string fromAddress, string sub, string body, string attachments, string ccAddress)
         {
-            var apiKey = Environment.GetEnvironmentVariable("SendGridApiKey", EnvironmentVariableTarget.Machine);
+            string apiKey = Environment.GetEnvironmentVariable("SendGridApiKey", EnvironmentVariableTarget.Process) + string.Empty;
+
+            if (apiKey == string.Empty)
+                apiKey = Environment.GetEnvironmentVariable("SendGridApiKey", EnvironmentVariableTarget.Machine) + string.Empty;
             //var apiKey = "REDACTED";
             var client = new SendGridClient(apiKey);
             var from = new EmailAddress(fromAddress);

@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Hosting;
+﻿using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -26,7 +26,7 @@ namespace Lkq.Api.PGWTruckload
 
         public static void Main(string[] args)
         {
-
+            
             CreateHostBuilder(args).Build().Run();
         }
        
@@ -35,7 +35,9 @@ namespace Lkq.Api.PGWTruckload
             Host.CreateDefaultBuilder(args)
              .UseSerilog((context, services, configuration) =>
              {
-                 configuration.ReadFrom.Configuration(context.Configuration);
+                 configuration.ReadFrom.Configuration(context.Configuration)
+                            .Enrich.FromLogContext()
+                            .WriteTo.Console();
 
              })
              .ConfigureAppConfiguration((hostContext, config) =>

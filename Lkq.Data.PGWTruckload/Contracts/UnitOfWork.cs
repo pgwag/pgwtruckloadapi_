@@ -1,6 +1,7 @@
 ﻿using Lkq.Data.PGWTruckload.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using Oracle.ManagedDataAccess.Client;
 using System;
 using System.Collections;
@@ -13,11 +14,13 @@ namespace Lkq.Data.PGWTruckload.Contracts
         private readonly PgwDbContext _DbContext;
         private Hashtable repositories;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly ILogger _logger;
 
-        public UnitOfWork(PgwDbContext context, IHttpContextAccessor httpContextAccessor)
+        public UnitOfWork(PgwDbContext context, IHttpContextAccessor httpContextAccessor, ILogger<UnitOfWork> logger)
         {
             this._DbContext = context;
             this._httpContextAccessor = httpContextAccessor;
+            this._logger = logger;
         }
         public int Complete()
         {
@@ -68,6 +71,7 @@ namespace Lkq.Data.PGWTruckload.Contracts
         }
         public async Task<bool> ExecuteStoredProcedure(string sqlQuery, OracleParameter[] input)
         {
+            _logger.LogInformation(sqlQuery);
             var res = await _DbContext.Database.ExecuteSqlRawAsync(sqlQuery, input);
             return true;
         }

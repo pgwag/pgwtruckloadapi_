@@ -1,9 +1,14 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Lkq.Models.PGWTruckload
 {
     public class TlPermission
     {
+        public TlPermission()
+        {
+            TlResources = new HashSet<TlResources>();
+        }
         /// <summary>
         /// 
         /// </summary>
@@ -55,5 +60,6 @@ namespace Lkq.Models.PGWTruckload
         public DateTime? UpdateDate { get; set; }
 
         //public virtual TlRoles UserRoles { get; set; }
+        public virtual ICollection<TlResources> TlResources { get; set; }
     }
 }

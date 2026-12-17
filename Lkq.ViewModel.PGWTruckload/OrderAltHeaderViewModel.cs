@@ -99,7 +99,7 @@ namespace Lkq.ViewModel.PGWTruckload
         private string _invoiceInd;
         public string InvoiceHoldInd { get { return _invoiceHoldInd?.ToUpper(); } set { _invoiceHoldInd = value?.ToUpper(); } }
         private string _invoiceHoldInd;
-        public bool? HoldCd { get; set; }
+        public int? HoldCd { get; set; }
         public DateTime? InvoicePdfCreateDt { get; set; }
         public string InvoicePdfFileNm { get { return _invoicePdfFileNm?.ToUpper(); } set { _invoicePdfFileNm = value?.ToUpper(); } }
         private string _invoicePdfFileNm;
@@ -118,6 +118,11 @@ namespace Lkq.ViewModel.PGWTruckload
         public string? CreditDebitInd { get; set; }
         public string CreditMemoReasonCd { get { return _creditMemoReasonCd?.ToUpper(); } set { _creditMemoReasonCd = value?.ToUpper(); } }
         private string _creditMemoReasonCd;
+
+        public string? EosSourceFileName { get; set; }
+        public string InvoiceSpclCmnts { get { return _invoiceSpclCmnts?.ToUpper(); } set { _invoiceSpclCmnts = value?.ToUpper(); } }
+        private string _invoiceSpclCmnts;
+
 
     }
 }

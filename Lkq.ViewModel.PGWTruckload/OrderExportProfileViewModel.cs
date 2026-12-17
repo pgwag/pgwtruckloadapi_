@@ -63,6 +63,8 @@
         public string ShippingContainerMarking4 { get { return _ShippingContainerMarking4?.ToUpper(); } set { _ShippingContainerMarking4 = value?.ToUpper(); } }
         public string ShippingContainerMarking5 { get { return _ShippingContainerMarking5?.ToUpper(); } set { _ShippingContainerMarking5 = value?.ToUpper(); } }
 
+        public string InvoiceSpclCmnts { get { return _invoiceSpclCmnts?.ToUpper(); } set { _invoiceSpclCmnts = value?.ToUpper(); } }
+
         private string _ExportShipToCityNm;
         private string _ExportShipToStateCd;
         private string _ExportShipToCountryCd;
@@ -116,6 +118,7 @@
         private string _ShippingContainerMarking3;
         private string _ShippingContainerMarking4;
         private string _ShippingContainerMarking5;
+        private string _invoiceSpclCmnts;
 
 
 

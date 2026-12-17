@@ -3,6 +3,7 @@ using Lkq.Core.PGWTruckload.Common;
 using Lkq.Core.PGWTruckload.Enum;
 using Lkq.Core.PGWTruckload.Interfaces;
 using Lkq.Core.PGWTruckload.Services;
+using Lkq.Core.PGWTruckload.Utilities;
 using Lkq.Data.PGWTruckload.Interfaces;
 using Lkq.Models.PGWTruckload;
 using Lkq.Utilities.PGWTruckload;
@@ -10,20 +11,17 @@ using Lkq.Utilities.PGWTruckload.Interface;
 using Lkq.Utilities.PGWTruckload.Paging;
 using Lkq.ViewModel.PGWTruckload;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Microsoft.Extensions.Configuration;
 using Oracle.ManagedDataAccess.Client;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
-using Lkq.Data.PGWTruckload;
-using DocumentFormat.OpenXml.Office2016.Drawing;
 
 namespace Lkq.Core.PGWTruckload
 {
@@ -40,6 +38,7 @@ namespace Lkq.Core.PGWTruckload
         private readonly IOptions<MailSettings> _mailSettings;
         private readonly IUserEngine _userEngine;
         private readonly IConvertDate _convertDate;
+        private readonly AppSettings _appsettings;
         public IConfiguration _configuration { get; }
         /// <summary>
         /// CTOR
@@ -47,7 +46,7 @@ namespace Lkq.Core.PGWTruckload
         /// <param name="mapper"></param>
         /// <param name="customerRepository"></param>
         /// <param name="logger"></param>       
-        public OrderEngine(IMapper mapper, IOrderRepository orderRepository, ICacheService cacheService, IUserService userService, ILogger<OrderEngine> logger, ICustomerRepository customerRepository, IHttpContextAccessor httpContextAccessor, IOptions<MailSettings> mailSettings, IValidate validate, IUserEngine userEngine, IConvertDate convertDate, IConfiguration config)
+        public OrderEngine(IMapper mapper, IOrderRepository orderRepository, ICacheService cacheService, IUserService userService, ILogger<OrderEngine> logger, ICustomerRepository customerRepository, IHttpContextAccessor httpContextAccessor, IOptions<MailSettings> mailSettings, IValidate validate, IUserEngine userEngine, IConvertDate convertDate, IConfiguration config, AppSettings appSettings)
         {
             this._orderRepository = orderRepository;
             this._customerRepository = customerRepository;
@@ -61,6 +60,7 @@ namespace Lkq.Core.PGWTruckload
             _userEngine = userEngine;
             _convertDate = convertDate;
             _configuration = config;
+            _appsettings = appSettings;
 
         }
         public async Task<OrderSummary> GetOrdersListAsync(int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
@@ -114,6 +114,7 @@ namespace Lkq.Core.PGWTruckload
                 foreach (TlCustOrder orderDetail in orderDetails)
                 {
                     objCustomerOrderViewModel = _mapper.Map<OrderViewModel>(orderDetail);
+                    // objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrderDetails.Add(objCustomerOrderViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null)
@@ -140,11 +141,7 @@ namespace Lkq.Core.PGWTruckload
                     TotalCount = pagedData.TotalCount,
                     TotalPages = pagedData.TotalPages
                 };
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                    return x;
-                }).ToList();
+
                 objCustomerOrder.orderList = pagedData;
                 objCustomerOrder.pagingMetaData = pagingMetadata;
                 //if (objCustomerOrder.orderList.Count > 0)
@@ -364,6 +361,7 @@ namespace Lkq.Core.PGWTruckload
                 foreach (TlCustOrder orderDetail in orderDetails)
                 {
                     objCustomerOrderViewModel = _mapper.Map<OrderViewModel>(orderDetail);
+                    //objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrderDetails.Add(objCustomerOrderViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null)
@@ -390,11 +388,7 @@ namespace Lkq.Core.PGWTruckload
                     TotalCount = pagedData.TotalCount,
                     TotalPages = pagedData.TotalPages
                 };
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                    return x;
-                }).ToList();
+
                 objCustomerOrder.orderList = pagedData;
                 objCustomerOrder.pagingMetaData = pagingMetadata;
                 //if (objCustomerOrder.orderList.Count > 0)
@@ -421,6 +415,7 @@ namespace Lkq.Core.PGWTruckload
                 foreach (TlCustOrder orderDetail in orderDetails)
                 {
                     objCustomerOrderViewModel = _mapper.Map<OrderViewModel>(orderDetail);
+                    // objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrderDetails.Add(objCustomerOrderViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null)
@@ -447,11 +442,7 @@ namespace Lkq.Core.PGWTruckload
                     TotalCount = pagedData.TotalCount,
                     TotalPages = pagedData.TotalPages
                 };
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                    return x;
-                }).ToList();
+
                 objCustomerOrder.orderList = pagedData;
                 objCustomerOrder.pagingMetaData = pagingMetadata;
                 //if (objCustomerOrder.orderList.Count > 0)
@@ -479,6 +470,7 @@ namespace Lkq.Core.PGWTruckload
                 foreach (TlCustOrder orderDetail in orderDetails.OrderByDescending(x => x.OrderNo))
                 {
                     objCustomerOrderViewModel = _mapper.Map<OrderViewModel>(orderDetail);
+                    // objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrderDetails.Add(objCustomerOrderViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null)
@@ -505,11 +497,7 @@ namespace Lkq.Core.PGWTruckload
                     TotalCount = pagedData.TotalCount,
                     TotalPages = pagedData.TotalPages
                 };
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                    return x;
-                }).ToList();
+
                 objCustomerOrder.orderList = pagedData;
                 objCustomerOrder.pagingMetaData = pagingMetadata;
                 //if (objCustomerOrder.orderList.Count > 0)
@@ -567,6 +555,7 @@ namespace Lkq.Core.PGWTruckload
                     var partQty = partResult.Where(x => x.ORDERNO == orderDetail.OrderNo).Select(y => y).FirstOrDefault();
                     objCustOrderPartViewModel.ORDERQTY = partQty.ORDERQTY;
                     objCustOrderPartViewModel.ORIGORDERQTY = partQty.ORIGORDERQTY;
+                    //              objCustOrderPartViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrders.Add(objCustOrderPartViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null || filters.orderQty != null || filters.origOrderQty != null)
@@ -595,11 +584,7 @@ namespace Lkq.Core.PGWTruckload
                     TotalCount = pagedData.TotalCount,
                     TotalPages = pagedData.TotalPages
                 };
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                    return x;
-                }).ToList();
+
                 objCustomerOrder.orderList = pagedData;
                 objCustomerOrder.pagingMetaData = pagingMetadata;
                 //if (objCustomerOrder.orderList.Count > 0)
@@ -624,23 +609,26 @@ namespace Lkq.Core.PGWTruckload
                     if (custExportDetails.Count() == 0)
                     {
                         var custDetails = await _orderRepository.GetCustomerExport((long)ClosedorderDetail.ShipToNo);
-                        objOrderExportProfile = _mapper.Map<OrderExportProfileViewModel>(custDetails);
-                        objOrderExportProfile.ExportShipToCityNm = custShipToDetail.Addr3Text2 == null ? string.Empty : custShipToDetail.Addr3Text2;
-                        objOrderExportProfile.ExportShipToCountryCd = custShipToDetail.Addr3Text1 == null ? string.Empty : custShipToDetail.Addr3Text1;
-                        objOrderExportProfile.ExportShipToCountryNm = _customerRepository.GetCountryByCd(ClosedorderDetail.ShipToCountryCd).Result.FirstOrDefault()?.CountryNm.ToString();
-                        objOrderExportProfile.ExportShipToStateCd = ClosedorderDetail.ShipToStateCd == null ? string.Empty : ClosedorderDetail.ShipToStateCd;
-                        objOrderExportProfile.StateName = ClosedorderDetail.ShipToStateCd == "XX" ? "XX" : _customerRepository.GetStateByCode(ClosedorderDetail.ShipToStateCd).Result.FirstOrDefault()?.StateNm;
-                        objOrderExportProfile.ContainerType = custDetails.ContainerType == null ? string.Empty : custDetails.ContainerType;
-                        objOrderExportProfile.FreightPayment = custDetails.FreightPayment == null ? string.Empty : custDetails.FreightPayment;
-                        objOrderExportProfile.IntIncoterm = custDetails.IntIncoterm == null ? string.Empty : custDetails.IntIncoterm;
-                        objOrderExportProfile.IntIncotermDescription = custDetails.IntIncotermDesc == null ? string.Empty : custDetails.IntIncotermDesc;
-                        objOrderExportProfile.FinalIncoterm = custDetails.FinalIncoterm == null ? string.Empty : custDetails.FinalIncoterm;
-                        objOrderExportProfile.FinalIncotermDescription = custDetails.FinalIncotermDesc == null ? string.Empty : custDetails.FinalIncotermDesc;
-                        objOrderExportProfile.ShippingContainerMarking1 = custDetails.ShippingContainer1 == null ? string.Empty : custDetails.ShippingContainer1;
-                        objOrderExportProfile.ShippingContainerMarking2 = custDetails.ShippingContainer2 == null ? string.Empty : custDetails.ShippingContainer2;
-                        objOrderExportProfile.ShippingContainerMarking3 = custDetails.ShippingContainer3 == null ? string.Empty : custDetails.ShippingContainer3;
-                        objOrderExportProfile.ShippingContainerMarking4 = custDetails.ShippingContainer4 == null ? string.Empty : custDetails.ShippingContainer4;
-                        objOrderExportProfile.ShippingContainerMarking5 = custDetails.ShippingContainer5 == null ? string.Empty : custDetails.ShippingContainer5;
+                        if (custDetails != null)
+                        {
+                            objOrderExportProfile = _mapper.Map<OrderExportProfileViewModel>(custDetails);
+                            objOrderExportProfile.ExportShipToCityNm = custShipToDetail.Addr3Text2 == null ? string.Empty : custShipToDetail.Addr3Text2;
+                            objOrderExportProfile.ExportShipToCountryCd = custShipToDetail.Addr3Text1 == null ? string.Empty : custShipToDetail.Addr3Text1;
+                            objOrderExportProfile.ExportShipToCountryNm = _customerRepository.GetCountryByCd(ClosedorderDetail.ShipToCountryCd).Result.FirstOrDefault()?.CountryNm.ToString();
+                            objOrderExportProfile.ExportShipToStateCd = ClosedorderDetail.ShipToStateCd == null ? string.Empty : ClosedorderDetail.ShipToStateCd;
+                            objOrderExportProfile.StateName = ClosedorderDetail.ShipToStateCd == "XX" ? "XX" : _customerRepository.GetStateByCode(ClosedorderDetail.ShipToStateCd).Result.FirstOrDefault()?.StateNm;
+                            objOrderExportProfile.ContainerType = custDetails.ContainerType == null ? string.Empty : custDetails.ContainerType;
+                            objOrderExportProfile.FreightPayment = custDetails.FreightPayment == null ? string.Empty : custDetails.FreightPayment;
+                            objOrderExportProfile.IntIncoterm = custDetails.IntIncoterm == null ? string.Empty : custDetails.IntIncoterm;
+                            objOrderExportProfile.IntIncotermDescription = custDetails.IntIncotermDesc == null ? string.Empty : custDetails.IntIncotermDesc;
+                            objOrderExportProfile.FinalIncoterm = custDetails.FinalIncoterm == null ? string.Empty : custDetails.FinalIncoterm;
+                            objOrderExportProfile.FinalIncotermDescription = custDetails.FinalIncotermDesc == null ? string.Empty : custDetails.FinalIncotermDesc;
+                            objOrderExportProfile.ShippingContainerMarking1 = custDetails.ShippingContainer1 == null ? string.Empty : custDetails.ShippingContainer1;
+                            objOrderExportProfile.ShippingContainerMarking2 = custDetails.ShippingContainer2 == null ? string.Empty : custDetails.ShippingContainer2;
+                            objOrderExportProfile.ShippingContainerMarking3 = custDetails.ShippingContainer3 == null ? string.Empty : custDetails.ShippingContainer3;
+                            objOrderExportProfile.ShippingContainerMarking4 = custDetails.ShippingContainer4 == null ? string.Empty : custDetails.ShippingContainer4;
+                            objOrderExportProfile.ShippingContainerMarking5 = custDetails.ShippingContainer5 == null ? string.Empty : custDetails.ShippingContainer5;
+                        }
                     }
                     else
                     {
@@ -674,23 +662,26 @@ namespace Lkq.Core.PGWTruckload
                 if (custExportDetails.Count() == 0)
                 {
                     var custDetails = await _orderRepository.GetCustomerExport((long)orderDetail.ShipToNo);
-                    objOrderExportProfile = _mapper.Map<OrderExportProfileViewModel>(custDetails);
-                    objOrderExportProfile.ExportShipToCityNm = custShipToDetail.Addr3Text2 == null ? string.Empty : custShipToDetail.Addr3Text2;
-                    objOrderExportProfile.ExportShipToCountryCd = custShipToDetail.Addr3Text1 == null ? string.Empty : custShipToDetail.Addr3Text1;
-                    objOrderExportProfile.ExportShipToCountryNm = _customerRepository.GetCountryByCd(orderDetail.ShipToCountryCd).Result.FirstOrDefault()?.CountryNm.ToString();
-                    objOrderExportProfile.ExportShipToStateCd = orderDetail.ShipToStateCd == null ? string.Empty : orderDetail.ShipToStateCd;
-                    objOrderExportProfile.StateName = orderDetail.ShipToStateCd == "XX" ? "XX" : _customerRepository.GetStateByCode(orderDetail.ShipToStateCd).Result.FirstOrDefault()?.StateNm;
-                    objOrderExportProfile.ContainerType = custDetails.ContainerType == null ? string.Empty : custDetails.ContainerType;
-                    objOrderExportProfile.FreightPayment = custDetails.FreightPayment == null ? string.Empty : custDetails.FreightPayment;
-                    objOrderExportProfile.IntIncoterm = custDetails.IntIncoterm == null ? string.Empty : custDetails.IntIncoterm;
-                    objOrderExportProfile.IntIncotermDescription = custDetails.IntIncotermDesc == null ? string.Empty : custDetails.IntIncotermDesc;
-                    objOrderExportProfile.FinalIncoterm = custDetails.FinalIncoterm == null ? string.Empty : custDetails.FinalIncoterm;
-                    objOrderExportProfile.FinalIncotermDescription = custDetails.FinalIncotermDesc == null ? string.Empty : custDetails.FinalIncotermDesc;
-                    objOrderExportProfile.ShippingContainerMarking1 = custDetails.ShippingContainer1 == null ? string.Empty : custDetails.ShippingContainer1;
-                    objOrderExportProfile.ShippingContainerMarking2 = custDetails.ShippingContainer2 == null ? string.Empty : custDetails.ShippingContainer2;
-                    objOrderExportProfile.ShippingContainerMarking3 = custDetails.ShippingContainer3 == null ? string.Empty : custDetails.ShippingContainer3;
-                    objOrderExportProfile.ShippingContainerMarking4 = custDetails.ShippingContainer4 == null ? string.Empty : custDetails.ShippingContainer4;
-                    objOrderExportProfile.ShippingContainerMarking5 = custDetails.ShippingContainer5 == null ? string.Empty : custDetails.ShippingContainer5;
+                    if (custDetails != null)
+                    {
+                        objOrderExportProfile = _mapper.Map<OrderExportProfileViewModel>(custDetails);
+                        objOrderExportProfile.ExportShipToCityNm = custShipToDetail.Addr3Text2 == null ? string.Empty : custShipToDetail.Addr3Text2;
+                        objOrderExportProfile.ExportShipToCountryCd = custShipToDetail.Addr3Text1 == null ? string.Empty : custShipToDetail.Addr3Text1;
+                        objOrderExportProfile.ExportShipToCountryNm = _customerRepository.GetCountryByCd(orderDetail.ShipToCountryCd).Result.FirstOrDefault()?.CountryNm.ToString();
+                        objOrderExportProfile.ExportShipToStateCd = orderDetail.ShipToStateCd == null ? string.Empty : orderDetail.ShipToStateCd;
+                        objOrderExportProfile.StateName = orderDetail.ShipToStateCd == "XX" ? "XX" : _customerRepository.GetStateByCode(orderDetail.ShipToStateCd).Result.FirstOrDefault()?.StateNm;
+                        objOrderExportProfile.ContainerType = custDetails.ContainerType == null ? string.Empty : custDetails.ContainerType;
+                        objOrderExportProfile.FreightPayment = custDetails.FreightPayment == null ? string.Empty : custDetails.FreightPayment;
+                        objOrderExportProfile.IntIncoterm = custDetails.IntIncoterm == null ? string.Empty : custDetails.IntIncoterm;
+                        objOrderExportProfile.IntIncotermDescription = custDetails.IntIncotermDesc == null ? string.Empty : custDetails.IntIncotermDesc;
+                        objOrderExportProfile.FinalIncoterm = custDetails.FinalIncoterm == null ? string.Empty : custDetails.FinalIncoterm;
+                        objOrderExportProfile.FinalIncotermDescription = custDetails.FinalIncotermDesc == null ? string.Empty : custDetails.FinalIncotermDesc;
+                        objOrderExportProfile.ShippingContainerMarking1 = custDetails.ShippingContainer1 == null ? string.Empty : custDetails.ShippingContainer1;
+                        objOrderExportProfile.ShippingContainerMarking2 = custDetails.ShippingContainer2 == null ? string.Empty : custDetails.ShippingContainer2;
+                        objOrderExportProfile.ShippingContainerMarking3 = custDetails.ShippingContainer3 == null ? string.Empty : custDetails.ShippingContainer3;
+                        objOrderExportProfile.ShippingContainerMarking4 = custDetails.ShippingContainer4 == null ? string.Empty : custDetails.ShippingContainer4;
+                        objOrderExportProfile.ShippingContainerMarking5 = custDetails.ShippingContainer5 == null ? string.Empty : custDetails.ShippingContainer5;
+                    }
                 }
                 else
                 {
@@ -835,6 +826,7 @@ namespace Lkq.Core.PGWTruckload
                            UOMCD = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.UomCd,
                            PRISMPRICE = m.TblCustOrderPart == null ? 0 : m.TblCustOrderPart.PrismPrice,
                            TLPRICE = m.TblCustOrderPart == null ? 0 : m.TblCustOrderPart.TlPrice,
+                           SELLINGPRICE = m.TblCustOrderPart == null ? 0 : m.TblCustOrderPart.SellingPrice,
                            TRADEMARKCD = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.TrademarkCd,
                            PROGRAMORDERID = ClosedOrderDetail.ProgramOrderId == null ? string.Empty : ClosedOrderDetail.ProgramOrderId,
                            ITEMPONO = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.ItemPoNo,
@@ -844,7 +836,8 @@ namespace Lkq.Core.PGWTruckload
                            BACKORDERQTY = m.TblCustOrderPart == null ? 0 :
                           (m.TblCustOrderPart.OrigOrderQty == null ? 0 : m.TblCustOrderPart.OrigOrderQty) -
                            (m.TblCustOrderPart.OrderQty == null ? 0 : m.TblCustOrderPart.OrderQty),
-                           PartFailedDueto = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.PartFailedDueto
+                           PartFailedDueto = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.PartFailedDueto,
+                           OEMPARTNO = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.CustPartNo
                        }).ToList();
                 var TOTALPRICE = partDetails.Sum(a => a.TlPrice * a.ShipQty);
                 objOrderLinesSummary.TOTALPRICE = TOTALPRICE;
@@ -856,11 +849,13 @@ namespace Lkq.Core.PGWTruckload
                        .Where(x => filters.back_Order_Qty != null && x.BACKORDERQTY == filters.back_Order_Qty || filters.back_Order_Qty == null)
                        .Where(x => filters.uom != null && x.UOMCD != null && x.UOMCD.Contains(filters.uom.ToUpper()) || filters.uom == null)
                        .Where(x => filters.price != null && x.PRISMPRICE != null && x.PRISMPRICE == filters.price || filters.price == null)
+                       .Where(x => filters.selling_price != null && x.SELLINGPRICE != null && x.SELLINGPRICE == filters.selling_price || filters.selling_price == null)
                        .Where(x => filters.program_Order_Id != null && x.PROGRAMORDERID != null && x.PROGRAMORDERID.Contains(filters.program_Order_Id.ToUpper()) || filters.program_Order_Id == null)
                        .Where(x => filters.item_PO_NO != null && x.ITEMPONO != null && x.ITEMPONO.Contains(filters.item_PO_NO.ToUpper()) || filters.item_PO_NO == null)
                        .Where(x => filters.tradeMark != null && x.TRADEMARKCD != null && x.TRADEMARKCD.Contains(filters.tradeMark.ToUpper()) || filters.tradeMark == null)
                        .Where(x => filters.notes != null && x.CMNTTEXT != null && x.CMNTTEXT.Any(x => x.ToUpper().Contains(filters.notes.ToUpper())) || filters.notes == null)
                        .Where(x => filters.ship_qty != null && x.SHIPQTY != null && x.SHIPQTY == filters.ship_qty || filters.ship_qty == null)
+                       .Where(x => filters.oem_Part_No != null && x.OEMPARTNO != null && x.OEMPARTNO.Contains(filters.oem_Part_No.ToUpper()) || filters.oem_Part_No == null)
                        .ToList();
                 }
                 PagedList<OrderLinesViewModel> pagedData = new PagedList<OrderLinesViewModel>(result, result.Count, pageNumber, pageSize);
@@ -908,6 +903,7 @@ namespace Lkq.Core.PGWTruckload
                            UOMCD = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.UomCd,
                            PRISMPRICE = m.TblCustOrderPart == null ? 0 : m.TblCustOrderPart.PrismPrice,
                            TLPRICE = m.TblCustOrderPart == null ? 0 : m.TblCustOrderPart.TlPrice,
+                           SELLINGPRICE = m.TblCustOrderPart == null ? 0 : m.TblCustOrderPart.SellingPrice,
                            TRADEMARKCD = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.TrademarkCd,
                            PROGRAMORDERID = m.TblCustOrderPart.ItemProgramOrderId == null ? string.Empty : m.TblCustOrderPart.ItemProgramOrderId,
                            ITEMPONO = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.ItemPoNo,
@@ -921,8 +917,8 @@ namespace Lkq.Core.PGWTruckload
                                                   ? false : true,
                            SelectClosedOrder = partDetails.Count() >= 1 && orderDetail.CreditMemoReasonCd != null && orderDetail.CreditMemoReasonCd != "Y" &&
                                                   orderDetail.OrigOrderNo != 0 ? true : false,
-                           SHIPQTY = ((orderDetail?.OrderStatusCd == "SHIPPED" || orderDetail?.OrderStatusCd == "INVOICED") & m.TblCustOrderPart != null) ? m.TblCustOrderPart.ShipQty : 0
-
+                           SHIPQTY = ((orderDetail?.OrderStatusCd == "SHIPPED" || orderDetail?.OrderStatusCd == "INVOICED") & m.TblCustOrderPart != null) ? m.TblCustOrderPart.ShipQty : 0,
+                           OEMPARTNO = m.TblCustOrderPart == null ? string.Empty : m.TblCustOrderPart.CustPartNo,
                        }).ToList();
                 var TOTALPRICE = partDetails.Sum(a => a.TlPrice * a.OrderQty);
                 objOrderLinesSummary.TOTALPRICE = TOTALPRICE;
@@ -934,11 +930,13 @@ namespace Lkq.Core.PGWTruckload
                        .Where(x => filters.back_Order_Qty != null && x.BACKORDERQTY == filters.back_Order_Qty || filters.back_Order_Qty == null)
                        .Where(x => filters.uom != null && x.UOMCD != null && x.UOMCD.Contains(filters.uom.ToUpper()) || filters.uom == null)
                        .Where(x => filters.price != null && x.PRISMPRICE != null && x.PRISMPRICE == filters.price || filters.price == null)
+                       .Where(x => filters.selling_price != null && x.SELLINGPRICE != null && x.SELLINGPRICE == filters.selling_price || filters.selling_price == null)
                        .Where(x => filters.program_Order_Id != null && x.PROGRAMORDERID != null && x.PROGRAMORDERID.Contains(filters.program_Order_Id.ToUpper()) || filters.program_Order_Id == null)
                        .Where(x => filters.item_PO_NO != null && x.ITEMPONO != null && x.ITEMPONO.Contains(filters.item_PO_NO.ToUpper()) || filters.item_PO_NO == null)
                        .Where(x => filters.tradeMark != null && x.TRADEMARKCD != null && x.TRADEMARKCD.Contains(filters.tradeMark.ToUpper()) || filters.tradeMark == null)
                        .Where(x => filters.notes != null && x.CMNTTEXT != null && x.CMNTTEXT.Any(x => x.ToUpper().Contains(filters.notes.ToUpper())) || filters.notes == null)
                        .Where(x => filters.ship_qty != null && x.SHIPQTY != null && x.SHIPQTY == filters.ship_qty || filters.ship_qty == null)
+                       .Where(x => filters.oem_Part_No != null && x.OEMPARTNO != null && x.OEMPARTNO.Contains(filters.oem_Part_No.ToUpper()) || filters.oem_Part_No == null)
                        .ToList();
                 }
 
@@ -946,7 +944,6 @@ namespace Lkq.Core.PGWTruckload
                 var orderByProperty = typeof(OrderLinesViewModel).GetProperty(sortColumn.ToUpper());
                 if (orderByProperty.PropertyType.Name != nameof(String) && orderByProperty.PropertyType.GetInterface(nameof(IEnumerable<TlCustOrderCmnt>)) != null)
                 {
-
                     pagedData = PagedList<OrderLinesViewModel>.ToPagedList(result, pageNumber,
                        pageSize, sortOrder, x => ((IEnumerable<string>)orderByProperty.GetValue(x)).FirstOrDefault());
                 }
@@ -1554,7 +1551,7 @@ namespace Lkq.Core.PGWTruckload
                                 ordersList.OLDSHIPTONO = orderDetail.OldShipToNo;
                                 ordersList.CUSTNO = orderDetail.ShipToNo;
                                 ordersList.ORDERDT = orderDetail.OrderDt.Value.ToString("MM/dd/yyyy");
-
+                                // ordersList.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                                 lstOrderViewModel.Add(ordersList);
                             }
                         }
@@ -1579,11 +1576,7 @@ namespace Lkq.Core.PGWTruckload
                 var orderByProperty = typeof(BreakOrdersViewModel).GetProperty(sort.ToUpper());
                 var pagedData = PagedList<BreakOrdersViewModel>.ToPagedList(lstOrderViewModel, pageNumber,
                 pageSize, sortOrder, x => orderByProperty.GetValue(x));
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                    return x;
-                }).ToList();
+
 
                 PagingMetadata pagingMetadata = new PagingMetadata()
                 {
@@ -1656,7 +1649,7 @@ namespace Lkq.Core.PGWTruckload
                     }
                     else
                         orderPartDetails = await _orderRepository.GetClosedOrdersByPartNo(searchViewModel.partNo);
-                     
+
                     //Get the Order qty and Orig Order Qty
                     var partResult = orderPartDetails.GroupBy(x => x.OrderNo).Select(x => new OrderViewModel
                     { ORDERNO = x.FirstOrDefault().OrderNo, PartNo = x.FirstOrDefault().PartNo, ORDERQTY = x.Sum(c => c.OrderQty), ORIGORDERQTY = x.Sum(c => c.OrigOrderQty) }).ToList();
@@ -1719,12 +1712,6 @@ namespace Lkq.Core.PGWTruckload
                 }
                 var pagedData = PagedList<OrderHistoryViewModel>.ToPagedList(lstOrderHistoryViewModel, pageNumber,
                 pageSize, sortOrder, x => orderByProperty.GetValue(x));
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "CLOSED").Result.ToList();
-                    return x;
-                }).ToList();
-
                 PagingMetadata pagingMetadata = new PagingMetadata()
                 {
                     CurrentPage = pagedData.CurrentPage,
@@ -1826,7 +1813,7 @@ namespace Lkq.Core.PGWTruckload
                         orderDetail.OrderStatusCd = Constants.ORDERSTATUSNEW;
                         orderDetail.InvoicedInd = "N";
                         orderDetail.InvoiceHoldInd = "N";
-                        orderDetail.HoldCd = false;
+                        orderDetail.HoldCd = 0;
                         orderDetail.InvoicePdfCreateDt = null;
                         orderDetail.InvoicePdfFileNm = null;
                         orderDetail.InvoicePdfProcDt = null;
@@ -1931,11 +1918,11 @@ namespace Lkq.Core.PGWTruckload
                 orderDetails.OldShipToNo = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().OldShipToNo;
                 orderDetails.ShipToCustNm = _validate.ReplaceSpecialChar(orderDetails.CustomerName);
                 //orderDetails.ShipToCustNm = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().CustNm;
-                orderDetails.ShipToAddr1 = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().Addr1;
-                orderDetails.ShipToAddr2 = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().Addr2;
-                orderDetails.ShipToAddr3 = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().Addr3;
+                orderDetails.ShipToAddr1 = string.IsNullOrEmpty(orderDetails.ShipToAddr1) ? shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().Addr1 : orderDetails.ShipToAddr1;
+                orderDetails.ShipToAddr2 = string.IsNullOrEmpty(orderDetails.ShipToAddr2) ? shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().Addr2 : orderDetails.ShipToAddr2;
+                orderDetails.ShipToAddr3 = string.IsNullOrEmpty(orderDetails.ShipToAddr3) ? shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().Addr3 : orderDetails.ShipToAddr3;
                 orderDetails.BillToNo = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().BillToNo;
-                orderDetails.TopsCode = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().TopsCode;
+                // orderDetails.TopsCode = shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().TopsCode;
                 orderDetails.ShipToCountryCd = orderDetails.ShipToCountryCd ?? shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().CountryCd;
                 orderDetails.ShipToCityNm = orderDetails.ShipToCityNm ?? shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().CityNm;
                 orderDetails.ShipToStateCd = orderDetails.ShipToStateCd ?? shiptoDetails.Where(x => x.ShipToNo == orderDetails.ShipToNo).FirstOrDefault().StateCd;
@@ -1945,7 +1932,7 @@ namespace Lkq.Core.PGWTruckload
                 orderDetails.ArCustNo = (int)CustDetails.CustNo;
                 orderDetails.PaymtTermsCd = CustDetails.PaymtTermsCd;
                 orderDetails.AllowBackOrders = CustDetails.AllowBackOrders;
-               // orderDetails.LocNo = 329;
+                // orderDetails.LocNo = 329;
                 // tlLoad.LoadNo = orderDetails.LoadNo;
                 tlLoad.ActiveInd = "Y";
                 if (orderDetails.InvoicedInd == "N" && orderDetails.InvoiceHoldInd == "N" && orderDetails.CreditMemoCd == "Y")
@@ -2024,6 +2011,9 @@ namespace Lkq.Core.PGWTruckload
                     {
                         var exportResult = exportDetails.Result.FirstOrDefault();
                         var resExportDetails = _mapper.Map<TlCustOrderExport>(exportResult);
+                        //ADDED BY NILA ON 20 JAN 2026 FOR INVOICE PDF CHANGES
+                        resExportDetails.InvoiceSpclCmnts = orderDetails.InvoiceSpclCmnts;
+                        //----
                         resExportDetails.OrderNo = orderDetails.OrderNo.ToString();
                         resExportDetails.UserId = await _userService.GetLoggedOnUserId();
                         resExportDetails.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
@@ -2036,7 +2026,9 @@ namespace Lkq.Core.PGWTruckload
                 if (CustomerDetail != null)
                 {
                     var resCustDetails = _mapper.Map<TlCustOrderProfile>(CustomerDetail);
-                    if (_validate.ReplaceSpecialChar(orderDetails.ShipToCustNm) == _validate.ReplaceSpecialChar(CustomerDetail.CustNm))
+                    if (orderDetails.ShipToAddr1 == CustomerDetail.Addr1
+                        && orderDetails.ShipToCityNm == CustomerDetail.CityNm
+                        && orderDetails.ShipToZipCd == CustomerDetail.ZipCd)
                     {
                         resCustDetails.TopsCode = CustomerDetail.TopsCode;
 
@@ -2044,10 +2036,17 @@ namespace Lkq.Core.PGWTruckload
                     else
                     {
                         var redirectlistName = await _customerRepository.GetReDirectListByShiptoNo((long)orderDetails.ShipToNo);
-                        if (redirectlistName.Where(x => _validate.ReplaceSpecialChar(x.RedirectName) == _validate.ReplaceSpecialChar(orderDetails.ShipToCustNm)).Any())
-                        {
-                            resCustDetails.TopsCode = redirectlistName.Where(x => _validate.ReplaceSpecialChar(x.RedirectName) == _validate.ReplaceSpecialChar(orderDetails.ShipToCustNm)).FirstOrDefault().TopsCode;
-                        }
+
+                        // NILA ON MARCH 5, 2026 TO CHANGE THE VALIDATION FROM REDIRECTNAME TO REDIRECTADDR1, REDIRECTCITY, REDRECTZIPCD
+                        //if (redirectlistName.Where(x => _validate.ReplaceSpecialChar(x.RedirectName) == _validate.ReplaceSpecialChar(orderDetails.ShipToCustNm)).Any())
+                        //{
+                        //    resCustDetails.TopsCode = redirectlistName.Where(x => _validate.ReplaceSpecialChar(x.RedirectName) == _validate.ReplaceSpecialChar(orderDetails.ShipToCustNm)).FirstOrDefault().TopsCode;
+                        //}
+                        var redirectLst = redirectlistName.Where(x => x.RedirectAddr1?.ToUpper() == orderDetails.ShipToAddr1?.ToUpper()
+                                                    && x.RedirectCityNm?.ToUpper() == orderDetails.ShipToCityNm?.ToUpper()
+                                                    && x.RedirectZipCd?.ToUpper() == orderDetails.ShipToZipCd?.ToUpper()).ToList();
+                        if (redirectLst.Any())
+                            resCustDetails.TopsCode = redirectLst.FirstOrDefault().TopsCode;
                         else
                             resCustDetails.TopsCode = string.Empty;
                     }
@@ -2096,10 +2095,10 @@ namespace Lkq.Core.PGWTruckload
                 if (resExport == true && retValue == true && resLoad == true)
                     return orderDetailsAltViewModel;
                 else
-                if (retValue == true && resLoad == true)
-                    return orderDetailsAltViewModel;
-                else
-                    return orderDetailsAltViewModel;
+                    if (retValue == true && resLoad == true)
+                        return orderDetailsAltViewModel;
+                    else
+                        return orderDetailsAltViewModel;
             }
             return orderDetailsAltViewModel;
         }
@@ -2162,9 +2161,12 @@ namespace Lkq.Core.PGWTruckload
                         {
                             ArgPartNo = x.ArgPartNo,
                             PartDesc = x.PartDesc,
-                            OnhandQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.OnHandQty,
-                            AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.OnHandQty - lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo ==locNo).FirstOrDefault()?.AssignedQty,
-                            OemParts = lstHeavyParts.Where(y => y.PartUidNo == x.PartUidNo).Select(a=>a.OemPartNo).ToList()
+                            OnhandQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.OnHandQty
+                                        - lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.WinsOnHandQty,
+                            AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.OnHandQty
+                                            - lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.AssignedQty
+                                            - lstInventory.Where(y => y.PartUidNo == x.PartUidNo && y.LocNo == locNo).FirstOrDefault()?.WinsOnHandQty,
+                            OemParts = lstHeavyParts.Where(y => y.PartUidNo == x.PartUidNo).Select(a => a.OemPartNo).ToList()
 
                         }).OrderBy(x => x.ArgPartNo);
                     return partMasterResults;
@@ -2191,7 +2193,7 @@ namespace Lkq.Core.PGWTruckload
                             orderInfo.Add(Constants.ORDER_SOURCE_CD);
                         }
 
-                        if (closedOrderDetail.ShipToCustNm != shipToCustDetail.CustNm)
+                        if (closedOrderDetail.ShipToAddr1 != shipToCustDetail.Addr1)
                         {
                             orderInfo.Add(Constants.REDIRECT_ORDER);
                         }
@@ -2226,7 +2228,7 @@ namespace Lkq.Core.PGWTruckload
                     {
                         orderInfo.Add(Constants.ORDER_SOURCE_CD);
                     }
-                    if (orderDetail.ShipToCustNm != shipToCustDetail.CustNm)
+                    if (orderProfile.TopsCode != shipToCustDetail.TopsCode)
                     {
                         orderInfo.Add(Constants.REDIRECT_ORDER);
                     }
@@ -2338,7 +2340,7 @@ namespace Lkq.Core.PGWTruckload
                     if (!chkAversions)
                         return (retInsertValue, false, Constants.VALIDATECUSTOMERAVERSION, true, string.Empty);
 
-                   
+
                     //Remove duplicate order line validation as per CR
                     //if (orderLine != null && (chkDuplicate == null || chkDuplicate.Count() == 0) && chkAversions)
                     if (orderLine != null && chkAversions)
@@ -2352,7 +2354,7 @@ namespace Lkq.Core.PGWTruckload
                             orderLine.OrigPartNo = orderLine.PartNo;
                         bool invtInsert = false;
                         // LOCATION CHANGES - ADDING ORDER LINE
-                        var invtData = await _orderRepository.GetPartInventoryByPartUidNo(partDetails.FirstOrDefault().PartUidNo,orderDetail.LocNo);
+                        var invtData = await _orderRepository.GetPartInventoryByPartUidNo(partDetails.FirstOrDefault().PartUidNo, orderDetail.LocNo);
                         if (invtData == null || !invtData.Any())
                         {
                             invtInsert = await InsertTlInvtRow((int)partDetails.FirstOrDefault().PartUidNo, orderDetail.LocNo);
@@ -2362,7 +2364,7 @@ namespace Lkq.Core.PGWTruckload
                                 invtData = await _orderRepository.GetPartInventoryByPartUidNo(partDetails.FirstOrDefault().PartUidNo, orderDetail.LocNo);
                         }
 
-                        var orderQty = invtData.FirstOrDefault().OnHandQty - invtData.FirstOrDefault().AssignedQty;
+                        var orderQty = invtData.FirstOrDefault().OnHandQty - invtData.FirstOrDefault().AssignedQty - invtData.FirstOrDefault().WinsOnHandQty;
 
                         if (orderQty <= 0 && addCanPartComments)
                             return (false, false, string.Empty, false, Constants.MESSAGE_NO_STOCK_AVAILABLE + " for the US part " + orderLine.PartNo);
@@ -2553,6 +2555,21 @@ namespace Lkq.Core.PGWTruckload
                     var orderEditData = result;
                     var validStatus = ValidateUpdateOrderStatus(orderEditData.OrderStatusCd.ToUpper(), orderDetails.OrderStatusCd.ToUpper());
                     //Order Information and Alt Header
+                    //NILA INVICE PDF CHANGES ON FEB 11,2026
+                    if (result.InvoicePdfTemplateCd == "X" && orderDetails.OrderStatusCd == Constants.ORDERSTATUSSHIPPED)
+                    {
+                        var exportDetails = _orderRepository.GetCustOrderExport(orderEditData.OrderNo);
+                        var exportResult = exportDetails.Result.FirstOrDefault();
+                        if (exportResult != null)
+                        {
+                            exportResult.InvoiceSpclCmnts = orderDetails.InvoiceSpclCmnts;
+                            exportResult.UpdateUserId = await _userService.GetLoggedOnUserId();
+                            exportResult.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                            bool exportUpdate = await _orderRepository.UpdateCustOrderExportProfile(exportResult);
+                            if (exportUpdate)
+                                return (true, false, false, string.Empty);
+                        }
+                    }
                     if (validStatus)
                     {
                         orderEditData.ShipToCustNm = orderDetails.shipToCustNm;
@@ -2592,7 +2609,9 @@ namespace Lkq.Core.PGWTruckload
                         var res = await _orderRepository.UpdateOrder(orderEditData);
                         orderDetails.ShipToNo = result.ShipToNo;
                         var CustomerDetail = await _customerRepository.GetShipToCustomersById((long)orderDetails.ShipToNo);
-                        if (_validate.ReplaceSpecialChar(orderDetails.shipToCustNm) == _validate.ReplaceSpecialChar(CustomerDetail.CustNm))
+                        if (orderDetails.ShipToAddr1 == CustomerDetail.Addr1 &&
+                            orderDetails.ShipToCityNm == CustomerDetail.CityNm &&
+                            orderDetails.ShipToZipCd == CustomerDetail.ZipCd)
                         {
                             orderDetails.TopsCode = CustomerDetail.TopsCode;
 
@@ -2600,9 +2619,13 @@ namespace Lkq.Core.PGWTruckload
                         else
                         {
                             var redirectlistName = await _customerRepository.GetReDirectListByShiptoNo((long)orderDetails.ShipToNo);
-                            if (redirectlistName.Where(x => _validate.ReplaceSpecialChar(x.RedirectName) == _validate.ReplaceSpecialChar(orderDetails.shipToCustNm)).Any())
+                            if (redirectlistName.Where(x => x.RedirectAddr1 == orderDetails.ShipToAddr1 &&
+                                x.RedirectCityNm == orderDetails.ShipToCityNm &&
+                                x.RedirectZipCd == orderDetails.ShipToZipCd).Any())
                             {
-                                orderDetails.TopsCode = redirectlistName.Where(x => _validate.ReplaceSpecialChar(x.RedirectName) == _validate.ReplaceSpecialChar(orderDetails.shipToCustNm)).FirstOrDefault().TopsCode;
+                                orderDetails.TopsCode = redirectlistName.Where(x => x.RedirectAddr1 == orderDetails.ShipToAddr1 &&
+                                                        x.RedirectCityNm == orderDetails.ShipToCityNm &&
+                                                        x.RedirectZipCd == orderDetails.ShipToZipCd).FirstOrDefault().TopsCode;
                             }
                             else
                                 return (false, false, false, Constants.MESSAGE_FOR_EMPTY_TOPSCODE);
@@ -2620,7 +2643,9 @@ namespace Lkq.Core.PGWTruckload
                             //return (await _orderRepository.UpdateOrder(orderEditData), false);
                             if (resExportProfile == true && res == true)
                             {
-                                if (orderEditData.OrderStatusCd == Constants.ORDERSTATUSSHIPPED)
+                                //NILA ON FEB 11, 2026 - INVOICE PDF CHANGES
+                                //  if (orderEditData.OrderStatusCd == Constants.ORDERSTATUSSHIPPED)
+                                if (orderEditData.CreditMemoReasonCd != null)
                                     await UpdateBillingOnlyOrders(orderEditData.OrderNo, (DateTime)orderDetails.ShipDt, orderEditData.UpdateUserId);
 
                                 return (true, false, false, string.Empty);
@@ -2631,7 +2656,9 @@ namespace Lkq.Core.PGWTruckload
 
                         if (res == true && resCustProfile == true)
                         {
-                            if (orderEditData.OrderStatusCd == Constants.ORDERSTATUSSHIPPED)
+                            //NILA ON FEB 11, 2026 - INVOICE PDF CHANGES
+                            //  if (orderEditData.OrderStatusCd == Constants.ORDERSTATUSSHIPPED)
+                            if (orderEditData.CreditMemoReasonCd != null)
                                 await UpdateBillingOnlyOrders(orderEditData.OrderNo, (DateTime)orderDetails.ShipDt, orderEditData.UpdateUserId);
 
                             return (true, false, false, string.Empty);
@@ -2665,34 +2692,47 @@ namespace Lkq.Core.PGWTruckload
 
                     var partDetails = await _orderRepository.GetMasterPartById(orderLines.PartNo);
                     var invtData = await _orderRepository.GetPartInventoryByPartUidNo(partDetails.FirstOrDefault().PartUidNo, orderDetail.LocNo);
-                    if (invtData.FirstOrDefault().AssignedQty == null)
-                        invtData.FirstOrDefault().AssignedQty = 0;
 
-
-                    //if (orderLineEditData.OrderQty < orderLines.OrderQty)
-                    //{
-                    //    if ((orderLines.OrderQty - orderLineEditData.OrderQty) > (invtData.FirstOrDefault().OnHandQty - invtData.FirstOrDefault().AssignedQty))
-                    //    {
-                    //        return (false, true, false, string.Empty);
-                    //    }
-                    //}
-
-                    if (orderLineEditData.OrderQty > orderLines.OrderQty)
+                    if (invtData.Any())
                     {
-                        invtData.FirstOrDefault().PrevAssignedQty = invtData.FirstOrDefault().AssignedQty;
-                        invtData.FirstOrDefault().AssignedQty = (int)(invtData.FirstOrDefault().AssignedQty - (orderLineEditData.OrderQty - orderLines.OrderQty));
-                    }
-                    else if (orderLineEditData.OrderQty < orderLines.OrderQty)
-                    {
-                        var availableQtyInInvt = invtData.FirstOrDefault().OnHandQty - (invtData.FirstOrDefault().AssignedQty - orderLineEditData.OrderQty);
-                        if (availableQtyInInvt <= 0)
-                            return (false, false, false, Constants.MESSAGE_NO_STOCK_AVAILABLE);
+                        if (invtData.FirstOrDefault().AssignedQty == null)
+                            invtData.FirstOrDefault().AssignedQty = 0;
 
-                        invtData.FirstOrDefault().PrevAssignedQty = invtData.FirstOrDefault().AssignedQty;
-                        invtData.FirstOrDefault().AssignedQty = (int)(invtData.FirstOrDefault().AssignedQty + (orderLines.OrderQty - orderLineEditData.OrderQty));
+
+                        //if (orderLineEditData.OrderQty < orderLines.OrderQty)
+                        //{
+                        //    if ((orderLines.OrderQty - orderLineEditData.OrderQty) > (invtData.FirstOrDefault().OnHandQty - invtData.FirstOrDefault().AssignedQty))
+                        //    {
+                        //        return (false, true, false, string.Empty);
+                        //    }
+                        //}
+
+                        //orderLineEditData - Row in table
+                        //orderLines - Row from UI with new details
+
+                        if (orderLineEditData.OrderQty > orderLines.OrderQty)
+                        {
+                            invtData.FirstOrDefault().PrevAssignedQty = invtData.FirstOrDefault().AssignedQty;
+                            int? assigneQty = invtData.FirstOrDefault().AssignedQty - orderLineEditData.OrderQty;
+                            assigneQty = assigneQty + orderLines.OrderQty;
+                            invtData.FirstOrDefault().AssignedQty = assigneQty;
+                        }
+                        else if (orderLineEditData.OrderQty < orderLines.OrderQty)
+                        {
+                            var assignedQty = invtData.FirstOrDefault().AssignedQty - orderLineEditData.OrderQty;
+                            var availableQtyInInvt = invtData.FirstOrDefault().OnHandQty - assignedQty - invtData.FirstOrDefault().WinsOnHandQty;
+
+                            if (availableQtyInInvt < orderLines.OrderQty)
+                                return (false, false, false, Constants.MESSAGE_NO_STOCK_AVAILABLE);
+
+                            invtData.FirstOrDefault().PrevAssignedQty = invtData.FirstOrDefault().AssignedQty;
+                            invtData.FirstOrDefault().AssignedQty = assignedQty + orderLines.OrderQty;
+                        }
                     }
-                    invtData.FirstOrDefault().UpdateUserId = await _userService.GetLoggedOnUserId();
-                    invtData.FirstOrDefault().UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+
+                    if (orderLines.OrderQty <= orderLines.OrigOrderQty)
+                        orderLineEditData.OrigOrderQty = orderLines.OrigOrderQty;
+
                     //Order Line
                     orderLineEditData.OrderQty = orderLines.OrderQty;
                     orderLineEditData.UomCd = orderLines.UomCd;
@@ -2701,9 +2741,16 @@ namespace Lkq.Core.PGWTruckload
                     orderLineEditData.ReleaseQty = orderLines.OrderQty;
                     orderLineEditData.UpdateUserId = await _userService.GetLoggedOnUserId();
                     orderLineEditData.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                    orderLineEditData.CustPartNo = orderLines.OEMPartNo;
                     updateOrderLineResult = await _orderRepository.UpdateOrderLine(orderLineEditData);
 
-                    await _orderRepository.UpdatePartInventoryQuantity(invtData.ToList());
+                    if (invtData.Any())
+                    {
+                        invtData.FirstOrDefault().UpdateUserId = await _userService.GetLoggedOnUserId();
+                        invtData.FirstOrDefault().UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+
+                        await _orderRepository.UpdatePartInventoryQuantity(invtData.ToList());
+                    }
                 }
                 return (updateOrderLineResult, false, false, string.Empty);
             }
@@ -2830,6 +2877,7 @@ namespace Lkq.Core.PGWTruckload
                     exportResult.ShippingContainer3 = orderExportProfile.ShippingContainerMarking3 == null ? string.Empty : orderExportProfile.ShippingContainerMarking3;
                     exportResult.ShippingContainer4 = orderExportProfile.ShippingContainerMarking4 == null ? string.Empty : orderExportProfile.ShippingContainerMarking4;
                     exportResult.ShippingContainer5 = orderExportProfile.ShippingContainerMarking5 == null ? string.Empty : orderExportProfile.ShippingContainerMarking5;
+                    exportResult.InvoiceSpclCmnts = orderExportProfile.InvoiceSpclCmnts == null ? string.Empty : orderExportProfile.InvoiceSpclCmnts;
                     exportResult.UpdateUserId = await _userService.GetLoggedOnUserId();
                     exportResult.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
                     result_CustExportProfile = await _orderRepository.UpdateCustOrderExportProfile(exportResult);
@@ -2852,6 +2900,7 @@ namespace Lkq.Core.PGWTruckload
                     resExportDetails.ShippingContainer3 = orderExportProfile.ShippingContainerMarking3;
                     resExportDetails.ShippingContainer4 = orderExportProfile.ShippingContainerMarking4;
                     resExportDetails.ShippingContainer5 = orderExportProfile.ShippingContainerMarking5;
+                    resExportDetails.InvoiceSpclCmnts = orderExportProfile.InvoiceSpclCmnts;
                     resExportDetails.UserId = await _userService.GetLoggedOnUserId();
                     resExportDetails.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
                     resExport = await _orderRepository.SaveCustOrderExportDetails(resExportDetails);
@@ -2862,10 +2911,10 @@ namespace Lkq.Core.PGWTruckload
                 if (resExport == true)
                     return true;
                 else
-                if (result_CustExportProfile == true)
-                    return true;
-                else
-                    return false;
+                    if (result_CustExportProfile == true)
+                        return true;
+                    else
+                        return false;
             }
             return false;
         }
@@ -2936,69 +2985,22 @@ namespace Lkq.Core.PGWTruckload
             var optimizeOrder = new List<OptimizeOrderViewModel>();
             var objOptimizeOrderSummary = new OptimizeSummary();
             List<TlCustOrder> objCustOrderDetail = new List<TlCustOrder>();
-            var abvNames = await _orderRepository.GetCustomerAbvName();
-            if (orderNo != null)
-            {
-                var orderDetail = await _orderRepository.GetOrdersByOrderNo(orderNo, Constants.ORDERSTATUSRELEASED);
-                objCustOrderDetail = orderDetail.Where(x => x.LocNo == locNo).ToList();
-            }
-            else if (custno > 0)
-            {
-                var orderDetail = await _orderRepository.GetOrdersByCustNo(custno, Constants.ORDERSTATUSRELEASED);
-                objCustOrderDetail = orderDetail.Where(x => x.LocNo == locNo).ToList();
-            }
-            else if (custkeyword != null)
-            {
-                var orderDetail = await _orderRepository.GetOrdersByKeyword(custkeyword, Constants.ORDERSTATUSRELEASED);
-                objCustOrderDetail = orderDetail.Where(x => x.LocNo == locNo).ToList();
-            }
-            else
-            {
-                var orderDetail = await _orderRepository.GetOrdersByStatus(Constants.ORDERSTATUSRELEASED);
-                objCustOrderDetail = orderDetail.Where(x => x.LocNo == locNo).ToList();
-            }
+            string ConnString = _appsettings.APPTLConnStr;
+            if (orderNo == null)
+                orderNo = "0";
+            if (custkeyword == null)
+                custkeyword = "0";
 
-            foreach (TlCustOrder orderDetail in objCustOrderDetail)
+            objCustOrderDetail = await _orderRepository.GetOptimzeOrder(locNo, ConnString, orderNo, custno, custkeyword);
+            if (objCustOrderDetail.Any())
             {
-                var lstParts = await _orderRepository.GetCustOrderPartInfo(orderDetail.OrderNo);
-                //If order has no part or order qty 0 then don't show this order
-                bool validPartAvailable = lstParts.Any(x => x.OrderQty > 0);
-                if (validPartAvailable)
+                foreach (TlCustOrder item in objCustOrderDetail)
                 {
-                    if (orderDetail.LoadNo != null && orderDetail.LoadNo > 0)
-                    {
-                        var loadDetails = await _orderRepository.GetAIMBOCSFromTlLoad(orderDetail.LoadNo);
-                        var loadOrderDetails = await _orderRepository.GetAIMBOCSDetails(orderDetail.OrderNo);
-                        var ordersWithTruckLoadRoute = from a in objCustOrderDetail
-                                                       join b in loadOrderDetails on a.OrderNo equals b.OrderNo
-                                                       where a.RoutingDesc == Constants.ROUTINGDESC_TRUCKLOAD
-                                                       select a;
-                        if (loadDetails != null && loadDetails.Count() > 0 && ordersWithTruckLoadRoute != null && ordersWithTruckLoadRoute.Count() > 0)
-                        {
-                            var custShipToDetails = await _orderRepository.GetAltHeaderInfo(orderDetail.ShipToNo);
-                            var custOrderProfile = await _orderRepository.GetCustOrderProfileById(orderDetail.OrderNo);
-                            var CustNm = abvNames.Where(x => x.OrderNo == orderDetail.OrderNo).FirstOrDefault().CustAbvName;
-                            var result = (new OptimizeOrderViewModel
-                            {
-                                ORDERNO = orderDetail.OrderNo,
-                                CUSTNM = CustNm,
-                                CITYNM = custShipToDetails.FirstOrDefault().CityNm,
-                                TOPSCODE = custOrderProfile?.TopsCode ?? custShipToDetails.FirstOrDefault().TopsCode,
-                                DELIVERYDT = orderDetail.DeliveryDt == null ? null : DateTime.Parse(orderDetail.DeliveryDt?.ToString("yyyy-MM-dd")),
-                                SCHEDULEDT = orderDetail.ScheduleDt == null ? null : DateTime.Parse(orderDetail.ScheduleDt?.ToString("yyyy-MM-dd")),
-                                ORDERPALLETQTY = (short?)(loadOrderDetails.FirstOrDefault().FullPalletPallets + loadOrderDetails.FirstOrDefault().LamiRepackPallets +
-                                loadOrderDetails.FirstOrDefault().SundryRepackPallets + loadOrderDetails.FirstOrDefault().TempRepackPallets),
-                                ORDERWGT = orderDetail.OrderWgt,
-                                ESTIMATEDPACKERS = orderDetail.EstimatedPackers,
-                                ORDERSTATUSCD = orderDetail.OrderStatusCd,
-                                AimbocsProcessing = orderDetail.AimbocsProcessing,
-                                DUEDATE = orderDetail.RequestedDt == null ? null : DateTime.Parse(orderDetail.RequestedDt?.ToString("yyyy-MM-dd")),
-                            });
-                            optimizeOrder.Add(result);
-                        }
-                    }
+                    OptimizeOrderViewModel optimizeObj = _mapper.Map<OptimizeOrderViewModel>(item);
+                    optimizeOrder.Add(optimizeObj);
                 }
             }
+
             optimizeOrder = optimizeOrder.Where(x => filters.Order_No != null && x.ORDERNO != null && x.ORDERNO.Contains(filters.Order_No) || filters.Order_No == null)
                     .Where(x => filters.Schedule_Dt != null && x.SCHEDULEDT != null && Convert.ToDateTime(x.SCHEDULEDT).ToShortDateString() == filters.Schedule_Dt || filters.Schedule_Dt == null)
                     .Where(x => filters.Delivery_Dt != null && x.DELIVERYDT != null && Convert.ToDateTime(x.DELIVERYDT).ToShortDateString() == filters.Delivery_Dt || filters.Delivery_Dt == null)
@@ -3025,11 +3027,7 @@ namespace Lkq.Core.PGWTruckload
                 TotalCount = pagedData.TotalCount,
                 TotalPages = pagedData.TotalPages
             };
-            pagedData.Select(x =>
-            {
-                x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                return x;
-            }).ToList();
+
             objOptimizeOrderSummary.optimizeOrderList = pagedData;
             objOptimizeOrderSummary.pagingMetaData = pagingMetadata;
             if (objOptimizeOrderSummary.optimizeOrderList.Count > 0)
@@ -3047,14 +3045,10 @@ namespace Lkq.Core.PGWTruckload
                 var editOrderList = new List<TlCustOrder>();
                 //CHECK AIMBOCS FLAG AND UPDATE
                 var orderlst = optimizeOrder.Select(x => x.OrderNo).ToList();
-                strError = await CheckAimbocsProcessingFlag(orderlst);
+                strError = await CheckAimbocsProcessingFlag(orderlst, true);
                 if (strError != string.Empty)
                     return (false, false, strError);
 
-                //Stop the Optimization process if the aimbocs incompleet flag is set Y
-                strError = await CheckAimbocsIncompleteFlag(orderlst);
-                if (strError != string.Empty)
-                    return (false, false, strError);
 
                 var result = _orderRepository.GetOrdersListAsync();
                 foreach (OptimizedOrderScheduleDataViewModel editOptimizeOrder in optimizeOrder)
@@ -3333,253 +3327,19 @@ namespace Lkq.Core.PGWTruckload
                 return (false, true, string.Empty);
         }
 
-        public async Task<string> SaveCombineOrder(string masterOrderNo, int total, int weight, List<OrderList> orderList)
-        {
-            List<TlCustOrderPart> selectedOrderPart = new List<TlCustOrderPart>();
-            List<TlCustOrderPart> masterOrdrPart = new List<TlCustOrderPart>();
-            List<TlCustOrder> orderlst = new List<TlCustOrder>();
-            List<NoCombineOrderShipto> oCombine = new List<NoCombineOrderShipto>();
-            List<TlLoad> oLoad = new List<TlLoad>();
-            List<TlLoadOrder> oLoadOrder = new List<TlLoadOrder>();
-            List<TlCustOrderCmnt> ocommnt = new List<TlCustOrderCmnt>();
-            try
-            {
-                _orderRepository.TransactionBegin();
-
-                if (orderList.Count > 0)
-                {
-                    string userId = await _userService.GetLoggedOnUserId();
-                    var masterPartInfo = _orderRepository.GetCustOrderPartInfo(masterOrderNo).Result;
-                    masterOrdrPart.AddRange(masterPartInfo.ToList());
-                    var getComntsmaster = _orderRepository.GetOrderLinesInfoFromCmnt(masterOrderNo).Result;
-                    //  ocommnt.AddRange(getComntsmaster.ToList());
-                    if (masterOrdrPart.Count > 0)
-                    {
-                        foreach (var item in orderList)
-                        {
-                            if (masterOrderNo != item.OrderNo)
-                            {
-                                var orderlist = await _orderRepository.GetCustOrderPartInfo(item.OrderNo);
-                                var getComnts = await _orderRepository.GetOrderLinesInfoFromCmnt(item.OrderNo);
-                                if (orderlist.Count() > 0)
-                                    selectedOrderPart.AddRange(orderlist.ToList());
-                                else
-                                    return Constants.MESSAGE_PART_NOTFOUND;
-                                if (getComnts.Count() > 0)
-                                {
-                                    getComnts.ToList().ForEach(x => { x.UserId = userId; x.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result; });
-                                    ocommnt.AddRange(getComnts.ToList());
-                                }
-
-                                var mastOrderlst = await _orderRepository.GetOrderByOrderNo(item.OrderNo);
-                                orderlst.Add(mastOrderlst);
-
-                                //Delete Break order sequence table
-                                var breakOrderSeq = await _orderRepository.GetBreakOrderSequence(item.OrderNo);
-                                if (breakOrderSeq.Any())
-                                    await _orderRepository.DeleteBreakOrderSequence(breakOrderSeq.ToList());
-
-                                //DELETE TL_CUST_ORDER_PALLET - COMMENETD OUT AS EF THROWS ERROR WHEN DELETING W/O PRIMARY KEY
-                                // var custOrderPallet = await _orderRepository.GetPartPalletsByOrderNo(item.OrderNo);
-                                // if (custOrderPallet.Any())
-                                //    await _orderRepository.DeletePartPalletsByOrderNo(custOrderPallet.ToList());
-
-                            }
-                        }
-                        if (ocommnt.Count > 0)
-                        {
-                            var result = _mapper.Map<List<TlCustOrderCmntCancel>>(ocommnt);
-                            var saveCmntCancel = await _orderRepository.SaveOrderCmntDetailsInCancel(result);
-                            if (saveCmntCancel == false)
-                            {
-                                return saveCmntCancel == false ? "Error in deleteing Order Comments" : "";
-                            }
-                            //ocommnt.AddRange(getComntsmaster.ToList());
-                            await _orderRepository.DeleteCmntOrders(ocommnt);
-
-                        }
-                        if (selectedOrderPart.Count >= orderList.Count)
-                        {
-
-                            var result = _mapper.Map<List<TlCustOrderPartCancel>>(selectedOrderPart);
-                            //result.ForEach(x => { x.UserId = userId; x.InsertDate = DateTime.UtcNow; });
-                            var savePartCancel = await _orderRepository.SaveCombineOrderDetailsInCancel(result);
-
-                            //if (selectedOrderPart.Where(x => x.OrderNo != masterOrdrPart.FirstOrDefault().OrderNo).Any())
-                            //{
-                            //    selectedOrderPart.AddRange(masterOrdrPart);
-                            //}
-
-                            if (savePartCancel == false)
-                            {
-                                return savePartCancel == false ? "Error in deleting Order Parts" : "";
-                            }
-
-                            await _orderRepository.DeleteOrderPart(selectedOrderPart);
-                            List<TlCustOrderPart> orderPart = new List<TlCustOrderPart>();
-                            List<TlCustOrderCmnt> orderCmnt = new List<TlCustOrderCmnt>();
-                            List<string> verifiedOrderNo = new List<string>();
-                            short lineNo = Convert.ToInt16(GenerateNewLineOrderNumber(masterOrderNo).Result);
-
-                            foreach (var item in selectedOrderPart)
-                            {
-
-                                item.LineNo = lineNo;
-                                var lineCmnt = ocommnt.Where(x => x.OrderNo == item.OrderNo && x.LineNo == item.LineNo).ToList();
-                                string order = item.OrderNo;
-                                item.OrderNo = masterOrdrPart.FirstOrDefault().OrderNo;
-                                item.UserId = await _userService.GetLoggedOnUserId();
-                                if (!verifiedOrderNo.Contains(order))
-                                {
-                                    foreach (var itemCmnt in lineCmnt)
-                                    {
-                                        TlCustOrderCmnt orderCmnttext = new TlCustOrderCmnt();
-                                        if (itemCmnt.LineNo != 99999)
-                                        {
-                                            orderCmnttext.LineNo = item.LineNo;
-                                            orderCmnttext.ExtraLineNo = orderCmnt.Where(x => x.LineNo == item.LineNo).Count() + 1;
-                                        }
-                                        else
-                                        {
-                                            orderCmnttext.LineNo = itemCmnt.LineNo;
-                                            orderCmnttext.ExtraLineNo = orderCmnt.Where(x => x.LineNo == itemCmnt.LineNo).Count() + 1;
-                                        }
-                                        orderCmnttext.OrderNo = item.OrderNo;
-                                        orderCmnttext.CmntText = itemCmnt.CmntText;
-                                        orderCmnttext.CmntTypeCd = itemCmnt.CmntTypeCd;
-                                        orderCmnttext.UserId = await _userService.GetLoggedOnUserId();
-                                        orderCmnttext.InsertDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
-                                        orderCmnt.Add(orderCmnttext);
-                                    }
-
-                                }
-                                verifiedOrderNo.Add(order);
-
-                                if (!orderPart.Any())
-                                {
-                                    orderPart.Add(item);
-                                }
-                                else
-                                {
-                                    //if (orderPart.Where(x => x.PartNo == item.PartNo).Any())
-                                    //{
-                                    //    var qty = orderPart.Where(x => x.PartNo == item.PartNo).FirstOrDefault().OrigOrderQty;
-                                    //    orderPart.Where(x => x.PartNo == item.PartNo).FirstOrDefault().OrigOrderQty = qty + item.OrigOrderQty;
-                                    //}
-                                    //else
-                                    //{
-                                    orderPart.Add(item);
-                                    //}
-                                }
-                                lineNo = Convert.ToInt16(lineNo + 1);
-                            }
-
-                            if (orderCmnt.Count() > 0)
-                            {
-                                var saveComnt = await _orderRepository.SaveOrderComnts(orderCmnt);
-                                if (saveComnt == false)
-                                {
-                                    _orderRepository.RollBackTransaction();
-                                    return saveComnt == false ? "Error in Saving Order comments" : "";
-                                }
-                            }
-
-                            var partSave = await _orderRepository.SaveOrderPart(orderPart);
-
-                            if (partSave == true)
-                            {
-
-                                var orderDetails = _orderRepository.GetOrderByOrderNo(masterOrdrPart.FirstOrDefault().OrderNo);
-                                if (orderDetails != null)
-                                {
-                                    if (orderlst.Count > 0)
-                                    {
-                                        var ordercancel = _mapper.Map<List<TlCustOrderCancel>>(orderlst);
-                                        ordercancel.FirstOrDefault().UserId = userId;
-                                        ordercancel.FirstOrDefault().InsertDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
-                                        var saveOrderCancel = await _orderRepository.SaveOrderDetailsInCancel(ordercancel);
-                                        if (saveOrderCancel == true)
-                                            await _orderRepository.DeleteOrder(orderlst);
-                                    }
-
-                                    bool resultLoad = false;
-                                    foreach (var item in orderlst)
-                                    {
-                                        var loadRespnse = _orderRepository.GetLoadDetailsByLoadNo(item.LoadNo).Result;
-                                        if (loadRespnse != null)
-                                        {
-                                            loadRespnse.ActiveInd = "N";
-                                            loadRespnse.UpdateUserId = await _userService.GetLoggedOnUserId();
-                                            loadRespnse.UpdateDate = await _convertDate.ConvertToEasternTime(DateTime.UtcNow);
-                                            resultLoad = await _orderRepository.SaveLoadDetailsForCombineOrder(loadRespnse);
-                                            //oLoad.Add(loadRespnse);
-                                        }
-                                    }
-
-                                    if (resultLoad == true)
-                                    {
-                                        _orderRepository.CommitTransaction();
-                                        await SendOrderDetailsToAimbocs(masterOrderNo);
-                                        //PRicing job
-                                        await SendOrdersforPricing(masterOrderNo);
-                                        return resultLoad == true ? "" : Constants.MESSAGE_PART_NOTFOUND;
-                                    }
-                                    else
-                                    {
-                                        _orderRepository.RollBackTransaction();
-                                        return Constants.MESSAGE_NOLOAD_FOUND;
-                                    }
-                                }
-                            }
-                            else
-                            {
-                                _orderRepository.RollBackTransaction();
-                                return Constants.MESSAGE_COMINEORDER_ADDPARTFAILS;
-                            }
-
-                        }
-                        else
-                        {
-                            _orderRepository.RollBackTransaction();
-                            return Constants.MESSAGE_PART_NOTFOUND;
-                        }
-                    }
-                    else
-                    { return Constants.MESSAGE_NOPARTFOUND_MASTERORDER; }
-                }
-            }
-            catch (Exception ex)
-            {
-                _orderRepository.RollBackTransaction();
-            }
-
-            return Constants.MESSAGE_ERROR;
-
-        }
-        private static List<NoCombineCustomersAndOrders> ValidateCSVfileforCombineOrders()
+        public async Task<(bool, string)> SaveCombineOrder(string masterOrderNo, int locNo, List<OrderList> orderList)
         {
 
-            string filePath = @"C:\Users\sxkeetthipatti\AppData\Local\Packages\microsoft.windowscommunicationsapps_8wekyb3d8bbwe\LocalState\Files\S0\3\Attachments\NO_COMBINED_ORDERS[2737].csv";
-            bool fileExist = File.Exists(filePath);
-            if (fileExist)
+            string ConnString = _appsettings.APPTLConnStr;
+            string UserID = await _userService.GetLoggedOnUserId();
+            if (string.IsNullOrEmpty(ConnString))
             {
-                List<NoCombineCustomersAndOrders> list = new List<NoCombineCustomersAndOrders>();
-                //int rows = 0;
-                using (StreamReader sr = new StreamReader(filePath))
-                {
-                    string line;
-                    while ((line = sr.ReadLine()) != null)
-                    {
-                        string[] columns = line.Split(","); //split columns 
-                        NoCombineCustomersAndOrders oNoCombine = new NoCombineCustomersAndOrders();
-                        oNoCombine.ShiptoCustomer = Convert.ToInt64(columns[0]);
-                        oNoCombine.Keyword = columns[1];
-                        list.Add(oNoCombine);
-                    }
-                }
-                return list;
+                return (false, Constants.ORADB_INVALID_CONNECTION);
             }
-            return null;
+            string lstOrderNo = string.Join(',', orderList.Select(s => s.OrderNo).ToList());
+            var result = await _orderRepository.CombineOrder(masterOrderNo, UserID, lstOrderNo, ConnString, locNo);
+            return ((result.Item1 == "1"), result.Item2);
+
         }
 
         public async Task<bool> ComparePartsPallets(string orderNo)
@@ -3827,16 +3587,17 @@ namespace Lkq.Core.PGWTruckload
 
             return await _orderRepository.GetOptimizationCSV(parameters);
         }
-        public async Task<TransmitOrderSummary> GetTransmitOrder(int locNo, string key, int keyvalue, string status, string scheduleDt, TransmitOrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
+        public async Task<(string, TransmitOrderSummary)> GetTransmitOrder(int locNo, string key, int keyvalue, string status, string scheduleDt, TransmitOrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
         {
             var transmitOrder = new List<TransmitOrderViewModel>();
             var objTransmitOrderSummary = new TransmitOrderSummary();
             List<TlCustOrder> objCustOrderDetail = new List<TlCustOrder>();
+            string strError = string.Empty;
             int loadNo = 0;
             int orderNo = 0;
             var transmitDetails = new List<TransmitLoadNo>();
             if (string.IsNullOrEmpty(key))
-                return null;
+                return ("Choose Order Number or Load Number option", null);
             if (key.ToUpper() == "LOAD")
                 loadNo = keyvalue;
             else
@@ -3849,7 +3610,7 @@ namespace Lkq.Core.PGWTruckload
                     status = "ALL";
                     scheduleDt = null;
                     if (loadNo == 0)
-                        return null;
+                        return ("Load Number cannot be 0", null);
                 }
             }
 
@@ -3871,8 +3632,8 @@ namespace Lkq.Core.PGWTruckload
 
                 var lstParts = await _orderRepository.GetCustOrderPartInfo(orderDetail.OrderNo);
 
-                //If order has no part or order qty 0 then don't show this order
-                bool validPartAvailable = lstParts.Any(x => x.OrderQty > 0);
+                //If order has no part or order qty 0 then throw erorr message
+                bool validPartAvailable = lstParts.Any(x => x.OrderQty > 0);               
 
                 if (loadDetails != null && loadDetails.Count() > 0 && ordersWithLoadDetails != null && ordersWithLoadDetails.Count() > 0 && validPartAvailable)
                 {
@@ -3890,7 +3651,9 @@ namespace Lkq.Core.PGWTruckload
                         OrderStatusCd = orderDetail.OrderStatusCd,
                         Pad = orderDetail.PadId,
                         EstimatedPackers = orderDetail.EstimatedPackers,
-                        AimbocsProcessing = orderDetail.AimbocsProcessing
+                        AimbocsProcessing = orderDetail.AimbocsProcessing,
+                        AimIncompleteFlag = orderDetail.AimIncompleteFlag,
+                        OrderInfo = orderDetail.OrderInformation == null ? new List<string>() : orderDetail.OrderInformation?.Split(',').ToList()
                     });
                     transmitDetails.Add(TransmitOrderDetails);
                 }
@@ -3910,11 +3673,7 @@ namespace Lkq.Core.PGWTruckload
             var sort = ConvertTransmitSort(sortColumn);
             var orderByProperty = typeof(TransmitLoadNo).GetProperty(sort);
             var pagedData = PagedList<TransmitLoadNo>.ToSortedList(transmitDetails, sortOrder, x => orderByProperty.GetValue(x));
-            pagedData.Select(x =>
-            {
-                x.OrderInfo = GetOrderInfo(x.OrderNo, "OPEN").Result.ToList();
-                return x;
-            }).ToList();
+
             var results = pagedData.GroupBy(
                   p => p.LoadNo, (key, g) => new TransmitOrderViewModel() { LoadNo = key, TransmitLoadNos = g.ToList() }).ToList();
 
@@ -3933,18 +3692,19 @@ namespace Lkq.Core.PGWTruckload
             objTransmitOrderSummary.pagingMetaData = pagingMetadata;
             objTransmitOrderSummary.transmitOrderModelList = pagedDataResult;
             if (objTransmitOrderSummary.transmitOrderModelList.Count > 0)
-                return objTransmitOrderSummary;
+                return ("", objTransmitOrderSummary);
             else
-                return null;
+                return ("", null);
         }
-        public async Task<(bool updateTransmitOrder, bool emptyInputFields, string scheduledOrders, string addOnOrders, string strError)> UpdateTransmitOrder
+        public async Task<(bool updateTransmitOrder, string scheduledOrders, string addOnOrders, string strError)> UpdateTransmitOrder
             (List<TransmitOrderScheduleDataViewModel> transmitOrder)
         {
             _logger.LogInformation(MethodBase.GetCurrentMethod().DeclaringType.FullName + " Start");
             bool retTransmitOrder;
             string scheduledOrders = string.Empty;
             string addOnOrders = string.Empty;
-            string aimbocsCheck = string.Empty;
+            //  string aimbocsCheck = string.Empty;
+            string strErrorMsg = string.Empty;
             if (transmitOrder != null)
             {
                 var editOrderList = new List<TlCustOrder>();
@@ -3955,10 +3715,10 @@ namespace Lkq.Core.PGWTruckload
                 List<string> duplicateLoadSeq = new List<string>();
                 var lstOrderdetails = await _orderRepository.GetOrdersByLoadNoLst(loadNos);
                 var orders = lstOrderdetails.Where(x => x.OrderStatusCd == Constants.ORDERSTATUSSCHEDULED || x.OrderStatusCd == Constants.ORDERSTATUSADDON).Select(y => y.OrderNo).ToList();
-                aimbocsCheck = await CheckAimbocsProcessingFlag(orders);
+                strErrorMsg = await CheckAimbocsProcessingFlag(orders, true);
 
-                if (aimbocsCheck != string.Empty)
-                    return (false, false, scheduledOrders, addOnOrders, aimbocsCheck);
+                if (strErrorMsg != string.Empty)
+                    return (false, scheduledOrders, addOnOrders, strErrorMsg);
 
                 var result = await _orderRepository.GetOrdersListAsync();
                 foreach (TransmitOrderScheduleDataViewModel editTransmitOrder in transmitOrder)
@@ -4024,26 +3784,26 @@ namespace Lkq.Core.PGWTruckload
                         }
                         else if (editTransmitOrder.ScheduleDt == null || editTransmitOrder.ScheduleTime == null)
                         {
-                            return (false, true, scheduledOrders, addOnOrders, aimbocsCheck);
+                            return (false, scheduledOrders, addOnOrders, Constants.EDITTRANSMITORDER_NULLINPUT);
                         }
                     }
                 }
                 if (invalidLoadSeq.Any())
                 {
-                    var errorMsg = string.Format(Constants.NO_LOAD_SEQ, string.Join(",", invalidLoadSeq.ToArray()));
-                    return (false, false, string.Empty, string.Empty, errorMsg);
+                    strErrorMsg = string.Format(Constants.NO_LOAD_SEQ, string.Join(",", invalidLoadSeq.ToArray()));
+                    return (false, string.Empty, string.Empty, strErrorMsg);
                 }
                 if (duplicateLoadSeq.Any())
                 {
-                    var errorMsg = string.Format(Constants.DUPL_LOAD_SEQ, string.Join(",", duplicateLoadSeq.ToArray()));
-                    return (false, false, string.Empty, string.Empty, errorMsg);
+                    strErrorMsg = string.Format(Constants.DUPL_LOAD_SEQ, string.Join(",", duplicateLoadSeq.ToArray()));
+                    return (false, string.Empty, string.Empty, strErrorMsg);
                 }
 
                 retTransmitOrder = await _orderRepository.UpdateOrderBulk(editOrderList);
-                return (retTransmitOrder, false, scheduledOrders.Length > 0 ? scheduledOrders.TrimEnd(scheduledOrders[scheduledOrders.Length - 1]) : String.Empty,
-                    addOnOrders.Length > 0 ? addOnOrders.TrimEnd(addOnOrders[addOnOrders.Length - 1]) : String.Empty, aimbocsCheck);
+                return (retTransmitOrder, scheduledOrders.Length > 0 ? scheduledOrders.TrimEnd(scheduledOrders[scheduledOrders.Length - 1]) : String.Empty,
+                    addOnOrders.Length > 0 ? addOnOrders.TrimEnd(addOnOrders[addOnOrders.Length - 1]) : String.Empty, strErrorMsg);
             }
-            return (true, false, scheduledOrders, addOnOrders, aimbocsCheck);
+            return (false, scheduledOrders, addOnOrders, Constants.EDITTRANSMITORDER_NULLINPUT);
         }
 
         public async Task<bool> SendOrderDetailsToAimbocs(string orderNo)
@@ -4705,6 +4465,7 @@ namespace Lkq.Core.PGWTruckload
                 var part = await _orderRepository.GetCustOrderPartInfo(_orderNo);
                 //Need line comments to be copied
                 var cmnts = await _orderRepository.GetOrderLinesInfoFromCmnt(_orderNo);
+                var orderCmnts = cmnts.Where(x => x.LineNo == 99999).ToList();
                 var lineCmnts = cmnts.Where(x => x.LineNo != 99999).Select(y => y);
                 if (cmnts.Any())
                 {
@@ -4716,6 +4477,8 @@ namespace Lkq.Core.PGWTruckload
                         lstCmnts.Add(cmntObj);
                     }
                 }
+                //NILA - BREAK ORDER - To create Stockout order
+                var lstAllCmnts = lstCmnts;
 
                 //Need to delete parent order parts via stored procedure
                 var parameters = new[] {
@@ -4747,6 +4510,12 @@ namespace Lkq.Core.PGWTruckload
                     }
                 }
                 await _orderRepository.SaveOrderPart(lstPart);
+
+                //NILA BREAK ORDER - RETAIN ORIG_ORDER_QTY OF PARTS - 2 Jun 2025
+                //Save the order parts in a new list to check if there are any stockout parts
+                List<TlCustOrderPart> lstNewParts = new List<TlCustOrderPart>();
+                lstNewParts.AddRange(lstPart);
+
                 //SAVE ORDER LINE COMMENTS
                 if (lstCmnts.Any() && lstPart.Any())
                 {
@@ -4778,6 +4547,7 @@ namespace Lkq.Core.PGWTruckload
                 lstPart.Clear();
                 lstPartCmnts.Clear();
                 _lineNo = 0;
+
                 // Create break order
                 foreach (var item in breakOrders.Where(x => x.OrderNo == Constants.NEW_ORDER))
                 {
@@ -4786,7 +4556,8 @@ namespace Lkq.Core.PGWTruckload
                     objOrderAltHeader = _mapper.Map<OrderAltHeaderViewModel>(orderDetails);
                     objOrderAltHeader.CustomerName = orderDetails.ShipToCustNm;
                     var retValue = SaveOrderDetails(objOrderAltHeader);
-                    lstOrderNos.Add(retValue.Result.OrderNo.ToString());
+                    string newOrderNo = retValue.Result.OrderNo.ToString();
+                    lstOrderNos.Add(newOrderNo);
 
                     //Create partItem
                     foreach (var childItem in item.PartDetails)
@@ -4795,7 +4566,7 @@ namespace Lkq.Core.PGWTruckload
                         if (!lstPart.Any(x => x.PartNo == childItem.PartNo))
                         {
                             _lineNo += 1;
-                            lstPart.Add(InsertOrderPart(retValue.Result.OrderNo.ToString(), childItem.PartNo, quantity, part.FirstOrDefault()));
+                            lstPart.Add(InsertOrderPart(newOrderNo, childItem.PartNo, quantity, part.FirstOrDefault()));
                         }
                         else
                         {
@@ -4809,6 +4580,12 @@ namespace Lkq.Core.PGWTruckload
 
                     }
                     await _orderRepository.SaveOrderPart(lstPart);
+
+                    //NILA BREAK ORDER - RETAIN ORIG_ORDER_QTY OF PARTS - 2 Jun 2025
+                    //Save the order parts in a new list to check if there are any stockout parts
+                    lstNewParts.AddRange(lstPart);
+                    lstCmnts = lstAllCmnts;
+
                     //SAVE ORDER LINE COMMENTS
                     if (lstCmnts.Any() && lstPart.Any())
                     {
@@ -4835,6 +4612,20 @@ namespace Lkq.Core.PGWTruckload
                         }
                     }
                     await _orderRepository.SaveOrderComnts(lstPartCmnts);
+                    if (orderCmnts.Any())
+                    {
+                        orderCmnts.ForEach(x =>
+                        {
+                            x.OrderNo = newOrderNo;
+                            x.LineNo = 99999;
+                            x.ExtraLineNo = orderCmnts.IndexOf(x) + 1;
+                            x.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                            x.UserId = _userService.GetLoggedOnUserId().Result;
+
+                        });
+                        if (orderCmnts.Any())
+                            await _orderRepository.SaveOrderComnts(orderCmnts);
+                    }
 
                     lstPart.Clear();
                     lstPartCmnts.Clear();
@@ -4846,6 +4637,159 @@ namespace Lkq.Core.PGWTruckload
                     loadDetails.LoadMaxWgt = loadMaxWeight;
                     await _orderRepository.UpdateLoad(loadDetails);
                 }
+                // NILA -  BREAK ORDER - CREATE NEW STOCKOUT ORDER FOR ALL THE STOCKED OUT LINES
+                // FIND IF THERE ARE ANY STOCKEOUT LINES 
+                lstNewParts = lstNewParts.GroupBy(l => new { l.PartNo, l.ItemPoNo }, (x, y) => new TlCustOrderPart
+                {
+                    PartNo = y.FirstOrDefault().PartNo,
+                    PartDesc = y.FirstOrDefault().PartDesc,
+                    OrderQty = y.Sum(a => a.OrderQty),
+                    OrigOrderQty = y.Sum(a => a.OrigOrderQty),
+                    ItemPoNo = y.FirstOrDefault().ItemPoNo,
+                    //   part.OrderNo = orderNo;
+                    OrigPartNo = y.FirstOrDefault().PartNo,
+                    ArgPartNo = y.FirstOrDefault().PartNo,
+                    ExtraLineNo = 0,
+                    CommentInd = "N",
+                    TotShipQty = 0,
+                    CreditQty = 0,
+                    LineCreditInd = y.FirstOrDefault().LineCreditInd,
+                    AddOnPartInd = "N",
+                    PartUidNo = y.FirstOrDefault().PartUidNo,
+                    ReleaseQty = y.Sum(a => a.ReleaseQty),
+                    UomCd = "EA",
+                    LineOfBusinessCd = "ARG",
+                    PriceNo = y.FirstOrDefault().PriceNo,
+                    PriceCd = y.FirstOrDefault().PriceCd,
+                    SpaPriceEffDt = y.FirstOrDefault().SpaPriceEffDt,
+                    SpaRejObsInd = y.FirstOrDefault().SpaRejObsInd,
+                    VolBreakQty = y.FirstOrDefault().VolBreakQty,
+                    ItemDestCd = y.FirstOrDefault().ItemDestCd,
+                    ItemCustDestCd = y.FirstOrDefault().ItemCustDestCd,
+                    ItemProgramId = y.FirstOrDefault().ItemProgramId,
+                    ItemProgramOrderId = y.FirstOrDefault().ItemProgramOrderId,
+                    RejObsCd = y.FirstOrDefault().RejObsCd,
+                    RejObsPct = y.FirstOrDefault().RejObsPct,
+                    RejObsUnitAmt = 0,
+                    InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result,
+                    UserId = _userService.GetLoggedOnUserId().Result,
+                    //US/CAN VERSIONS - 
+                    CanPartUidNo = y.FirstOrDefault().CanPartUidNo,
+                    CanArgPartNo = y.FirstOrDefault().CanArgPartNo
+                }).ToList();
+
+                List<TlCustOrderPart> lstStockoutParts = new List<TlCustOrderPart>();
+                // part - original order parts collecttion
+                // lstNewParts = break order parts collection --  use join 
+
+                var result = (from p in part
+                              join q in lstNewParts
+                              on p.PartNo equals q.PartNo
+                              where p.ItemPoNo == q.ItemPoNo
+                              select new TlCustOrderPart
+                              {
+                                  PartNo = p.PartNo,
+                                  PartDesc = p.PartDesc,
+                                  OrderQty = 0,
+                                  OrigOrderQty = p.OrigOrderQty - q.OrigOrderQty,
+                                  ItemPoNo = p.ItemPoNo,
+                                  //   part.OrderNo = orderNo;
+                                  OrigPartNo = p.PartNo,
+                                  ArgPartNo = p.PartNo,
+                                  ExtraLineNo = 0,
+                                  CommentInd = "N",
+                                  TotShipQty = 0,
+                                  CreditQty = 0,
+                                  LineCreditInd = p.LineCreditInd,
+                                  AddOnPartInd = "N",
+                                  PartUidNo = p.PartUidNo,
+                                  ReleaseQty = 0,
+                                  UomCd = "EA",
+                                  LineOfBusinessCd = "ARG",
+                                  PriceNo = p.PriceNo,
+                                  PriceCd = p.PriceCd,
+                                  SpaPriceEffDt = p.SpaPriceEffDt,
+                                  SpaRejObsInd = p.SpaRejObsInd,
+                                  VolBreakQty = p.VolBreakQty,
+                                  ItemDestCd = p.ItemDestCd,
+                                  ItemCustDestCd = p.ItemCustDestCd,
+                                  ItemProgramId = p.ItemProgramId,
+                                  ItemProgramOrderId = p.ItemProgramOrderId,
+                                  RejObsCd = p.RejObsCd,
+                                  RejObsPct = p.RejObsPct,
+                                  RejObsUnitAmt = 0,
+                                  InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result,
+                                  UserId = _userService.GetLoggedOnUserId().Result,
+                                  //US/CAN VERSIONS - 
+                                  CanPartUidNo = p.CanPartUidNo,
+                                  CanArgPartNo = p.CanArgPartNo
+                              });
+                lstStockoutParts = result.Where(x => x.OrigOrderQty != 0).ToList();
+                lstStockoutParts.AddRange(part.Where(p => p.OrderQty == 0).ToList());
+
+                if (lstStockoutParts.Any())
+                {
+                    //CREATE A NEW STOCK OUT ORDER
+                    objOrderAltHeader = _mapper.Map<OrderAltHeaderViewModel>(orderDetails);
+                    objOrderAltHeader.CustomerName = orderDetails.ShipToCustNm;
+                    var retValue = SaveOrderDetails(objOrderAltHeader);
+                    var stockOutOrderNo = retValue.Result.OrderNo.ToString();
+                    lstOrderNos.Add(stockOutOrderNo);
+                    //Save Order Parts
+                    lstStockoutParts.ForEach(x =>
+                                            {
+                                                x.OrderNo = stockOutOrderNo;
+                                                x.LineNo = (short)(lstStockoutParts.IndexOf(x) + 1);
+                                                x.ExtraLineNo = 0;
+                                            });
+                    await _orderRepository.SaveOrderPart(lstStockoutParts);
+                    //Save Order line comments details
+                    lstPartCmnts.Clear();
+                    if (lstStockoutParts.Any() && lstAllCmnts.Any())
+                    {
+                        foreach (var obj in lstAllCmnts.ToList())
+                        {
+                            TlCustOrderCmnt objCmn = new TlCustOrderCmnt();
+                            var partFound = lstStockoutParts.Where(y => y.PartNo == obj.PartNo);
+                            if (partFound.Any())
+                            {
+                                obj.LineNo = lstStockoutParts.Where(x => x.PartNo == obj.PartNo).Select(y => y.LineNo).FirstOrDefault();
+                                obj.OrderNo = stockOutOrderNo;
+                                int extrline = await _orderRepository.GetMaxCustOrderCmntEtxtraLineNo(obj.OrderNo, (int)obj.LineNo);
+                                var existingLinCmnt = lstAllCmnts.Where(x => x.LineNo == obj.LineNo).Select(y => y.ExtraLineNo);
+                                if (existingLinCmnt.Any())
+                                    obj.ExtraLineNo = existingLinCmnt.Max() + 1;
+                                else
+                                    obj.ExtraLineNo = extrline + 1;
+
+                                obj.isAdded = true;
+                                objCmn = _mapper.Map<TlCustOrderCmnt>(obj);
+                                //_mapper.Map(obj, objCmn);
+                                lstPartCmnts.Add(objCmn);
+                                lstAllCmnts.Remove(obj);
+                            }
+                        }
+                        if (lstPartCmnts.Any())
+                            await _orderRepository.SaveOrderComnts(lstPartCmnts);
+
+                    }
+                    if (orderCmnts.Any())
+                    {
+                        orderCmnts.ForEach(x =>
+                        {
+                            x.OrderNo = stockOutOrderNo;
+                            x.LineNo = 99999;
+                            x.ExtraLineNo = orderCmnts.IndexOf(x) + 1;
+                            x.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                            x.UserId = _userService.GetLoggedOnUserId().Result;
+
+                        });
+                        if (orderCmnts.Any())
+                            await _orderRepository.SaveOrderComnts(orderCmnts);
+                    }
+
+                }
+
                 await SendOrderDetailsToAimbocs(_orderNo);
                 await SendOrderDetailsToAimbocs(string.Join(",", lstOrderNos.ToArray()));
                 //Send Orders for Pricing
@@ -4867,6 +4811,7 @@ namespace Lkq.Core.PGWTruckload
             // TlLoad objLoad = new TlLoad();
             List<TlLoad> obNewLoad = new List<TlLoad>();
             string strOrders;
+            int locNo = 329; // Hardcoded for an unused method call.
             var arryOrders = orderList.Select(x => x.OrderNo).ToArray();
             strOrders = string.Join(",", arryOrders);
             try
@@ -4907,8 +4852,8 @@ namespace Lkq.Core.PGWTruckload
 
                     foreach (var item in dateRanges)
                     {
-                        var getPackerAvailable = await _orderRepository.GetAvailablePackersByDate(item.Key);
-                        var todayorderList = await _orderRepository.GetEstimatedSum(item.Key);
+                        var getPackerAvailable = await _orderRepository.GetAvailablePackersByDate(item.Key, locNo);
+                        var todayorderList = await _orderRepository.GetEstimatedSum(item.Key, locNo);
                         var dateRange = todayorderList.GroupBy(x => x.ScheduleDt?.ToString("dd-MMM-yy"))
                             .Select(x => new
                             {
@@ -5658,7 +5603,7 @@ namespace Lkq.Core.PGWTruckload
                 orderDetails.ArCustNo = (int)CustDetails.CustNo;
                 orderDetails.PaymtTermsCd = CustDetails.PaymtTermsCd;
                 orderDetails.AllowBackOrders = CustDetails.AllowBackOrders;
-               // orderDetails.LocNo = 329;
+                // orderDetails.LocNo = 329;
                 orderDetails.OrderDt = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
                 //UPDATE INVOICE NO
                 var parameters = new OracleParameter("result", OracleDbType.Decimal, null, System.Data.ParameterDirection.Output);
@@ -5751,6 +5696,9 @@ namespace Lkq.Core.PGWTruckload
                         resExportDetails.OrderNo = orderDetails.OrderNo.ToString();
                         resExportDetails.UserId = await _userService.GetLoggedOnUserId();
                         resExportDetails.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                        //ADDED BY NILA ON 20 JAN 2026 FOR INVOICE PDF CHANGES
+                        resExportDetails.InvoiceSpclCmnts = orderDetails.InvoiceSpclCmnts;
+                        //-----------
                         resExport = await _orderRepository.SaveCustOrderExportDetails(resExportDetails);
                     }
                     else
@@ -5808,10 +5756,10 @@ namespace Lkq.Core.PGWTruckload
                 if (resExport == true && retValue == true && resLoad == true)
                     return orderDetailsAltViewModel;
                 else
-                if (retValue == true && resLoad == true)
-                    return orderDetailsAltViewModel;
-                else
-                    return orderDetailsAltViewModel;
+                    if (retValue == true && resLoad == true)
+                        return orderDetailsAltViewModel;
+                    else
+                        return orderDetailsAltViewModel;
             }
             return orderDetailsAltViewModel;
         }
@@ -5866,7 +5814,7 @@ namespace Lkq.Core.PGWTruckload
                 {
                     return "Orders " + string.Join(",", locOrders) + " are from different location";
                 }
-                var aimbocsCheck = await CheckAimbocsProcessingFlag(lstOrderNo);
+                var aimbocsCheck = await CheckAimbocsProcessingFlag(lstOrderNo, true);
                 if (!string.IsNullOrEmpty(aimbocsCheck))
                     return aimbocsCheck;
                 foreach (var item in orders)
@@ -5945,8 +5893,10 @@ namespace Lkq.Core.PGWTruckload
                                 Sequence = orders.Where(x => x.OrderNo == orderDetails.OrderNo).FirstOrDefault().Sequence,
                                 AimbocsProcessing = orderDetails.AimbocsProcessing,
                                 RouteNumber = 1,
-                                CustKeyword = custShipToDetails.FirstOrDefault().OldShipToNo,
-                                CustNm = CustNm
+                                CustKeyword = orderDetails.OldShipToNo,
+                                CustNm = CustNm,
+                                OrderInfo = orderDetails.OrderInformation
+
                             });
                             oLoad.Add(result);
                             buildLoadListSummary.TotalPallet += Convert.ToInt32(orderDetails.OrderPalletQty);
@@ -5993,7 +5943,7 @@ namespace Lkq.Core.PGWTruckload
             return (null, string.Empty);
         }
 
-        public async Task<(string Message, int LoadNo)> SaveBuildLoadDetails(List<BuildLoadSorting> orderList, int loadNo)
+        public async Task<(string Message, int LoadNo)> SaveBuildLoadDetails(List<BuildLoadSorting> orderList, int loadNo, int locNo)
         {
             List<string> lstOrderNo = new List<string>();
             string userId = await _userService.GetLoggedOnUserId();
@@ -6039,8 +5989,8 @@ namespace Lkq.Core.PGWTruckload
 
                     foreach (var item in dateRanges)
                     {
-                        var getPackerAvailable = await _orderRepository.GetAvailablePackersByDate(item.Key);
-                        var todayorderList = await _orderRepository.GetEstimatedSum(item.Key);
+                        var getPackerAvailable = await _orderRepository.GetAvailablePackersByDate(item.Key, locNo);
+                        var todayorderList = await _orderRepository.GetEstimatedSum(item.Key, locNo);
                         var dateRange = todayorderList.GroupBy(x => x.ScheduleDt?.ToString("dd-MMM-yy"))
                             .Select(x => new
                             {
@@ -6048,9 +5998,22 @@ namespace Lkq.Core.PGWTruckload
                             }).ToList();
 
                         decimal? total = dateRange.Count + item.count;
+                        if (getPackerAvailable.Count() <= 0)
+                        {
+                            return ("Packers Not Available for date " + item.Key + "", 0);
+                        }
+                        else if (getPackerAvailable?.FirstOrDefault().Serviciblity == "0")
+                        {
+                            return ("Packers Service Not Available for date " + item.Key + "", 0);
+                        }
+
                         if (getPackerAvailable.Count() > 0)
                         {
-                            if (getPackerAvailable?.FirstOrDefault().AvailablePackers < total)
+                            if (getPackerAvailable?.FirstOrDefault().AvailablePackers <= 0 && getPackerAvailable?.FirstOrDefault().Serviciblity != "0")
+                            {
+                                return ("Packers Not Available for date " + item.Key + "", 0);
+                            }
+                            else if (getPackerAvailable?.FirstOrDefault().AvailablePackers < total)
                             {
                                 return ("Packers Not Available for date " + item.Key + "", 0);
                             }
@@ -6413,6 +6376,7 @@ namespace Lkq.Core.PGWTruckload
                 orderLineEditData.ReleaseQty = orderLines.OrderQty;
                 orderLineEditData.UpdateUserId = await _userService.GetLoggedOnUserId();
                 orderLineEditData.UpdateDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
+                orderLineEditData.CustPartNo = orderLines.OEMPartNo;
                 updateOrderLineResult = await _orderRepository.UpdateOrderLine(orderLineEditData);
 
 
@@ -6618,7 +6582,7 @@ namespace Lkq.Core.PGWTruckload
             return await _orderRepository.SaveCustOrderCmnt(cmnt);
 
         }
-        private async Task<string> CheckAimbocsProcessingFlag(List<string> lstOrderNos)
+        private async Task<string> CheckAimbocsProcessingFlag(List<string> lstOrderNos, bool checkPalletinfo = false)
         {
             string result = string.Empty;
             if (lstOrderNos.Any())
@@ -6628,11 +6592,31 @@ namespace Lkq.Core.PGWTruckload
                 {
                     var ordersAimbocs = orderList.Where(x => x.AimbocsProcessing == "Y").Select(y => y.OrderNo).ToList();
                     if (ordersAimbocs.Any())
+                    {
                         result = "AIMBOCS still running for Orders " + string.Join(",", ordersAimbocs.ToArray());
+                        return result;
+                    }
+                    if (checkPalletinfo)
+                    {
+                        var ordersIncompleteBocs = orderList.Where(x => x.AimIncompleteFlag == "Y").Select(y => y.OrderNo).ToList();
+                        if (ordersIncompleteBocs.Any())
+                        {
+                            result = "BOCS information is incomplete for Orders " + string.Join(",", ordersIncompleteBocs.ToArray());
+                            return result;
+                        }
+                        var orderWithNoPallets = orderList.Where(x => x.OrderPalletQty == 0).Select(y => string.Concat(y.OrderNo + "-" + y.LoadNo)).ToList();
+                        if (orderWithNoPallets.Any())
+                        {
+                            result = "Order Pallet Qty is 0 " + string.Join(",", orderWithNoPallets.ToArray());
+                            return result;
+                        }
+                    }
                 }
             }
             return result;
         }
+
+       
         public async Task<PartQtyViewModel> GetPartQtyInfo(string partNo, int locNo)
         {
             var partMaster = await _orderRepository.GetMasterPartById(partNo);
@@ -6641,9 +6625,11 @@ namespace Lkq.Core.PGWTruckload
                 var lstInventory = await _orderRepository.GetPartInventoryByPartUidNo(partMaster.FirstOrDefault().PartUidNo, locNo);
                 var qtyDetail = new PartQtyViewModel()
                 {
-                    OnHandQty = lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.OnHandQty,
+                    OnHandQty = lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.OnHandQty
+                                - lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.WinsOnHandQty,
                     AvailableQty = lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.OnHandQty
-                    - lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.AssignedQty
+                                    - lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.AssignedQty
+                                    - lstInventory.Where(y => y.PartUidNo == partMaster.FirstOrDefault().PartUidNo).FirstOrDefault()?.WinsOnHandQty
                 };
                 return qtyDetail;
             }
@@ -6663,7 +6649,7 @@ namespace Lkq.Core.PGWTruckload
             if (openOrder != null && openOrder.OrigOrderNo != null && openOrder.OrigOrderNo != 0)
             {
                 closedOrder = await _orderRepository.GetClosedOrderByOrderNumber(openOrder.OrigOrderNo.ToString());
-                closedOrder = closedOrder.Where(x=>x.LocNo==locNo);
+                closedOrder = closedOrder.Where(x => x.LocNo == locNo);
                 var closedPart = await _orderRepository.GetClosedOrderLinesInfo(openOrder.OrigOrderNo.ToString());
                 allClosedOrderPart = closedPart.Where(x => x.PartNo == partNo && x.OrderQty != 0);
                 if (!closedOrder.Any() || !allClosedOrderPart.Any())
@@ -6671,11 +6657,11 @@ namespace Lkq.Core.PGWTruckload
             }
             else
             {
-                allClosedOrderPart = await _orderRepository.GetClosedOrderPartForCreditMemoByPartNo(partNo);               
+                allClosedOrderPart = await _orderRepository.GetClosedOrderPartForCreditMemoByPartNo(partNo);
                 if (!allClosedOrderPart.Any())
                     return null;
                 lstOrderNo = allClosedOrderPart.Select(x => x.OrderNo).Distinct().ToList();
-                closedOrder = await _orderRepository.GetClosedOrderByOrderNo(lstOrderNo, "ALLSTATUS");                
+                closedOrder = await _orderRepository.GetClosedOrderByOrderNo(lstOrderNo, "ALLSTATUS");
                 closedOrder = closedOrder.Where(x => x.LocNo == locNo && x.ShipToNo == custNo && x.CreditMemoCd == memoCd);
             }
             if (closedOrder.Any())
@@ -6736,6 +6722,7 @@ namespace Lkq.Core.PGWTruckload
             invtrow.AssignedQty = 0;
             invtrow.OnHandQty = 0;
             invtrow.PrevAssignedQty = 0;
+            invtrow.WinsOnHandQty = 0;
             invtrow.InsertDate = _convertDate.ConvertToEasternTime(DateTime.UtcNow).Result;
             invtrow.UserId = await _userService.GetLoggedOnUserId();
             invtrow.LocNo = locNo;
@@ -6789,7 +6776,8 @@ namespace Lkq.Core.PGWTruckload
                         OrderStatusCd = orderDetail.OrderStatusCd,
                         Pad = orderDetail.PadId,
                         EstimatedPackers = orderDetail.EstimatedPackers,
-                        AimbocsProcessing = orderDetail.AimbocsProcessing
+                        AimbocsProcessing = orderDetail.AimbocsProcessing,
+                        OrderInfo = orderDetail.OrderInformation == null ? new List<string>() : orderDetail.OrderInformation?.Split(',').ToList()
                     });
                     transmitDetails.Add(TransmitOrderDetails);
                 }
@@ -6809,11 +6797,11 @@ namespace Lkq.Core.PGWTruckload
             var sort = ConvertTransmitSort(sortColumn);
             var orderByProperty = typeof(TransmitLoadNo).GetProperty(sort);
             var pagedData = PagedList<TransmitLoadNo>.ToSortedList(transmitDetails, sortOrder, x => orderByProperty.GetValue(x));
-            pagedData.Select(x =>
-            {
-                x.OrderInfo = GetOrderInfo(x.OrderNo, "OPEN").Result.ToList();
-                return x;
-            }).ToList();
+            //pagedData.Select(x =>
+            //{
+            //    x.OrderInfo = GetOrderInfo(x.OrderNo, "OPEN").Result.ToList();
+            //    return x;
+            //}).ToList();
             var results = pagedData.GroupBy(
                   p => p.LoadNo, (key, g) => new TransmitOrderViewModel() { LoadNo = key, TransmitLoadNos = g.ToList() }).ToList();
 
@@ -6857,6 +6845,7 @@ namespace Lkq.Core.PGWTruckload
                 foreach (TlCustOrder orderDetail in orderDetails)
                 {
                     objCustomerOrderViewModel = _mapper.Map<OrderViewModel>(orderDetail);
+                    //  objCustomerOrderViewModel.ORDERINFO = orderDetail.OrderInformation?.Split(',').ToList();
                     lstOrderDetails.Add(objCustomerOrderViewModel);
                 }
                 if (filters.order_No != null || filters.orderStatus != null || filters.orderDt != null || filters.cust_PO_NO != null || filters.keyword != null || filters.custName != null || filters.city != null || filters.pallets != null)
@@ -6883,11 +6872,7 @@ namespace Lkq.Core.PGWTruckload
                     TotalCount = pagedData.TotalCount,
                     TotalPages = pagedData.TotalPages
                 };
-                pagedData.Select(x =>
-                {
-                    x.ORDERINFO = GetOrderInfo(x.ORDERNO, "OPEN").Result.ToList();
-                    return x;
-                }).ToList();
+
                 objCustomerOrder.orderList = pagedData;
                 objCustomerOrder.pagingMetaData = pagingMetadata;
                 //if (objCustomerOrder.orderList.Count > 0)
@@ -6936,7 +6921,7 @@ namespace Lkq.Core.PGWTruckload
         }
         public async Task<(bool, string)> RestoreDeletedOrder(string orderNo, string invtUpdateInd, int locNo)
         {
-            string ConnString = _configuration.GetConnectionString("OracleDBConnection");
+            string ConnString = _appsettings.APPTLConnStr;
             string UserID = await _userService.GetLoggedOnUserId();
             if (string.IsNullOrEmpty(ConnString))
             {
@@ -6970,8 +6955,11 @@ namespace Lkq.Core.PGWTruckload
                         {
                             OemPartNo = x.OemPartNo,
                             PartDesc = x.ProductDesc,
-                            OnhandQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty,
-                            AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty - lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.AssignedQty,
+                            OnhandQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty
+                                        - lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.WinsOnHandQty,
+                            AvailableQty = lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.OnHandQty
+                                            - lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.AssignedQty
+                                            - lstInventory.Where(y => y.PartUidNo == x.PartUidNo).FirstOrDefault()?.WinsOnHandQty,
                             ArgParts = lstHeavyParts.Where(y => y.PartUidNo == x.PartUidNo).Select(a => a.ArgPartNo).ToList()
 
                         }).OrderBy(x => x.ArgPartNo);
@@ -6979,23 +6967,7 @@ namespace Lkq.Core.PGWTruckload
                 }
             }
             return null;
-        }
-
-        private async Task<string> CheckAimbocsIncompleteFlag(List<string> lstOrderNos)
-        {
-            string result = string.Empty;
-            if (lstOrderNos.Any())
-            {
-                var orderList = await _orderRepository.GetOpenOrderByOrderNo(lstOrderNos);
-                if (orderList.Any())
-                {
-                    var ordersIncompleteBocs = orderList.Where(x => x.AimIncompleteFlag == "Y").Select(y => y.OrderNo).ToList();
-                    if (ordersIncompleteBocs.Any())
-                        result = "AIMBOCS data is incomplete for Orders " + string.Join(",", ordersIncompleteBocs.ToArray());
-                }
-            }
-            return result;
-        }
+        }     
 
     }
 

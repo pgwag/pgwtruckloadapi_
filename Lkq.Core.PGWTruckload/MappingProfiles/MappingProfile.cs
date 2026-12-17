@@ -1,8 +1,11 @@
 ﻿using AutoMapper;
+using DocumentFormat.OpenXml.Office2010.ExcelAc;
 using Lkq.Models.PGWTruckload;
 using Lkq.ViewModel.PGWTruckload;
 using Lkq.ViewModel.PGWTruckload.Export;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Lkq.Core.PGWTruckload.MappingProfiles
 {
@@ -60,13 +63,16 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
             CreateMap<TlCustomerShipto, CustomerProfileViewModel>();
             CreateMap<TlCustOrder, OrderViewModel>()
              .ForMember(dest => dest.ShowReport, opt => opt.MapFrom(src => !string.IsNullOrEmpty(src.CreditMemoReasonCd) || src.OrderSubNo == 1 ? false : true))
-             .ForMember(dest => dest.CreditMemo, opt => opt.MapFrom(src => !string.IsNullOrEmpty(src.CreditMemoReasonCd) ? true : false));
+             .ForMember(dest => dest.CreditMemo, opt => opt.MapFrom(src => !string.IsNullOrEmpty(src.CreditMemoReasonCd) ? true : false))
+             .ForMember(dest => dest.ORDERINFO, opt => opt.MapFrom(src => JoinStr(src.OrderInformation)))
+             .ForMember(dest => dest.SpecialOrderFlag, opt => opt.MapFrom(src => (src.InvoicePdfTemplateCd == "X") ? true : false));
             // .ForMember(dest => dest.WmsOrderStatusCd, opt => opt.MapFrom(src =>src.WmsOrderStatusCd));
             CreateMap<TlCustomer, CustOrderProfileViewModel>();
             CreateMap<TlCustOrderProfileHist, CustOrderProfileViewModel>();
             CreateMap<CustOrderProfileViewModel,TlCustOrderProfileHist >();
             CreateMap<TlCustOrder, OrderAltHeaderViewModel>();
-            CreateMap<TlCustOrder, BreakOrdersViewModel>();
+            CreateMap<TlCustOrder, BreakOrdersViewModel>()
+                .ForMember(dest => dest.ORDERINFO, opt => opt.MapFrom(src => JoinStr(src.OrderInformation)));
             CreateMap<OrderAltHeaderViewModel, TlCustOrder>()
                 .ForMember(dest => dest.OrderPrimeNo, opt => opt.MapFrom(src => src.OrderNo));
             CreateMap<TlCustOrderPart, OrderViewModel>();
@@ -209,7 +215,8 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
                  .ForMember(dest => dest.OrderNo, opt => opt.MapFrom(src => src.OrderNo.PadRight(12)))
                  .ForMember(dest => dest.PartNo, opt => opt.MapFrom(src => src.PartNo.PadRight(14)))
                 .ForMember(dest => dest.UnitsQty, opt => opt.MapFrom(src => Convert.ToString(src.OrderQty).PadLeft(9, '0')));
-            CreateMap<TlCustOrderHist, OrderHistoryViewModel>();
+            CreateMap<TlCustOrderHist, OrderHistoryViewModel>()
+                .ForMember(dest => dest.ORDERINFO, opt => opt.MapFrom(src => JoinStr(src.OrderInformation)));
             CreateMap<TlCustOrderPartHist, OrderHistoryViewModel>();
             CreateMap<TlCustOrderPart, CustOrderPartViewModel>();
             CreateMap<RedirectListViewModel, TlCustomerRedirect>();
@@ -397,7 +404,8 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
                 .ForMember(dest => dest.NotifySecondLine6, opt => opt.MapFrom(src => src.NotifySecondFaxNumber))
                 .ForMember(dest => dest.NotifySecondLine7, opt => opt.MapFrom(src => src.NotifySecondEmail))
                 .ForMember(dest => dest.NotifySecondAddress1, opt => opt.MapFrom(src => src.NotifySecondCountry))
-                .ForMember(dest => dest.NotifySecondAddress2, opt => opt.MapFrom(src => src.NotifySecondZip));
+                .ForMember(dest => dest.NotifySecondAddress2, opt => opt.MapFrom(src => src.NotifySecondZip))
+                .ForMember(dest => dest.InvoiceSpclCmnts, opt => opt.MapFrom(src => src.InvoiceSpclCmnts));
             CreateMap<TlCustOrderExport, OrderExportProfileViewModel>()
                 .ForMember(dest => dest.ContainerType, opt => opt.MapFrom(src => src.ContainerType))
                 .ForMember(dest => dest.ContainerType, opt => opt.MapFrom(src => src.ContainerType))
@@ -443,7 +451,8 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
                 .ForMember(dest => dest.NotifySecondFaxNumber, opt => opt.MapFrom(src => src.NotifySecondLine6))
                 .ForMember(dest => dest.NotifySecondEmail, opt => opt.MapFrom(src => src.NotifySecondLine7))
                 .ForMember(dest => dest.NotifySecondCountry, opt => opt.MapFrom(src => src.NotifySecondAddress1))
-                .ForMember(dest => dest.NotifySecondZip, opt => opt.MapFrom(src => src.NotifySecondAddress2));
+                .ForMember(dest => dest.NotifySecondZip, opt => opt.MapFrom(src => src.NotifySecondAddress2))
+                .ForMember(dest => dest.InvoiceSpclCmnts, opt => opt.MapFrom(src => src.InvoiceSpclCmnts));
 
             CreateMap<OrderExportProfileViewModel, TlCustOrder>();
             CreateMap<OrderExportProfileViewModel, TlCustomerExport>()
@@ -583,7 +592,8 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
                 .ForMember(dest => dest.NotifySecondLine6, opt => opt.MapFrom(src => src.NotifySecondFaxNumber))
                 .ForMember(dest => dest.NotifySecondLine7, opt => opt.MapFrom(src => src.NotifySecondEmail))
                 .ForMember(dest => dest.NotifySecondAddress1, opt => opt.MapFrom(src => src.NotifySecondCountry))
-                .ForMember(dest => dest.NotifySecondAddress2, opt => opt.MapFrom(src => src.NotifySecondZip));
+                .ForMember(dest => dest.NotifySecondAddress2, opt => opt.MapFrom(src => src.NotifySecondZip))
+                .ForMember(dest => dest.InvoiceSpclCmnts, opt => opt.MapFrom(src => src.InvoiceSpclCmnts));
             CreateMap<VwTlDotCode, DOTNumberViewModel>()
                 .ForMember(dest => dest.Dot_No, opt => opt.MapFrom(src => src.DotNo))
                 .ForMember(dest => dest.VendorId, opt => opt.MapFrom(src => src.VendorId))
@@ -637,6 +647,35 @@ namespace Lkq.Core.PGWTruckload.MappingProfiles
             CreateMap<TlHeavytruckPartXref, HeavytruckPartXref>();
             CreateMap<TlCustomerComments, CustomerComments>();
             CreateMap<CustomerComments, TlCustomerComments>();
+            
+            CreateMap<TlCustOrder, OptimizeOrderViewModel>()
+                .ForMember(dest => dest.ORDERINFO, opt => opt.MapFrom(src => JoinStr(src.OrderInformation)))
+                .ForMember(dest => dest.SCHEDULEDT, opt => opt.MapFrom(src => src.ScheduleDt))
+                .ForMember(dest => dest.DELIVERYDT, opt => opt.MapFrom(src => src.DeliveryDt))
+                 .ForMember(dest => dest.ORDERNO, opt => opt.MapFrom(src => src.OrderNo))
+                .ForMember(dest => dest.CUSTNM, opt => opt.MapFrom(src => src.ShipToCustNm))
+                .ForMember(dest => dest.CITYNM, opt => opt.MapFrom(src => src.ShipToCityNm))
+                 .ForMember(dest => dest.ESTIMATEDPACKERS, opt => opt.MapFrom(src => src.EstimatedPackers))
+                .ForMember(dest => dest.AimbocsProcessing, opt => opt.MapFrom(src => src.AimbocsProcessing))
+                 .ForMember(dest => dest.ORDERWGT, opt => opt.MapFrom(src => src.OrderWgt))
+                 .ForMember(dest => dest.ORDERSTATUSCD, opt => opt.MapFrom(src => src.OrderStatusCd))
+                 .ForMember(dest => dest.TOPSCODE, opt => opt.MapFrom(src => src.EosSourceFileName))
+                  .ForMember(dest => dest.DUEDATE, opt => opt.MapFrom(src => src.RequestedDt))
+                .ForMember(dest => dest.ORDERPALLETQTY, opt => opt.MapFrom(src => src.OrderPalletQty));
+
+
+
+        }
+        private List<string> JoinStr(string input)
+        {
+            List<string> res = new List<string>();
+            if (String.IsNullOrEmpty(input))
+                return res;
+            else
+            {
+                res = input.Split(',').ToList();
+                return res;
+            }
         }
 
         private string ReturnYesNo(bool? value)

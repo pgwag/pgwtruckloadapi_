@@ -14,6 +14,7 @@ namespace Lkq.Core.PGWTruckload.Utilities
         public int ExpirationHours { get; set; }
         public string BipassUserId { get; set; }
         public string CheckExpiration { get; set; }
+        public string APPTLConnStr { get; set; }
 
     }
 }

@@ -64,7 +64,7 @@ namespace TestPGWTruckload.Server
         /// <returns></returns>
         public static AuthResponse GetToken(this HttpClient client, string uri, string clientId, string secret)
         {
-            return AsyncHelpers.RunSync(() => GetTokenAsync(client, uri, clientId, secret));
+            return GetTokenAsync(client, uri, clientId, secret).GetAwaiter().GetResult();
         }
 
         public static async Task<HttpResponseMessage> GetAsync(this HttpClient client, string uri, string token, Dictionary<string, string> headers)
@@ -93,7 +93,7 @@ namespace TestPGWTruckload.Server
 
         public static HttpResponseMessage Get(this HttpClient client, string uri, string token, Dictionary<string, string> headers)
         {
-            return AsyncHelpers.RunSync(() => GetAsync(client, uri, token, headers));
+            return GetAsync(client, uri, token, headers).GetAwaiter().GetResult();
         }
 
         async public static Task<HttpResponseMessage> PostAsync(this HttpClient client, string uri, string token,
@@ -162,7 +162,7 @@ namespace TestPGWTruckload.Server
 
         public static HttpResponseMessage Post(this HttpClient client, string uri, string token, Dictionary<string, string> headers, object body)
         {
-            return AsyncHelpers.RunSync(() => PostAsync(client, uri, token, headers, body));
+            return PostAsync(client, uri, token, headers, body).GetAwaiter().GetResult();
         }
 
         /// <summary>
@@ -248,7 +248,7 @@ namespace TestPGWTruckload.Server
         /// <returns></returns>
         public static IEnumerable<T> ReadResultAsList<T>(this HttpResponseMessage message)
         {
-            return AsyncHelpers.RunSync(() => ReadResultAsListAsync<T>(message));
+            return ReadResultAsListAsync<T>(message).GetAwaiter().GetResult();
         }
 
         /// <summary>
@@ -269,7 +269,10 @@ namespace TestPGWTruckload.Server
             {
                 // json
                 //var results = Newtonsoft.Json.JsonConvert.DeserializeObject<T>(msg);
-                var results = Lkq.Json.Serializer.Deserialize<T>(msg, true);
+                var results = System.Text.Json.JsonSerializer.Deserialize<T>(msg, new System.Text.Json.JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                });
                 return results;
             }
             else
@@ -289,7 +292,7 @@ namespace TestPGWTruckload.Server
         /// <returns></returns>
         public static T ReadResultAs<T>(this HttpResponseMessage message)
         {
-            return AsyncHelpers.RunSync(() => ReadResultAsAsync<T>(message));
+            return ReadResultAsAsync<T>(message).GetAwaiter().GetResult();
         }
     }
 }

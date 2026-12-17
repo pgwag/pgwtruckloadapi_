@@ -16,6 +16,7 @@ namespace Lkq.ViewModel.PGWTruckload
         private string _UomCd;
         public decimal? PRISMPRICE { get; set; }
         public decimal? TLPRICE { get; set; }
+        public decimal? SELLINGPRICE { get; set; }
         public decimal? TOTALPRICE { get; set; }
         public string TRADEMARKCD { get { return _trademarkCd?.ToUpper(); } set { _trademarkCd = value?.ToUpper(); } }
         private string _trademarkCd;
@@ -33,6 +34,8 @@ namespace Lkq.ViewModel.PGWTruckload
         public bool ShowClosedOrderPopup { get; set; }
         public bool SelectClosedOrder { get; set; }
         public int? SHIPQTY { get; set; }
-
+        private string _oemPartNo;
+        public string OEMPARTNO { get { return _oemPartNo?.ToUpper(); } set { _oemPartNo = value?.ToUpper(); } }
+        
     }
 }

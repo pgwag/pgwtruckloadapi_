@@ -27,6 +27,8 @@ namespace Lkq.ViewModel.PGWTruckload
         public List<string> OrderInfo { get; set; }
         public string AimbocsProcessing { get { return _aimbocsProcessing?.ToUpper(); } set { _aimbocsProcessing = value?.ToUpper(); } }
         private string _aimbocsProcessing;
+        public string AimIncompleteFlag { get { return _aimIncompleteFlag?.ToUpper(); } set { _aimIncompleteFlag = value?.ToUpper(); } }
+        private string _aimIncompleteFlag;
 
     }
 }

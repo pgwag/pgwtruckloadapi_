@@ -326,12 +326,12 @@ namespace Lkq.Api.PGWTruckload.Controllers
         [HttpGet]
         [Route("CustomerType")]
 
-        public IActionResult Type()
+        public async Task<IActionResult> Type()
         {
             try
             {
                 _logger.LogInformation("CustomerType API Called");
-                var list = _customerEngine.GetCustomerType();
+                var list = await _customerEngine.GetCustomerType();
                 if (list != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(list));
                 else
@@ -431,7 +431,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
         /// <returns></returns>
         [HttpGet]
         [Route("ShipVia")]
-        public IActionResult ShipVia()
+        public async Task<IActionResult> ShipVia()
         {
             try
             {
@@ -793,14 +793,14 @@ namespace Lkq.Api.PGWTruckload.Controllers
         /// <returns></returns>
         [HttpGet]
         [Route("NoteTypeList")]
-        public IActionResult NoteType()
+        public async Task<IActionResult> NoteType()
         {
             try
             {
                 _logger.LogInformation("NoteType API Called");
-                var list = _customerEngine.GetCustomerNotesTypeList();
+                var list = await _customerEngine.GetCustomerNotesTypeList();
                 if (list != null)
-                    return this.Ok(_apiResponse.CreateAPI200Response(list.Result));
+                    return this.Ok(_apiResponse.CreateAPI200Response(list));
                 else
                     return this.NotFound(_apiResponse.CreateAPI404Response());
             }
@@ -1480,7 +1480,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
             try
             {
                 _logger.LogInformation("Active Branches API Called");
-                var list = _customerEngine.GetActiveBranches();
+                var list = await _customerEngine.GetActiveBranches();
                 if (list != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(list));
                 else
@@ -1506,7 +1506,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
             try
             {
                 _logger.LogInformation("Area Region API Called");
-                var list = _customerEngine.GetAreaRegion();
+                var list = await _customerEngine.GetAreaRegion();
                 if (list != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(list));
                 else
@@ -1532,7 +1532,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
             try
             {
                 _logger.LogInformation("Area API Called");
-                var list = _customerEngine.GetArea();
+                var list = await _customerEngine.GetArea();
                 if (list != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(list));
                 else
@@ -1558,7 +1558,7 @@ namespace Lkq.Api.PGWTruckload.Controllers
             try
             {
                 _logger.LogInformation("InvoiceFormat API Called");
-                var list = _customerEngine.GetInvoiceFormat();
+                var list = await _customerEngine.GetInvoiceFormat();
                 if (list != null)
                     return this.Ok(_apiResponse.CreateAPI200Response(list));
                 else

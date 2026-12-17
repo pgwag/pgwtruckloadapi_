@@ -13,6 +13,8 @@ using System.Reflection;
 using System.Threading.Tasks;
 using Lkq.Core.PGWTruckload.Interfaces;
 using Lkq.Utilities.PGWTruckload.Interface;
+using Microsoft.Extensions.Configuration;
+using Lkq.Core.PGWTruckload.Utilities;
 
 namespace Lkq.Core.PGWTruckload
 {
@@ -24,13 +26,15 @@ namespace Lkq.Core.PGWTruckload
         private readonly IMapper _mapper;
         private readonly ILogger<UserEngine> _logger;
         private readonly IConvertDate _convertDate;
+        private readonly AppSettings _appsettings;
+        public IConfiguration _configuration { get; }
         /// <summary>
         /// CTOR
         /// </summary>
         /// <param name="mapper"></param>
         /// <param name="customerRepository"></param>
         /// <param name="logger"></param>       
-        public UserEngine(IMapper mapper, ICacheService cacheService, IUserService userService, IUserRepository userRepository, ILogger<UserEngine> logger, IConvertDate convertDate)
+        public UserEngine(IMapper mapper, ICacheService cacheService, IUserService userService, IUserRepository userRepository, ILogger<UserEngine> logger, IConvertDate convertDate, IConfiguration config, AppSettings appSettings)
         {
             this._userRepository = userRepository;
             this._userService = userService;
@@ -38,6 +42,8 @@ namespace Lkq.Core.PGWTruckload
             this._mapper = mapper;
             this._logger = logger;
             this._convertDate = convertDate;
+            _configuration = config;
+            _appsettings = appSettings;
         }
 
         public async Task<UserDetailSummary> GetUserList(string searchUser, UserFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn)
@@ -155,12 +161,13 @@ namespace Lkq.Core.PGWTruckload
                 if (roleList != null) role = _mapper.Map<RoleViewModel>(roleList);
                 var permissionList = await _userRepository.GetPermissionList(roleId);
                 if (permissionList.Count() > 0) role.Permissions = _mapper.Map<IEnumerable<PermissionViewModel>>(permissionList).ToList();
+                var resourceList = await _userRepository.GetAllResources();
                 foreach (var permission in role.Permissions)
                 {
-                    var resource = _userRepository.GetResourceById(permission.ResourceId).Result;
-                    permission.ResourceName = resource.ResourceName;
-                    permission.ResourceAttr = resource.ResourceATTR;
-                    permission.ResourceAttrValue = resource.ResourceATTRValue;
+                    //var resource = _userRepository.GetResourceById(permission.ResourceId).Result;
+                    permission.ResourceName = resourceList.Where(x => x.ResourceID == permission.ResourceId).Select(x => x.ResourceName).FirstOrDefault(); //resource.ResourceName;
+                    permission.ResourceAttr = resourceList.Where(x => x.ResourceID == permission.ResourceId).Select(x => x.ResourceATTR).FirstOrDefault(); //resource.ResourceATTR;
+                    permission.ResourceAttrValue = resourceList.Where(x => x.ResourceID == permission.ResourceId).Select(x => x.ResourceATTRValue).FirstOrDefault(); //resource.ResourceATTRValue;
                 }
                 var userList = _userRepository.GetUserByRoleId(role.RoleId).Result;
                 role.UserCount = userList.Count();
@@ -169,11 +176,12 @@ namespace Lkq.Core.PGWTruckload
             {
                 var defaultPermission = await _userRepository.SetDefaultPermissionToRoles();
                 var permissions = _mapper.Map<List<PermissionViewModel>>(defaultPermission);
+                var resourceList = await _userRepository.GetAllResources();
                 foreach (var permision in permissions)
                 {
-                    var resource = await _userRepository.GetResourceById(permision.ResourceId);
-                    permision.ResourceName = resource.ResourceName;
-                    permision.ResourceAttrValue = resource.ResourceATTRValue;
+                    //var resource = await _userRepository.GetResourceById(permision.ResourceId);
+                    permision.ResourceName = resourceList.Where(x => x.ResourceID == permision.ResourceId).Select(x => x.ResourceName).FirstOrDefault(); //resource.ResourceName;
+                    permision.ResourceAttrValue = resourceList.Where(x => x.ResourceID == permision.ResourceId).Select(x => x.ResourceATTRValue).FirstOrDefault();  //resource.ResourceATTRValue;
                 }
 
                 role.Permissions = permissions;
@@ -326,27 +334,28 @@ namespace Lkq.Core.PGWTruckload
             var permissions = new List<PermissionViewModel>();
             //var validUserId = await _userService.GetLoggedOnUserUniqueId();
             var userEmailId = _userService.GetLoggedOnUserEmailId().Result;//no need
-            //var userEmailId= await _userRepository.GetEmailbyUniqueUserID(validUserId);
-            var userList = await _userRepository.GetUserList(string.Empty);
-            var user = userList.FirstOrDefault(x => x.Email?.ToString().ToUpper() == userEmailId?.ToUpper());
-            if (user == null) return null;
-            var userDetails = _mapper.Map<UserDetailsViewModel>(user);
-            var userRole = _userRepository.GetUserRoleByUserId(user.UserId).Result;
-            if (userRole == null) return null;
-            var role = _userRepository.GetRoleById(userRole.FirstOrDefault().RoleId).Result;
-            if (role == null) return null;
-            userDetails.roleViewModel = _mapper.Map<RoleViewModel>(role);
+            string ConnString = _appsettings.APPTLConnStr;
+            _logger.LogInformation("TRUCKLOAD.P_USER_ROLE_PERMISSION_DTL Procedure Call started!..");
+            var userRolePermissionDetails = await _userRepository.GetUsersRolePermissions(userEmailId, ConnString);
+            
+            if (!userRolePermissionDetails.Item1.Any()) return null;
+            var userDetails = _mapper.Map<UserDetailsViewModel>(userRolePermissionDetails.Item1.FirstOrDefault());
+            
+            if (!userRolePermissionDetails.Item2.Any()) return null;
+            userDetails.roleViewModel = _mapper.Map<RoleViewModel>(userRolePermissionDetails.Item2.FirstOrDefault());
             userDetails.RoleName = userDetails.roleViewModel.RoleName;
             //Get user Id from validUser table
-            userDetails.ValidUserId = await _userRepository.GetUserIdByEmail(userDetails.Email); //token userid --1 ARG2000. ValidUSer --Select * from arg2000.validuser;
-            var permissionList = await _userRepository.GetPermissionList(userRole.FirstOrDefault().RoleId);
-            if (permissionList.Count() > 0) permissions = _mapper.Map<IEnumerable<PermissionViewModel>>(permissionList).ToList();
+            //userDetails.ValidUserId = await _userRepository.GetUserIdByEmail(userDetails.Email); //token userid --1 ARG2000. ValidUSer --Select * from arg2000.validuser;
+            userDetails.ValidUserId = userRolePermissionDetails.validUserId;
+
+            if (userRolePermissionDetails.Item3.Count() > 0) permissions = _mapper.Map<IEnumerable<PermissionViewModel>>(userRolePermissionDetails.Item3).ToList();
+            var resourceList = userRolePermissionDetails.Item4.ToList();
             foreach (var permission in permissions)
             {
-                var resource = _userRepository.GetResourceById(permission.ResourceId).Result;
-                permission.ResourceName = resource.ResourceName;
-                permission.ResourceAttr = resource.ResourceATTR;
-                permission.ResourceAttrValue = resource.ResourceATTRValue;
+                //var resource = _userRepository.GetResourceById(permission.ResourceId).Result;
+                permission.ResourceName = resourceList.Where(x => x.ResourceID == permission.ResourceId).Select(x => x.ResourceName).FirstOrDefault(); //resource.ResourceName;
+                permission.ResourceAttr = resourceList.Where(x => x.ResourceID == permission.ResourceId).Select(x => x.ResourceATTR).FirstOrDefault(); //resource.ResourceATTR;
+                permission.ResourceAttrValue = resourceList.Where(x => x.ResourceID == permission.ResourceId).Select(x => x.ResourceATTRValue).FirstOrDefault(); //resource.ResourceATTRValue;
             }
             userDetails.PermissionViewModel = permissions;
 

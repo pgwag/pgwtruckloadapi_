@@ -628,7 +628,11 @@ namespace Lkq.Core.PGWTruckload
             custDetails.AddtionalIntlFax = customerProfile.AltIntlFax; // New Column to be created
             custDetails.AddtionalPhoneNo = customerProfile.AltPhoneNo; // New Column to be created
             custDetails.AddtionalEmailAddr = customerProfile.AltEmailAddr; // New Column to be created
-            custDetails.AddtionalIntlPhoneNo = customerProfile.AltIntlPhone; // New Column to be created          
+            custDetails.AddtionalIntlPhoneNo = customerProfile.AltIntlPhone; // New Column to be created
+            if (!string.IsNullOrEmpty(customerProfile.InforBpNo))
+                custDetails.InforBpNo = customerProfile.InforBpNo; // New Column to be created
+            if (!string.IsNullOrEmpty(customerProfile.InforAddrNo))
+                custDetails.InforAddrNo = customerProfile.InforAddrNo; // New Column to be created
 
             return custDetails;
         }
@@ -705,6 +709,11 @@ namespace Lkq.Core.PGWTruckload
             custDetails.AddtionalPhoneNo = shipToCustomerProfile.AltPhoneNo; // New Column to be created
             custDetails.AddtionalIntlPhoneNo = shipToCustomerProfile.AltIntlPhone; // New Column to be created
             custDetails.AddtionalEmailAddr = shipToCustomerProfile.AltEmailAddr; // New Column to be created
+            if (!string.IsNullOrEmpty(shipToCustomerProfile.InforBpNo))
+                custDetails.InforBpNo = shipToCustomerProfile.InforBpNo;
+            if (!string.IsNullOrEmpty(shipToCustomerProfile.InforAddrNo))
+                custDetails.InforAddrNo = shipToCustomerProfile.InforAddrNo;
+
             return custDetails;
         }
         /// <summary>
@@ -1250,7 +1259,11 @@ namespace Lkq.Core.PGWTruckload
             if (oCusttList != null)
             {
                 var savedRedirect = await _customerRepository.GetReDirectListByShiptoNo(oCusttList.ShipToNo);
-                if (!savedRedirect.Any(x => x.RedirectName.Trim().ToUpper() == oCusttList.RedirectName.Trim().ToUpper()))
+                // NILA ON MARCH 5, 2026 - CHANGE REDIRECT NAME VALIDATION TO REDIRECT_ADR_1 & CITY & ZIPCD
+
+                if (!savedRedirect.Any(x => x.RedirectAddr1?.Trim().ToUpper() == oCusttList.RedirectAddr1?.Trim().ToUpper() 
+                                        && x.RedirectCityNm?.Trim().ToUpper() == oCusttList.RedirectCityNm?.Trim().ToUpper() 
+                                        && x.RedirectZipCd?.Trim().ToUpper() == oCusttList.RedirectZipCd?.Trim().ToUpper()))
                 {
                     var shiptoCustomer = await _customerRepository.GetShipToCustomer(oCusttList.ShipToNo);
                     if (shiptoCustomer?.ShipToNo != null)
@@ -1274,7 +1287,12 @@ namespace Lkq.Core.PGWTruckload
             if (reDirectDetails != null)
             {
                 var savedRedirect = await _customerRepository.GetReDirectListByShiptoNo(reDirectDetails.ShipToNo);
-                if (!savedRedirect.Any(x => x.RedirectName.Trim().ToUpper() == reDirectDetails.RedirectName.Trim().ToUpper() && x.CustRedirectId != reDirectDetails.CustRedirectId))
+                //if (!savedRedirect.Any(x => x.RedirectName.Trim().ToUpper() == reDirectDetails.RedirectName.Trim().ToUpper() && x.CustRedirectId != reDirectDetails.CustRedirectId))
+                // NILA ON MARCH 5, 2026 - CHANGE REDIRECT NAME VALIDATION TO REDIRECT_ADR_1 & CITY & ZIPCD
+                savedRedirect.ToList().RemoveAll(x => x.CustRedirectId == reDirectDetails.CustRedirectId);
+                if (!savedRedirect.Any(x => x.RedirectAddr1?.Trim().ToUpper() == reDirectDetails.RedirectAddr1?.Trim().ToUpper()
+                                        && x.RedirectCityNm?.Trim().ToUpper() == reDirectDetails.RedirectCityNm?.Trim().ToUpper()
+                                        && x.RedirectZipCd?.Trim().ToUpper() == reDirectDetails.RedirectZipCd?.Trim().ToUpper()))
                 {
                     var result = _mapper.Map<TlCustomerRedirect>(reDirectDetails);
                     result.UpdateUserId = _userId;
@@ -1812,7 +1830,7 @@ namespace Lkq.Core.PGWTruckload
             {
                 var result = await _customerRepository.GetCustomerById(customerDetails.CustNo);
                 //Before mapping add the default value.
-                customerDetails.InforAddrNo = result.InforAddrNo;
+                //customerDetails.InforAddrNo = result.InforAddrNo;
                 customerDetails.BillToOnlyInd = result.BillToOnlyInd;
                 customerDetails.CurrencyCd = result.CurrencyCd;
                 customerDetails.RejObsInd = result.RejObsInd;
@@ -1871,6 +1889,10 @@ namespace Lkq.Core.PGWTruckload
                 result.CreditMgrNm = customerDetails.customerProfile.CreditMgrNm;
                 result.TopsCode = customerDetails.customerProfile.TopsCodes;
                 result.MasterCustNo = customerDetails.MasterCustNo;
+                if(!string.IsNullOrEmpty(customerDetails.InforBpNo))
+                    result.InforBpNo = customerDetails.InforBpNo;
+                if (!string.IsNullOrEmpty(customerDetails.InforAddrNo))
+                    result.InforAddrNo = customerDetails.InforAddrNo;
                 result.CustNm = _validate.ReplaceSpecialChar(customerDetails.CustNm);
                 result.Addr1 = _validate.ReplaceSpecialChar(customerDetails.Addr1);
                 result.Addr2 = _validate.ReplaceSpecialChar(customerDetails.Addr2);
@@ -2033,6 +2055,10 @@ namespace Lkq.Core.PGWTruckload
                 result.AltPhoneNo = oCusttDetails.customerProfile.AddtionalPhoneNo;
                 result.AltEmailAddr = oCusttDetails.customerProfile.AddtionalEmailAddr;
                 result.CreditRating = oCusttDetails.customerProfile.CreditRatingCd;
+                if (!string.IsNullOrEmpty(oCusttDetails.InforBpNo))
+                    result.InforBpNo = oCusttDetails.InforBpNo;
+                if (!string.IsNullOrEmpty(oCusttDetails.InforAddrNo))
+                    result.InforAddrNo = oCusttDetails.InforAddrNo;
                 result.CustNm = _validate.ReplaceSpecialChar(oCusttDetails.CustNm);
                 result.Addr1 = _validate.ReplaceSpecialChar(oCusttDetails.Addr1);
                 result.Addr2 = _validate.ReplaceSpecialChar(oCusttDetails.Addr2);

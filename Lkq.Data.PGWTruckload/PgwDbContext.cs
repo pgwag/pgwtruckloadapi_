@@ -102,6 +102,16 @@ namespace Lkq.Data.PGWTruckload
         {
             modelBuilder.HasDefaultSchema("ARGMAINT")
                 .HasAnnotation("Relational:Collation", "USING_NLS_COMP");
+
+            // PartUIDNo is exposed as a string but stored as an Oracle NUMBER.
+            modelBuilder.Entity<VwEffTlVendorPart>()
+                .Property(e => e.PartUIDNo)
+                .HasConversion<decimal>();
+
+            modelBuilder.Entity<VwEffTlVendorPart>()
+                .Property(e => e.SourceProrityCd)
+                .HasConversion<decimal>();
+
             modelBuilder.Entity<ValidUser>(entity =>
             {
                 entity.HasKey(e => e.UserIdNo);
@@ -654,7 +664,7 @@ namespace Lkq.Data.PGWTruckload
                     .HasColumnName("GST_TAX_PCT");
 
                 entity.Property(e => e.HoldCd)
-                    .HasPrecision(1)
+                     .HasColumnType("NUMBER(1,0)")
                     .HasColumnName("HOLD_CD");
 
                 entity.Property(e => e.InlandFreightAmt)
@@ -1183,6 +1193,21 @@ namespace Lkq.Data.PGWTruckload
                     .IsUnicode(false)
                     .HasColumnName("WMS_ORDER_STATUS_CD");
 
+                entity.Property(e => e.EosSourceFileName)
+                    .HasMaxLength(500)
+                    .IsUnicode(false)
+                    .HasColumnName("EOS_SOURCE_FILE_NAME");
+
+                entity.Property(e => e.OrderInformation)
+                   .HasMaxLength(500)
+                   .IsUnicode(false)
+                   .HasColumnName("ORDER_INFORMATION");
+
+                entity.Property(e => e.InvoicePdfTemplateCd)
+                  .HasMaxLength(1)
+                  .IsUnicode(false)
+                  .HasColumnName("INVOICE_PDF_TEMPLATE_CD");
+
 
                 entity.HasOne(d => d.CustNoNavigation)
                     .WithMany(p => p.TlCustOrders)
@@ -1400,7 +1425,7 @@ namespace Lkq.Data.PGWTruckload
                     .HasColumnName("GST_TAX_PCT");
 
                 entity.Property(e => e.HoldCd)
-                    .HasPrecision(1)
+                    .HasColumnType("NUMBER(1,0)")
                     .HasColumnName("HOLD_CD");
 
                 entity.Property(e => e.InlandFreightAmt)
@@ -1936,6 +1961,11 @@ namespace Lkq.Data.PGWTruckload
                     .HasMaxLength(1)
                     .IsUnicode(false)
                     .HasColumnName("EXACT_QTY_IND");
+
+                entity.Property(e => e.OrderInformation)
+                  .HasMaxLength(500)
+                  .IsUnicode(false)
+                  .HasColumnName("ORDER_INFORMATION");
             });
 
             modelBuilder.Entity<TlCustOrderCmntCancel>(entity =>
@@ -2267,6 +2297,11 @@ namespace Lkq.Data.PGWTruckload
                    .HasMaxLength(50)
                    .IsUnicode(false)
                    .HasColumnName("RESOURCE_ATTR_VALUE");
+
+                entity.HasOne(d => d.NoResourceNavigation)
+                    .WithMany(p => p.TlResources)
+                    .HasForeignKey(d => d.ResourceID)
+                    .HasConstraintName("PK_RESOURCE_ID_IDX");
             });
             modelBuilder.Entity<TlUserRoles>(entity =>
             {
@@ -3814,7 +3849,7 @@ namespace Lkq.Data.PGWTruckload
                     .HasColumnName("GST_TAX_PCT");
 
                 entity.Property(e => e.HoldCd)
-                    .HasPrecision(1)
+                    .HasColumnType("NUMBER(1,0)")
                     .HasColumnName("HOLD_CD");
 
                 entity.Property(e => e.InlandFreightAmt)
@@ -4318,6 +4353,11 @@ namespace Lkq.Data.PGWTruckload
                     .HasMaxLength(1)
                     .IsUnicode(false)
                     .HasColumnName("EXACT_QTY_IND");
+
+                entity.Property(e => e.OrderInformation)
+                  .HasMaxLength(500)
+                  .IsUnicode(false)
+                  .HasColumnName("ORDER_INFORMATION");
 
 
             });
@@ -5924,6 +5964,21 @@ namespace Lkq.Data.PGWTruckload
                 entity.Property(e => e.UpdateDate)
                     .HasColumnType("DATE")
                     .HasColumnName("UPDATE_DT");
+
+                entity.Property(e => e.RedirectAddr1)
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnName("REDIRECT_ADDR_1");
+
+                entity.Property(e => e.RedirectCityNm)
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnName("REDIRECT_CITY_NM");
+
+                entity.Property(e => e.RedirectZipCd)
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnName("REDIRECT_ZIP_CD");
             });
             modelBuilder.Entity<TlCustomerNotes>(entity =>
             {
@@ -6395,6 +6450,10 @@ namespace Lkq.Data.PGWTruckload
                 entity.Property(e => e.LocNo)
                    .HasPrecision(4)
                    .HasColumnName("LOC_NO");
+
+                entity.Property(e => e.WinsOnHandQty)
+                  .HasPrecision(8)
+                  .HasColumnName("WINS_ON_HOLD_QTY");
             });
             modelBuilder.Entity<TlCustOrderHist>().ToTable("TL_CUST_ORDER_HIST");
 
@@ -7745,6 +7804,11 @@ namespace Lkq.Data.PGWTruckload
                 entity.Property(e => e.UpdateDate)
                     .HasColumnType("DATE")
                     .HasColumnName("UPDATE_DT");
+
+                entity.Property(e => e.InvoiceSpclCmnts)
+                   .HasMaxLength(200)
+                   .IsUnicode(false)
+                   .HasColumnName("INVOICE_SPCL_CMNTS");
             });
             modelBuilder.Entity<TlCustOrderExportHist>(entity =>
             {

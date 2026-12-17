@@ -144,8 +144,8 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         Task<IEnumerable<TlCustOrderPallet>> GetPartPalletsByOrderNo(string orderNo);
         Task<IEnumerable<TlBreakOrderSequence>> GetBreakOrderSequence(string orderNo);
         public Task<IEnumerable<TlCustOrderHist>> GetClosedOrderByOrderNumber(string orderNo);
-        Task<IEnumerable<TlPackersProjection>> GetAvailablePackersByDate(string shipDate);
-        Task<IEnumerable<TlCustOrder>> GetEstimatedSum(string orderDt);
+        Task<IEnumerable<TlPackersProjection>> GetAvailablePackersByDate(string shipDate, int locNo);
+        Task<IEnumerable<TlCustOrder>> GetEstimatedSum(string orderDt, int locNo);
         Task<bool> UpdateLoadDetailsForBuildLoad(List<TlLoad> model);
         Task<bool> SaveBuildLoadDetailsLoad(List<TlLoad> model);
         public Task<bool> UpdateLoadDetailsForBreakOrders(TlLoadOrder model);
@@ -192,6 +192,8 @@ namespace Lkq.Data.PGWTruckload.Interfaces
         Task<IEnumerable<TlHeavytruckPartXref>> GetHeavyTruckParts(string partNo);
         Task<IEnumerable<TlCustOrder>> GetOrdersbyLocNo(int locNo);
         Task<IEnumerable<TlCustOrderHist>> GetClosedOrdersbyLocNo(int locNo);
+        Task<List<TlCustOrder>> GetOptimzeOrder(int locNo, string connString, string orderNo, long shipToNo, string custKeyword);
+        Task<(string, string)> CombineOrder(string masterOrder, string userId, string lstOrderNo, string connectionString, int locNo);
 
     }
 }

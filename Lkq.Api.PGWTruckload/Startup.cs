@@ -24,8 +24,10 @@ using Microsoft.Extensions.Hosting;
 using System;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.OpenApi.Models;
+using Microsoft.Extensions.Logging.Abstractions;
 using Serilog;
+using Microsoft.Extensions.Options;
+using Microsoft.OpenApi;
 
 namespace Lkq.Api.PGWTruckload
 {
@@ -66,43 +68,47 @@ namespace Lkq.Api.PGWTruckload
         /// <param name="services"></param>
         public void ConfigureServices(IServiceCollection services)
         {
-            var settings = new AppSettings();           
+            var settings = new AppSettings();
             Configuration.GetSection("AppSettings").Bind(settings);
             services.AddSingleton(typeof(AppSettings), settings);
-
-            // this allows us to omit/override certain things if we are running a unit test in a virtual server
-            if (CurrentEnvironment.EnvironmentName != "TEST")
-            {
-                // TODO: add your own custom database and repositories
-                services.AddDbContext<PgwDbContext>(options => options.UseOracle(Configuration.GetConnectionString("OracleDBConnection")).UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
-                services.AddScoped<IUnitOfWork, UnitOfWork>();
-                services.AddScoped<ICustomerRepository, CustomerRepository>();
-                services.AddScoped<IOrderRepository, OrderRepository>();
-                services.AddScoped<IPackersRepository, PackersRespository>();
-                services.AddScoped<IUserRepository, UserRepository>();                
-                services.AddScoped<ICustomerEngine, CustomerEngine>();
-                services.AddScoped<IOrderEngine, OrderEngine>();                
-                services.AddScoped<IUserEngine, UserEngine>();
-                services.AddScoped<IPackersEngine, PackersEngine>();
-                services.AddScoped<IUserService, UserService>();                
-                services.AddScoped<IExportEngine, ExportEngine>();
-                services.AddScoped<IExportRepository, ExportRepository>();
-                services.AddScoped<IPgwTruckloadApiResponse, PgwTruckloadApiResponse>();
-                services.AddScoped<ICSREngine, CSREngine>();
-                services.AddScoped<ICacheService, RedisCacheService>();
-                services.AddScoped<IValidate, Validate>();
-                services.AddScoped<IMailService, MailService>();
-                services.AddScoped<IPartsInventoryEngine, PartsInventoryEngine>();
-                services.AddScoped<IPartsInventoryRepository, PartsInventoryRepository>();
-                services.AddScoped<IConvertDate, ConvertDate>();
-
-                //services.AddScoped<IUserService, UserService>();
-                //services.AddScoped<IMapper, Mapper>();
-            }
-            services.Configure<MailSettings>(Configuration.GetSection("MailSettings"));            
             
+            settings.APPTLConnStr = Environment.GetEnvironmentVariable("APPTLConnStr", EnvironmentVariableTarget.Process) + string.Empty;
+
+            if (settings.APPTLConnStr == string.Empty)
+                settings.APPTLConnStr = Environment.GetEnvironmentVariable("APPTLConnStr", EnvironmentVariableTarget.Machine) + string.Empty;
+
+            // TODO: add your own custom database and repositories
+            services.AddDbContext<PgwDbContext>(options => options.UseOracle(settings.APPTLConnStr).UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
+            .EnableSensitiveDataLogging());
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped<ICustomerRepository, CustomerRepository>();
+            services.AddScoped<IOrderRepository, OrderRepository>();
+            services.AddScoped<IPackersRepository, PackersRespository>();
+            services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<ICustomerEngine, CustomerEngine>();
+            services.AddScoped<IOrderEngine, OrderEngine>();
+            services.AddScoped<IUserEngine, UserEngine>();
+            services.AddScoped<IPackersEngine, PackersEngine>();
+            services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IExportEngine, ExportEngine>();
+            services.AddScoped<IExportRepository, ExportRepository>();
+            services.AddScoped<IPgwTruckloadApiResponse, PgwTruckloadApiResponse>();
+            services.AddScoped<ICSREngine, CSREngine>();
+            services.AddScoped<ICacheService, RedisCacheService>();
+            services.AddScoped<IValidate, Validate>();
+            services.AddScoped<IMailService, MailService>();
+            services.AddScoped<IPartsInventoryEngine, PartsInventoryEngine>();
+            services.AddScoped<IPartsInventoryRepository, PartsInventoryRepository>();
+            services.AddScoped<IConvertDate, ConvertDate>();
+
+            //services.AddScoped<IUserService, UserService>();
+            //services.AddScoped<IMapper, Mapper>();
+
+            services.Configure<MailSettings>(Configuration.GetSection("MailSettings"));
+
             _tokenoptions = new TokenProviderOptionsExtn(settings);
-            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options => {
+            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
+            {
                 options.TokenValidationParameters = _tokenoptions.ValidationParameters();
                 //options.Authority = _tokenoptions.Issuer;
                 options.Audience = _tokenoptions.Audience;
@@ -112,7 +118,7 @@ namespace Lkq.Api.PGWTruckload
             services.AddControllersWithViews();
             services.TryAddSingleton<IHttpContextAccessor, HttpContextAccessor>();
             //services.AddApiVersioning();
-            
+
             services.AddSwaggerGen(swagger =>
             {
                 swagger.SwaggerDoc("v1", new OpenApiInfo
@@ -131,31 +137,24 @@ namespace Lkq.Api.PGWTruckload
                     In = ParameterLocation.Header,
                     Description = "Enter 'Bearer' [space] and then your valid token in the text input below.\r\n\r\nExample: \"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\"",
                 });
-                swagger.AddSecurityRequirement(new OpenApiSecurityRequirement
+                swagger.AddSecurityRequirement(_ => new OpenApiSecurityRequirement
                 {
                     {
-                          new OpenApiSecurityScheme
-                            {
-                                Reference = new OpenApiReference
-                                {
-                                    Type = ReferenceType.SecurityScheme,
-                                    Id = "Bearer"
-                                }
-                            },
-                            new string[] {}
+                            new OpenApiSecuritySchemeReference("Bearer", null, null),
+                            new System.Collections.Generic.List<string>()
                     }
                 });
 
-            });            
+            });
 
             var mapperConfig = new MapperConfiguration(mc =>
             {
                 mc.AddProfile(new MappingProfile());
-            });
+            }, NullLoggerFactory.Instance);
 
             IMapper mapper = mapperConfig.CreateMapper();
             services.AddSingleton(mapper);
-            services.TryAddSingleton<IHttpContextAccessor, HttpContextAccessor>();            
+            services.TryAddSingleton<IHttpContextAccessor, HttpContextAccessor>();
         }
 
         /// <summary>
@@ -165,15 +164,42 @@ namespace Lkq.Api.PGWTruckload
         /// <param name="env"></param>
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
-            app.UseSerilogRequestLogging(options => {
-                options.MessageTemplate = "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0.0000} ms";
+            // Add the custom middleware
+            app.UseMiddleware<UserIdLoggingMiddleware>();
+            app.UseSerilogRequestLogging(options =>
+            {
+                options.MessageTemplate = "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0.0000} ms UserId {UserId}";
             });
+
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
             }
 
             app.UseStaticFiles();
+            // SQL logging
+            app.Use(async (context, next) =>
+            {
+                var correlationId = Guid.NewGuid().ToString();
+                context.Items["CorrelationId"] = correlationId;
+                using (Serilog.Context.LogContext.PushProperty("CorrelationId", correlationId))
+                {
+                    await next();
+                }
+            });
+
+            app.UseSerilogRequestLogging(options =>
+            {
+                options.MessageTemplate = "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0.0000} ms by {UserName}";
+                options.EnrichDiagnosticContext = (diagnosticContext, httpContext) =>
+                {
+                    if (httpContext.Items.TryGetValue("CorrelationId", out var correlationId))
+                    {
+                        diagnosticContext.Set("CorrelationId", correlationId?.ToString());
+                    }
+                    diagnosticContext.Set("UserName", httpContext.User?.Identity?.Name);
+                };
+            });
             app.UseRouting();
             app.UseCors(x => x.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
             app.UseAuthentication();
@@ -185,24 +211,24 @@ namespace Lkq.Api.PGWTruckload
                 ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor |
                                   Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto
             });
-            
+
             //o.RequestMessageIdHeader = ""; 
             // o.UseBodyLogging = true (app.UseLkqSerilogBodyLogging(););            
-           // app.AddHealthPage(o =>   
-           // {
-           //     o.IncludeInSwagger = true;
-           //     o.ExcludeFromSerilog = true;
-           //     o.UseBuiltInSQL = false;
-           // }
-           //);
-         //   app.MakeSwaggerHome();
+            // app.AddHealthPage(o =>   
+            // {
+            //     o.IncludeInSwagger = true;
+            //     o.ExcludeFromSerilog = true;
+            //     o.UseBuiltInSQL = false;
+            // }
+            //);
+            //   app.MakeSwaggerHome();
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapControllers();
                 endpoints.MapControllerRoute(
                 name: "default",
                 pattern: "helpers/{controller=Home}/{action=Index}/{id?}");
-                endpoints.MapControllerRoute(name:"token", pattern:"token", defaults:new { controller= "Token", action= "Index" });
+                endpoints.MapControllerRoute(name: "token", pattern: "token", defaults: new { controller = "Token", action = "Index" });
             });
 
             app.UseSwagger();
@@ -213,7 +239,7 @@ namespace Lkq.Api.PGWTruckload
             //    // To serve SwaggerUI at application's root page, set the RoutePrefix property to an empty string.
             //    //c.RoutePrefix = string.Empty;
             //});
-           
+
         }
     }
 }

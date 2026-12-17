@@ -11,7 +11,7 @@ namespace Lkq.ViewModel.PGWTruckload
         public string PriceRequired { get { return _priceRequired?.ToUpper(); } set { _priceRequired = value?.ToUpper(); } }
         private string _priceRequired;
         public int? OnhandQty { get; set; }
-        public int? AvailableQty { get; set; }
+        public long? AvailableQty { get; set; }
         public List<string> OemParts { get; set; }
         public string OemPartNo { get; set; }
         public List<string> ArgParts { get; set; }

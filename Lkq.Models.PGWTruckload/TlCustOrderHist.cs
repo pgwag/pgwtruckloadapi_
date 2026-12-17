@@ -155,7 +155,6 @@ namespace Lkq.Models.PGWTruckload
         public long? LoadSequence { get; set; }
         public string AimbocsProcessing { get; set; }
         public string PadId { get; set; }
-
         public string CarrierServiceLevel { get; set; }
         public string ProNumber { get; set; }
         public string CarrierCode { get; set; }
@@ -163,7 +162,7 @@ namespace Lkq.Models.PGWTruckload
         public string SealNumber { get; set; }
         public string OrderPriorityInd { get; set; }
         public string ExactQtyInd { get; set; }
-
+        public string OrderInformation { get; set; }
 
     }
 }

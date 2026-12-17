@@ -57,7 +57,7 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         public Task<(bool saveCustOrderCmnt, bool duplicateCustOrderCmnt, bool aimbocsRunning)> SaveCustOrderCmnt(CustOrderCmntViewModel custOrderCmnt);
         public Task<(bool updateCmnt, bool duplicateCmnt, bool aimbocsRunning, string errorMsg)> UpdateCustOrderCmnt(CustOrderCmntViewModel editCustOrderCmnt);
         public Task<(bool ret, bool aimbocsRunning, string errorMsg)> DeleteCustOrderCmnt(CustOrderCmntViewModel deleteCustOrderCmnt);
-        public Task<string> SaveCombineOrder(string masterOrderNo, int total, int weight, List<OrderList> orderList);
+        public Task<(bool, string)> SaveCombineOrder(string masterOrderNo, int locNo, List<OrderList> orderList);
         public Task<BreakOrderSummary> BreakOrderSearch(int locNo, SearchBreakOrdersViewModel breakOrdersViewModel, BreakOrderFiltersViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         public Task<AIMBOCSViewModel> GetAIMBOCSInfoBreakOrders(string orderNo);
         public Task<(bool ret, string res)> UpdateBreakOrderCriteria(AIMBOCSViewModel orderLines);
@@ -66,8 +66,8 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         Task<bool> ExportTransmitOrders(string orderNo, bool isAddOn);
         Task<bool> GetScheduleCSV(string orderNo);
         Task<bool> GetOptimizationCSV(string orderNo);
-        public Task<TransmitOrderSummary> GetTransmitOrder(int locNo, string key, int loadNo, string status, string scheduleDt, TransmitOrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
-        public Task<(bool updateTransmitOrder, bool emptyInputFields, string scheduledOrders, string addOnOrders, string strError)> UpdateTransmitOrder(List<TransmitOrderScheduleDataViewModel> transmitOrder);
+        public Task<(string,TransmitOrderSummary)> GetTransmitOrder(int locNo, string key, int loadNo, string status, string scheduleDt, TransmitOrderFilterViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
+        public Task<(bool updateTransmitOrder,string scheduledOrders, string addOnOrders, string strError)> UpdateTransmitOrder(List<TransmitOrderScheduleDataViewModel> transmitOrder);
         Task<bool> SendOrderDetailsToAimbocs(string orderNo);
         Task<(string message, string file)> SendStockOutReport(string orderNo,bool ondemand = false);
         public Task<bool> SaveBreakOrderSeqDetails(List<BreakOrderRearrangedSeqViewModel> breakOrderSeq);
@@ -77,7 +77,7 @@ namespace Lkq.Core.PGWTruckload.Interfaces
         Task<List<BreakOrderSeqPreviewViewModel>> GetBreakOrderPreview(string orderNo, int loadMaxPallet, int loadMaxWeight);
         public Task<string> GenerateReInvoice(string orderNo);
 
-        Task<(string Message, int LoadNo)> SaveBuildLoadDetails(List<BuildLoadSorting> orderList, int loadNo);
+        Task<(string Message, int LoadNo)> SaveBuildLoadDetails(List<BuildLoadSorting> orderList, int loadNo, int locNo);
         Task<BuildLoadHistorySummary> GetBuldLoadHistoryDetails(int locNo, string orderNo, int? loadNo, string fromDt, string toDt, BuildLoadViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         Task<BuildLoadHistoryDetailsSummary> GetBuldLoadHistoryDetailsList(int loadNo, BuildLoadHistoryViewModel filters, int pageSize, int pageNumber, SortingOrderEnum sortOrder, string sortColumn);
         Task<List<string>> GetBuilLoadModes();
